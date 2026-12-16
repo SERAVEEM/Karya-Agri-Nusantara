@@ -1,18 +1,600 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Counter from '@/components/Counter';
+import FloatingMenu from '@/components/FloatingMenu';
+import ExpandingBlades from '@/components/ExpandingBlades';
+import ProcessSlider from '@/components/ProcessSlider';
+import QuoteModal from '@/components/QuoteModal';
+import { SITE } from '@/data/site';
+
+const splitWords = (text: string) => text.split(' ');
+const videoFiles = Object.keys(import.meta.glob('/public/video/hero.{mp4,webm}'));
+const hasMp4 = videoFiles.includes('/public/video/hero.mp4');
+const hasWebm = videoFiles.includes('/public/video/hero.webm');
+const hasHeroVideo = hasMp4 || hasWebm;
 ---
 
-<Layout title="Karya Agri Nusantara">
-  <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-start justify-center gap-6 px-6 py-16">
-    <div class="space-y-2">
-      <h1 class="text-3xl font-semibold tracking-tight text-stone-900">
-        Karya Agri Nusantara
-      </h1>
-      <p class="text-stone-600">
-        Astro + React + Tailwind CSS v4 starter is ready.
+<Layout>
+  <FloatingMenu client:load />
+
+  <main>
+    <!-- Band 0: Architectural Hero -->
+    <section
+      id="home"
+      class="relative bg-black min-h-[760px] md:h-svh md:min-h-[600px] md:max-h-[1080px] overflow-hidden flex flex-col justify-end"
+    >
+      {hasHeroVideo ? (
+        <>
+          <video
+            id="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            disablepictureinpicture
+            aria-hidden="true"
+            poster="/images/hero-desktop.webp"
+            class="block absolute inset-0 size-full object-cover opacity-64 md:opacity-66 pointer-events-none"
+          >
+            {hasWebm && <source src="/video/hero.webm" type="video/webm" />}
+            {hasMp4 && <source src="/video/hero.mp4" type="video/mp4" />}
+          </video>
+          <script is:inline>
+            (() => {
+              const v = document.getElementById('hero-video');
+              if (!v) return;
+              v.muted = true;
+              v.defaultMuted = true;
+            })();
+          </script>
+        </>
+      ) : (
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcset="/images/hero-desktop.webp"
+            width="1920"
+            height="1080"
+          />
+          <img
+            src="/images/hero-mobile.webp"
+            alt="CV. Karya Agri Nusantara Indonesian timber mill yard"
+            width="960"
+            height="540"
+            fetchpriority="high"
+            decoding="sync"
+            class="absolute inset-0 size-full object-cover opacity-64 md:opacity-66"
+          />
+        </picture>
+      )}
+
+      <!-- Desktop Top Header Row -->
+      <header class="hidden md:flex absolute top-[clamp(14px,1.15vw,22px)] inset-x-0 z-20 h-[clamp(42px,2.92vw,56px)] items-center justify-between px-[clamp(32px,4.17vw,80px)]">
+        <a
+          href="#home"
+          aria-label="Karya Agri Nusantara Home"
+          class="block h-[clamp(44px,3.6vw,68px)] w-auto shrink-0"
+        >
+          <img
+            src="/images/kan-emblem.webp"
+            alt="Karya Agri Nusantara"
+            width="320"
+            height="226"
+            class="h-full w-auto object-contain"
+          />
+        </a>
+
+        <button
+          type="button"
+          data-open-quote=""
+          class="px-2 py-2 text-[clamp(13px,0.89vw,17px)] tracking-[-0.005em] text-white hover:opacity-80 transition-opacity cursor-pointer"
+        >
+          Request a Quote
+        </button>
+      </header>
+
+      <!-- Hero Copy Overlay -->
+      <div class="relative z-10 mx-auto w-full max-w-[clamp(380px,54vw,1040px)] px-6 pb-[52px] md:pb-[clamp(56px,131h,165px)] pt-28 flex flex-col items-center">
+        <h1 class="max-w-[342px] md:max-w-[clamp(560px,50vw,960px)] text-center font-medium md:font-[450] text-[30px] md:text-[clamp(30px,2.78vw,53.33px)] leading-[1.2] tracking-[-0.02em] text-white md:text-[#e9ecee]">
+          We organise export, precision timber,{' '}
+          <br class="hidden md:inline" />
+          milled for global transit
+        </h1>
+
+        <div class="mt-3.5 md:mt-[clamp(14px,1.25vw,24px)] flex flex-col md:flex-row items-center justify-center gap-3.5 md:gap-[clamp(12px,1.04vw,20px)] w-full">
+          <p class="max-w-[342px] md:max-w-none text-center text-[14px] md:text-[clamp(14px,1.25vw,24px)] leading-[1.45] md:leading-[1.5] tracking-[-0.02em] text-white/88 md:text-[#e9ecee]">
+            Connecting Indonesia&apos;s Wood Resources to the World.
+          </p>
+
+          <a
+            href="#timber-lines"
+            class="inline-flex items-center justify-center rounded-full bg-white md:bg-[#e9ecee] border border-white md:border-[#e9ecee] px-6 py-[13px] md:px-[clamp(14px,1.04vw,20px)] md:py-[clamp(5px,0.42vw,8px)] text-[13px] md:text-[clamp(11px,0.83vw,16px)] font-medium md:font-[450] md:uppercase tracking-[0.02em] text-[#111] md:text-[#17161c] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+          >
+            All Our Product
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 1: Monograph Editorial Statement -->
+    <section
+      id="mill-story"
+      aria-labelledby="mill-story-heading"
+      class="bg-[#ebebeb] px-5 md:px-[clamp(32px,4.17vw,80px)] py-14 md:py-[clamp(72px,8.75vw,168px)]"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(200px,35.5%)_1fr] gap-5 lg:gap-[clamp(40px,5vw,96px)]">
+        <!-- Left Negative-Space Column -->
+        <div
+          data-reveal="up"
+          class="flex flex-col justify-between"
+        >
+          <p class="font-medium md:font-mono md:font-normal text-[10px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.1em] text-[#5c5c5c] md:text-[#737373]">
+            CV. KARYA AGRI NUSANTARA
+          </p>
+
+          <div class="hidden lg:flex flex-col gap-3.5 mt-auto">
+            <a
+              href="#timber-lines"
+              class="text-[clamp(13px,0.89vw,17px)] text-[#111] underline underline-offset-4 w-fit hover:opacity-75 transition-opacity"
+            >
+              Read our mill story
+            </a>
+            <p class="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] text-[#737373]">
+              03 EXPORT TIMBER LINES | INDONESIA
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Editorial Column -->
+        <div class="flex flex-col gap-5 md:gap-[clamp(28px,2.7vw,52px)]">
+          <h2
+            id="mill-story-heading"
+            data-reveal="words"
+            class="text-[28px] md:text-[clamp(28px,2.92vw,56px)] font-normal md:font-light leading-[1.18] md:leading-[1.16] tracking-[-0.025em] text-[#111] max-w-[clamp(560px,52vw,1000px)]"
+          >
+            {splitWords(
+              'One controlled Indonesian mill yard, engineered for consistent global timber supply.'
+            ).map((word, idx) => (
+              <>
+                <span
+                  class="reveal-word"
+                  style={`--word-index: ${idx}`}
+                >
+                  {word}
+                </span>{' '}
+              </>
+            ))}
+          </h2>
+
+          <div
+            data-reveal="up"
+            class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[clamp(24px,2.5vw,48px)] text-[15px] md:text-[clamp(13.5px,0.89vw,17px)] leading-[1.55] md:leading-[1.65] text-[#4a4a4a]"
+          >
+            <p>
+              CV. Karya Agri Nusantara is an Indonesian wood company specializing in Wood Shavings, Wood Pellets, and Wood Pallets. We aim to connect Indonesia&apos;s wood resources with domestic and international markets through reliable sourcing and professional partnerships.
+            </p>
+            <p>
+              We focus on providing wood-based products for industrial and commercial applications. With a commitment to long-term business relationships, we deliver reliable sourcing, consistent communication, and solutions tailored to each customer&apos;s requirements.
+            </p>
+          </div>
+
+          <div class="overflow-hidden">
+            <img
+              src="/images/monograph-mill-yard.webp"
+              alt="Stacked export timber inside CV. Karya Agri Nusantara mill yard"
+              width="682"
+              height="910"
+              loading="lazy"
+              class="w-full h-[210px] md:h-auto md:aspect-[2/1] object-cover"
+            />
+          </div>
+
+          <a
+            href="#timber-lines"
+            class="lg:hidden py-1.5 text-[14px] font-medium text-[#111] underline underline-offset-4 w-fit"
+          >
+            Read our mill story
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Expanding Architectural Blades -->
+    <div data-reveal="up">
+      <ExpandingBlades client:visible />
+    </div>
+
+    <!-- Band 3: Process Slider -->
+    <div data-reveal="right">
+      <ProcessSlider client:visible />
+    </div>
+
+    <!-- Band 4: Direct Mill Contact -->
+    <section
+      id="contact"
+      aria-labelledby="contact-heading-desktop"
+      class="bg-[#ebebeb]"
+    >
+      <!-- Desktop Inset Canvas -->
+      <div class="hidden md:block px-[clamp(28px,3.125vw,60px)] pt-[clamp(32px,3.125vw,60px)] pb-[clamp(36px,3.75vw,72px)]">
+        <div
+          data-reveal="fade"
+          class="relative bg-black rounded-[10px] overflow-hidden h-[clamp(440px,40vw,768px)] flex items-end justify-end p-[clamp(28px,3.125vw,60px)]"
+        >
+          <img
+            src="/images/mill-yard-contact.webp"
+            alt="Karya Agri Nusantara timber processing mill yard"
+            width="1800"
+            height="1012"
+            loading="lazy"
+            class="absolute inset-0 size-full object-cover opacity-92"
+          />
+
+          <div
+            data-reveal="up"
+            class="relative z-10 bg-white w-full max-w-[clamp(400px,32.55vw,625px)] min-h-[clamp(280px,22.1vw,424px)] p-[clamp(20px,1.67vw,32px)] flex flex-col justify-between gap-[clamp(16px,1.5vw,32px)]"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-[clamp(12px,1.15vw,22px)] max-w-[clamp(300px,23.2vw,445px)]">
+                <h2
+                  id="contact-heading-desktop"
+                  data-reveal="words"
+                  class="text-[clamp(24px,2.08vw,40px)] leading-[1.15] tracking-[-0.02em] text-[#111]"
+                >
+                  {splitWords('We are ready to plan your next shipment.').map((word, idx) => (
+                    <>
+                      <span
+                        class="reveal-word"
+                        style={`--word-index: ${idx}`}
+                      >
+                        {word}
+                      </span>{' '}
+                    </>
+                  ))}
+                </h2>
+                <p class="text-[clamp(13px,0.94vw,18px)] leading-[1.45] text-[#4a4a4a]">
+                  Open to discussing product specifications, quantities, and supply requirements for domestic and international markets. Bringing Indonesia&apos;s wood resources to the world.
+                </p>
+              </div>
+
+              <img
+                src="/images/kan-emblem.webp"
+                alt=""
+                width="320"
+                height="226"
+                loading="lazy"
+                class="w-[clamp(56px,5.7vw,110px)] h-auto object-contain shrink-0"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-1.5">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  aria-label="Email Karya Agri Nusantara"
+                  class="bg-[#111] size-[clamp(42px,3.125vw,60px)] flex items-center justify-center hover:bg-[#222] transition-colors"
+                >
+                  <img
+                    src="/icons/icon-gmail.svg"
+                    alt=""
+                    width={22}
+                    height={22}
+                    class="size-[clamp(16px,1.15vw,22px)]"
+                  />
+                </a>
+                <a
+                  href={`https://wa.me/${SITE.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp with Karya Agri Nusantara"
+                  class="bg-[#111] size-[clamp(42px,3.125vw,60px)] flex items-center justify-center hover:bg-[#222] transition-colors"
+                >
+                  <img
+                    src="/icons/icon-whatsapp.svg"
+                    alt=""
+                    width={22}
+                    height={22}
+                    class="size-[clamp(16px,1.15vw,22px)]"
+                  />
+                </a>
+              </div>
+
+              <button
+                type="button"
+                data-open-quote=""
+                class="flex items-center gap-[clamp(10px,0.83vw,16px)] cursor-pointer group"
+              >
+                <span class="font-medium text-[clamp(14px,0.99vw,19px)] text-[#111]">Request a Quote</span>
+                <span class="border-[1.25px] border-[#111] rounded-full size-[clamp(40px,2.92vw,56px)] flex items-center justify-center group-hover:bg-[#111]/5 transition-colors">
+                  <img
+                    src="/icons/arrow-quote-dark.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    class="size-[clamp(14px,0.94vw,18px)] transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Contact Card -->
+      <div class="md:hidden px-5 pt-10 pb-14">
+        <div class="bg-white rounded-[10px] overflow-hidden">
+          <div class="relative h-[210px] w-full">
+            <img
+              src="/images/mill-yard-contact.webp"
+              alt="Karya Agri Nusantara timber processing mill yard"
+              width="1800"
+              height="1012"
+              loading="lazy"
+              class="absolute inset-0 size-full object-cover"
+            />
+          </div>
+
+          <div class="flex flex-col gap-3.5 px-[22px] py-6">
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="font-medium text-[22px] leading-snug tracking-[-0.44px] text-[#111] max-w-[240px]">
+                We are ready to plan
+                <br />
+                your next shipment.
+              </h2>
+              <img
+                src="/images/kan-emblem.webp"
+                alt=""
+                width="320"
+                height="226"
+                loading="lazy"
+                class="h-[34px] w-[42px] object-contain shrink-0"
+              />
+            </div>
+
+            <p class="text-[14px] leading-[1.45] text-[#4a4a4a]">
+              Open to discussing product specifications, quantities, and supply requirements for domestic and international markets. Bringing Indonesia&apos;s wood resources to the world.
+            </p>
+
+            <div class="flex items-center justify-between pt-1.5">
+              <div class="flex items-center gap-2">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  aria-label="Email Karya Agri Nusantara"
+                  class="bg-[#111] size-10 flex items-center justify-center"
+                >
+                  <img
+                    src="/icons/icon-gmail.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    class="size-4"
+                  />
+                </a>
+                <a
+                  href={`https://wa.me/${SITE.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  class="bg-[#111] size-10 flex items-center justify-center"
+                >
+                  <img
+                    src="/icons/icon-whatsapp.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    class="size-4"
+                  />
+                </a>
+              </div>
+
+              <button
+                type="button"
+                data-open-quote=""
+                class="flex items-center gap-2 cursor-pointer"
+              >
+                <span class="font-medium text-[13px] text-[#111]">Request a Quote</span>
+                <span class="border-[1.25px] border-[#111] rounded-full size-[38px] flex items-center justify-center">
+                  <img
+                    src="/icons/arrow-quote-dark.svg"
+                    alt=""
+                    width={15}
+                    height={15}
+                    class="size-[15px]"
+                  />
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Band 5: Footer -->
+  <footer class="bg-white">
+    <!-- Desktop Footer -->
+    <div class="hidden md:block px-[clamp(32px,4.17vw,80px)] pt-[clamp(48px,4.5vw,86px)] pb-[clamp(24px,2.2vw,42px)]">
+      <div class="grid grid-cols-[1.05fr_1fr] gap-[clamp(36px,4.17vw,80px)] pb-[clamp(32px,3vw,56px)] border-b border-black/20">
+        <!-- Left Map + Direct Contacts -->
+        <div class="flex flex-col justify-between gap-[clamp(18px,1.5vw,28px)]">
+          <div class="w-full h-[clamp(280px,23.6vw,453px)] rounded-[6px] overflow-hidden border border-[#e5e0d8] bg-[#f6f4ef]">
+            <iframe
+              title="Karya Agri Nusantara location in Malang, East Java, Indonesia"
+              src={SITE.mapsEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="size-full border-0"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-[clamp(24px,2.7vw,52px)] font-medium text-[clamp(15px,1.2vw,23px)] text-[#145035]">
+            <a
+              href={`https://wa.me/${SITE.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-4 hover:opacity-75 transition-opacity"
+            >
+              {SITE.phoneDisplay}
+            </a>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="underline underline-offset-4 hover:opacity-75 transition-opacity"
+            >
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Brand + Links -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-[clamp(10px,0.85vw,16px)]">
+              <img
+                src="/images/kan-emblem.webp"
+                alt="Karya Agri Nusantara"
+                width="320"
+                height="226"
+                loading="lazy"
+                class="h-[clamp(64px,6vw,116px)] w-auto object-contain"
+              />
+              <div class="text-[#268b7c] font-bold leading-none">
+                <p class="text-[clamp(20px,1.77vw,34px)]">KARYA AGRI</p>
+                <p class="text-[clamp(24px,2.13vw,41px)] mt-1">NUSANTARA</p>
+              </div>
+            </div>
+
+            <p class="mt-[clamp(14px,1.25vw,24px)] text-[clamp(13px,0.93vw,18px)] leading-[1.5] text-black max-w-[clamp(420px,33.3vw,640px)]">
+              Bringing Indonesia&apos;s wood resources to the world through reliable sourcing and professional partnerships. {SITE.location}.
+            </p>
+          </div>
+
+          <div class="mt-[clamp(24px,2.1vw,40px)] grid grid-cols-2 gap-[clamp(28px,2.5vw,48px)] max-w-[clamp(340px,27vw,520px)]">
+            <div>
+              <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+                Sitemap
+              </h3>
+              <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-black/92">
+                <li>
+                  <a href="#mill-story" class="hover:text-[#145035] transition-colors">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="#mill-story" class="hover:text-[#145035] transition-colors">
+                    Mill Craft
+                  </a>
+                </li>
+                <li>
+                  <a href="#process" class="hover:text-[#145035] transition-colors">
+                    Process
+                  </a>
+                </li>
+                <li>
+                  <a href="#timber-lines" class="hover:text-[#145035] transition-colors">
+                    Timber Lines
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+                Product
+              </h3>
+              <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-[#3b4d3e]">
+                <li>
+                  <a href="#timber-lines" class="hover:text-[#145035] transition-colors">
+                    Wood Shavings
+                  </a>
+                </li>
+                <li>
+                  <a href="#timber-lines" class="hover:text-[#145035] transition-colors">
+                    Wood Pallets
+                  </a>
+                </li>
+                <li>
+                  <a href="#timber-lines" class="hover:text-[#145035] transition-colors">
+                    Wood Pellets
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="pt-[clamp(16px,1.25vw,24px)] text-center text-[clamp(12px,0.93vw,18px)] text-[#687066]">
+        &copy; 2026 Karya Agri Nusantara. All Rights Reserved.
       </p>
     </div>
-    <Counter client:load />
-  </main>
+
+    <!-- Mobile Footer -->
+    <div class="md:hidden px-5 pt-10 pb-8 flex flex-col gap-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="/images/kan-emblem.webp"
+          alt="Karya Agri Nusantara"
+          width="320"
+          height="226"
+          loading="lazy"
+          class="h-[38px] w-[48px] object-contain"
+        />
+        <div class="font-semibold text-[14px] tracking-[0.56px] text-[#268b7c] leading-tight">
+          <p>KARYA AGRI</p>
+          <p>NUSANTARA</p>
+        </div>
+      </div>
+
+      <p class="text-[13px] leading-[1.45] text-black">
+        Bringing Indonesia&apos;s wood resources to the world through reliable sourcing and professional partnerships. {SITE.location}.
+      </p>
+
+      <div class="grid grid-cols-2 gap-8">
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
+          <a href="#home" class="text-[13px] text-[#3b4d3e]">Home</a>
+          <a href="#timber-lines" class="text-[13px] text-[#3b4d3e]">Products</a>
+          <a href="#process" class="text-[13px] text-[#3b4d3e]">Why KAN</a>
+          <button
+            type="button"
+            data-open-quote=""
+            class="text-[13px] text-[#3b4d3e] text-left cursor-pointer"
+          >
+            Contact
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-medium text-[14px] text-[#145035]">Products</h3>
+          <a href="#timber-lines" class="text-[13px] text-[#3b4d3e]">Wood Pallets</a>
+          <a href="#timber-lines" class="text-[13px] text-[#3b4d3e]">Wood Pellets</a>
+          <a href="#timber-lines" class="text-[13px] text-[#3b4d3e]">Wood Shavings</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5 font-medium text-[13px] text-[#145035]">
+        <a
+          href={`https://wa.me/${SITE.whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2 w-fit"
+        >
+          {SITE.phoneDisplay}
+        </a>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="underline underline-offset-2 w-fit"
+        >
+          {SITE.email}
+        </a>
+      </div>
+
+      <div class="border-t border-black/18 pt-4 flex flex-col gap-1.5 text-[11px] text-[#687066]">
+        <p>&copy; 2026 Karya Agri Nusantara. All Rights Reserved.</p>
+        <p>Terms &amp; Condition &nbsp;&middot;&nbsp; Privacy Policy</p>
+      </div>
+    </div>
+  </footer>
+
+  <QuoteModal client:load />
 </Layout>

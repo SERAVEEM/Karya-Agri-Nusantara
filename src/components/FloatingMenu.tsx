@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'react';
+import { SITE, openQuoteModal } from '@/data/site';
+
+export default function FloatingMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [isOpen]);
+
+  const navigateTo = (hash: string) => {
+    setIsOpen(false);
+    const target = document.querySelector(hash);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className="fixed top-4 md:top-[clamp(14px,1.15vw,22px)] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-40px)] max-w-[350px] md:max-w-none md:w-[clamp(290px,22.9vw,440px)]"
+    >
+      {isOpen ? (
+        <nav
+          aria-label="Primary navigation"
+          className="bg-[#111] text-white rounded-[6px] px-5 md:px-[clamp(18px,1.35vw,26px)] pb-6 md:pb-[clamp(20px,1.46vw,28px)] shadow-[0_24px_48px_rgba(0,0,0,0.32)] w-full"
+        >
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-expanded="true"
+            aria-label="Close navigation menu"
+            className="flex h-[54px] md:h-[clamp(42px,2.92vw,56px)] items-center justify-between w-full cursor-pointer"
+          >
+            <span className="text-[15px] md:text-[clamp(13.5px,0.89vw,17px)] font-normal text-white">Menu</span>
+            <img
+              src="/icons/menu-close-mobile.svg"
+              alt=""
+              width={36}
+              height={10}
+              className="md:hidden h-[10px] w-[36px]"
+            />
+            <img
+              src="/icons/menu-close-light.svg"
+              alt=""
+              width={56}
+              height={12}
+              className="hidden md:block w-[clamp(38px,2.92vw,56px)] h-auto"
+            />
+          </button>
+
+          <div className="flex flex-col pt-2 md:pt-2.5 w-full">
+            <button
+              type="button"
+              onClick={() => navigateTo('#home')}
+              className="border-b border-white/16 flex gap-3 md:gap-3.5 items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left cursor-pointer hover:opacity-90"
+            >
+              <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
+              <span className="font-medium text-[16px] md:text-[clamp(15px,0.94vw,18px)] text-white">Home</span>
+            </button>
+
+            <a
+              href="#timber-lines"
+              onClick={() => setIsOpen(false)}
+              className="border-b border-white/16 flex items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left text-[16px] md:text-[clamp(15px,0.94vw,18px)] text-white/88 hover:text-white transition-colors"
+            >
+              Products
+            </a>
+
+            <a
+              href="#mill-story"
+              onClick={() => setIsOpen(false)}
+              className="hidden md:flex border-b border-white/16 items-center py-[clamp(16px,1.25vw,24px)] w-full text-left text-[clamp(15px,0.94vw,18px)] text-white/86 hover:text-white transition-colors"
+            >
+              About Us
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                openQuoteModal();
+              }}
+              className="flex md:hidden border-b border-white/16 items-center py-[18px] w-full text-left text-[16px] text-white/88 hover:text-white cursor-pointer"
+            >
+              Request a Quote
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-2 md:gap-2.5 pt-5 md:pt-[clamp(18px,1.25vw,24px)]">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
+            >
+              {SITE.email} {'\u2197'}
+            </a>
+            <a
+              href={`https://wa.me/${SITE.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
+            >
+              {SITE.phoneDisplay} {'\u2197'}
+            </a>
+          </div>
+        </nav>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+          className="bg-white border border-[#e5e0d8] rounded-[6px] flex h-[54px] md:h-[clamp(42px,2.92vw,56px)] items-center justify-between px-[18px] md:px-[clamp(18px,1.35vw,26px)] w-full cursor-pointer shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:border-[#cfc8bc] transition-colors"
+        >
+          <img
+            src="/images/kan-emblem.webp"
+            alt={SITE.shortName}
+            width={320}
+            height={226}
+            className="md:hidden h-[34px] w-[44px] object-contain"
+          />
+          <span className="hidden md:inline text-[clamp(13.5px,0.89vw,17px)] font-normal text-[#111]">Menu</span>
+
+          <span className="flex items-center gap-3 md:gap-0">
+            <span className="md:hidden text-[15px] font-normal text-[#111]">Menu</span>
+            <img
+              src="/icons/menu-bars-mobile.svg"
+              alt=""
+              width={36}
+              height={9}
+              className="md:hidden h-[9px] w-[36px]"
+            />
+            <img
+              src="/icons/menu-bars-dark.svg"
+              alt=""
+              width={56}
+              height={10}
+              className="hidden md:block w-[clamp(38px,2.92vw,56px)] h-auto"
+            />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}

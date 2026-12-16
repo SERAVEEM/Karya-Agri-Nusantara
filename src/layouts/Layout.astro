@@ -1,12 +1,16 @@
 ---
 import '@/styles/global.css';
+import { SITE } from '@/data/site';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
 
-const { title, description = 'Karya Agri Nusantara' } = Astro.props;
+const {
+  title = `${SITE.legalName} — Indonesian Export Timber, Wood Pallets, Pellets & Shavings`,
+  description = "CV. Karya Agri Nusantara is an Indonesian wood company specializing in Wood Shavings, Wood Pellets, and Wood Pallets. Connecting Indonesia's wood resources to domestic and international markets.",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -15,10 +19,51 @@ const { title, description = 'Karya Agri Nusantara' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/hero-desktop.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/AspektaVF.woff2" crossorigin />
+    <link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 767px)" />
     <title>{title}</title>
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
   </head>
-  <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
+  <body class="min-h-screen bg-[#ebebeb] text-[#111] antialiased selection:bg-[#145035] selection:text-white">
     <slot />
+    <script>
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && els.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        els.forEach((el) => observer.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      document.querySelectorAll<HTMLElement>('[data-open-quote]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const product = btn.dataset.openQuote || undefined;
+          window.dispatchEvent(
+            new CustomEvent('kan:open-quote', { detail: { product } })
+          );
+        });
+      });
+    </script>
   </body>
 </html>

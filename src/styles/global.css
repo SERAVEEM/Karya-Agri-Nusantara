@@ -1,1 +1,94 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Aspekta";
+  src: url("/fonts/AspektaVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Aspekta", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Aspekta", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: #ebebeb;
+  --color-paper: #f6f4ef;
+  --color-border-warm: #dad5c9;
+  --color-ink: #111111;
+  --color-muted: #4a4a4a;
+  --color-subtle: #737373;
+  --color-forest: #145035;
+  --color-teal: #268b7c;
+  --color-ochre: #9e6b43;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Progressive scroll-reveal aligned with Figma cubic-bezier(0.16, 1, 0.3, 1) */
+html.js-reveal [data-reveal="up"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-reveal [data-reveal="right"] {
+  opacity: 0;
+  transform: translate3d(48px, 0, 0);
+  transition:
+    opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 840ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-reveal [data-reveal="fade"] {
+  opacity: 0;
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.js-reveal [data-reveal="words"] .reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--word-index, 0) * 65ms);
+}
+
+html.js-reveal [data-reveal="words"].is-visible .reveal-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal [data-reveal],
+  html.js-reveal [data-reveal="words"] .reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
