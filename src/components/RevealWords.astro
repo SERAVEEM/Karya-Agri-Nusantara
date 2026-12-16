@@ -1,0 +1,16 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, idx) => (
+  <>
+    <span class="reveal-word" style={`--word-index: ${idx}`}>
+      {word}
+    </span>{' '}
+  </>
+))}

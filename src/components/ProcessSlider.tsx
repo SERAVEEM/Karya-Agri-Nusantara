@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PROCESS_STAGES } from '@/data/site';
+import { PROCESS_STAGES, asset } from '@/data/site';
 
 export default function ProcessSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,10 +16,10 @@ export default function ProcessSlider() {
       className="bg-[#ebebeb] pt-14 md:pt-[clamp(72px,7.7vw,148px)] pb-10 md:pb-[clamp(72px,8.1vw,156px)] overflow-hidden"
     >
       {/* Header */}
-      <div className="px-5 md:px-[clamp(32px,4.17vw,80px)] mb-6 md:mb-[clamp(28px,2.9vw,56px)] flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div className="px-5 md:px-[var(--gutter)] mb-6 md:mb-[clamp(28px,2.9vw,56px)] flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <h2
           id="process-heading"
-          className="text-[28px] md:text-[clamp(34px,3.33vw,64px)] font-normal md:font-light leading-[1.15] md:leading-[1.08] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111]"
+          className="text-[28px] md:text-[var(--heading-section)] font-normal md:font-light leading-[1.15] md:leading-[1.08] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111]"
         >
           <span className="md:hidden">
             Why Karya Agri
@@ -43,7 +43,7 @@ export default function ProcessSlider() {
               className="border-[1.25px] md:border border-[#111] rounded-full size-11 md:size-[clamp(40px,2.92vw,56px)] flex items-center justify-center cursor-pointer hover:bg-black/5 transition-colors"
             >
               <img
-                src="/icons/arrow-left-dark.svg"
+                src={asset('/icons/arrow-left-dark.svg')}
                 alt=""
                 width={20}
                 height={20}
@@ -57,7 +57,7 @@ export default function ProcessSlider() {
               className="bg-[#111] rounded-full size-11 md:size-[clamp(40px,2.92vw,56px)] flex items-center justify-center cursor-pointer hover:bg-[#222] transition-colors"
             >
               <img
-                src="/icons/arrow-right-light.svg"
+                src={asset('/icons/arrow-right-light.svg')}
                 alt=""
                 width={20}
                 height={20}
@@ -70,7 +70,7 @@ export default function ProcessSlider() {
 
       {/* Desktop horizontal slider */}
       <div
-        className="hidden md:block pl-[clamp(32px,4.17vw,80px)] overflow-hidden"
+        className="hidden md:block pl-[var(--gutter)] overflow-hidden"
         style={{
           '--slide-w': 'clamp(640px, 70.8vw, 1360px)',
           '--slide-gap': 'clamp(16px, 1.35vw, 26px)',

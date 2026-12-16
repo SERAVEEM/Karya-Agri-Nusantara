@@ -1,0 +1,67 @@
+---
+import RevealWords from '@/components/RevealWords.astro';
+import { COPY, SITE, asset } from '@/data/site';
+---
+
+<section
+  id="mill-story"
+  aria-labelledby="mill-story-heading"
+  class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] py-14 md:py-[var(--section-py)]"
+>
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(200px,35.5%)_1fr] gap-5 lg:gap-[clamp(40px,5vw,96px)]">
+    <div data-reveal="up" class="flex flex-col justify-between">
+      <p class="font-medium md:font-mono md:font-normal text-[10px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.1em] text-[#5c5c5c] md:text-[#737373]">
+        {COPY.monograph.eyebrow}
+      </p>
+
+      <div class="hidden lg:flex flex-col gap-3.5 mt-auto">
+        <a
+          href="#timber-lines"
+          class="text-[clamp(13px,0.89vw,17px)] text-[#111] underline underline-offset-4 w-fit hover:opacity-75 transition-opacity"
+        >
+          {COPY.monograph.storyLink}
+        </a>
+        <p class="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] text-[#737373]">
+          {COPY.monograph.meta}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-5 md:gap-[clamp(28px,2.7vw,52px)]">
+      <h2
+        id="mill-story-heading"
+        data-reveal="words"
+        class="text-[28px] md:text-[clamp(28px,2.92vw,56px)] font-normal md:font-light leading-[1.18] md:leading-[1.16] tracking-[-0.025em] text-[#111] max-w-[clamp(560px,52vw,1000px)]"
+      >
+        <RevealWords text={COPY.monograph.heading} />
+      </h2>
+
+      <div
+        data-reveal="up"
+        class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[clamp(24px,2.5vw,48px)] text-[15px] md:text-[clamp(13.5px,0.89vw,17px)] leading-[1.55] md:leading-[1.65] text-[#4a4a4a]"
+      >
+        {COPY.monograph.paragraphs.map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
+
+      <div class="overflow-hidden">
+        <img
+          src={asset('/images/monograph-mill-yard.webp')}
+          alt={`Stacked export timber inside ${SITE.legalName} mill yard`}
+          width="682"
+          height="910"
+          loading="lazy"
+          class="w-full h-[210px] md:h-auto md:aspect-[2/1] object-cover"
+        />
+      </div>
+
+      <a
+        href="#timber-lines"
+        class="lg:hidden py-1.5 text-[14px] font-medium text-[#111] underline underline-offset-4 w-fit"
+      >
+        {COPY.monograph.storyLink}
+      </a>
+    </div>
+  </div>
+</section>

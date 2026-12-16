@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { SITE, TIMBER_LINES, type TimberProductName } from '@/data/site';
+import { QUOTE_EVENT, SITE, TIMBER_LINES, asset, type TimberProductName } from '@/data/site';
 
 export default function QuoteModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,8 +19,8 @@ export default function QuoteModal() {
       setIsOpen(true);
     };
 
-    window.addEventListener('kan:open-quote', handleOpen);
-    return () => window.removeEventListener('kan:open-quote', handleOpen);
+    window.addEventListener(QUOTE_EVENT, handleOpen);
+    return () => window.removeEventListener(QUOTE_EVENT, handleOpen);
   }, []);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function QuoteModal() {
       `Hello CV. Karya Agri Nusantara,\n\nI would like to request pricing for:\n${summaryLines}\n\nThank you.`
     );
     setStatusMessage('Opening your email client...');
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    window.location.href = `${SITE.mailtoUrl}?subject=${subject}&body=${body}`;
   };
 
   const handleWhatsApp = () => {
@@ -63,7 +63,7 @@ export default function QuoteModal() {
       `Hello CV. Karya Agri Nusantara, I would like to request container pricing:\n${summaryLines}`
     );
     window.open(
-      `https://wa.me/${SITE.whatsappNumber}?text=${text}`,
+      `${SITE.whatsappUrl}?text=${text}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -104,7 +104,7 @@ export default function QuoteModal() {
             className="bg-white md:bg-transparent border border-[#dad5c9] rounded-full size-9 md:size-[clamp(36px,2.3vw,44px)] flex items-center justify-center shrink-0 cursor-pointer hover:border-[#111] transition-colors"
           >
             <img
-              src="/icons/modal-close-dark.svg"
+              src={asset('/icons/modal-close-dark.svg')}
               alt=""
               width={18}
               height={18}
@@ -199,7 +199,7 @@ export default function QuoteModal() {
             >
               <span>Send Quote Request</span>
               <img
-                src="/icons/arrow-quote-light.svg"
+                src={asset('/icons/arrow-quote-light.svg')}
                 alt=""
                 width={16}
                 height={16}

@@ -1,0 +1,169 @@
+---
+import { COPY, FOOTER_NAV, SITE, asset } from '@/data/site';
+
+const emblemImage = asset('/images/kan-emblem.webp');
+---
+
+<footer class="bg-white">
+  <!-- Desktop Footer -->
+  <div class="hidden md:block px-[var(--gutter)] pt-[clamp(48px,4.5vw,86px)] pb-[clamp(24px,2.2vw,42px)]">
+    <div class="grid grid-cols-[1.05fr_1fr] gap-[clamp(36px,4.17vw,80px)] pb-[clamp(32px,3vw,56px)] border-b border-black/20">
+      <div class="flex flex-col justify-between gap-[clamp(18px,1.5vw,28px)]">
+        <div class="w-full h-[clamp(280px,23.6vw,453px)] rounded-[6px] overflow-hidden border border-[#e5e0d8] bg-[#f6f4ef]">
+          <iframe
+            title={`${SITE.shortName} location in ${SITE.location}`}
+            src={SITE.mapsEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="size-full border-0"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-[clamp(24px,2.7vw,52px)] font-medium text-[clamp(15px,1.2vw,23px)] text-[#145035]">
+          <a
+            href={SITE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline underline-offset-4 hover:opacity-75 transition-opacity"
+          >
+            {SITE.phoneDisplay}
+          </a>
+          <a
+            href={SITE.mailtoUrl}
+            class="underline underline-offset-4 hover:opacity-75 transition-opacity"
+          >
+            {SITE.email}
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-[clamp(10px,0.85vw,16px)]">
+            <img
+              src={emblemImage}
+              alt={SITE.shortName}
+              width="320"
+              height="226"
+              loading="lazy"
+              class="h-[clamp(64px,6vw,116px)] w-auto object-contain"
+            />
+            <div class="text-[#268b7c] font-bold leading-none">
+              <p class="text-[clamp(20px,1.77vw,34px)]">KARYA AGRI</p>
+              <p class="text-[clamp(24px,2.13vw,41px)] mt-1">NUSANTARA</p>
+            </div>
+          </div>
+
+          <p class="mt-[clamp(14px,1.25vw,24px)] text-[clamp(13px,0.93vw,18px)] leading-[1.5] text-black max-w-[clamp(420px,33.3vw,640px)]">
+            {COPY.footer.description}
+          </p>
+        </div>
+
+        <div class="mt-[clamp(24px,2.1vw,40px)] grid grid-cols-2 gap-[clamp(28px,2.5vw,48px)] max-w-[clamp(340px,27vw,520px)]">
+          <div>
+            <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+              Sitemap
+            </h3>
+            <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-black/92">
+              {FOOTER_NAV.desktopSitemap.map((item) => (
+                <li>
+                  <a href={item.href} class="hover:text-[#145035] transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+              Product
+            </h3>
+            <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-[#3b4d3e]">
+              {FOOTER_NAV.desktopProducts.map((item) => (
+                <li>
+                  <a href={item.href} class="hover:text-[#145035] transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pt-[clamp(16px,1.25vw,24px)] text-center text-[clamp(12px,0.93vw,18px)] text-[#687066]">
+      {SITE.copyright}
+    </p>
+  </div>
+
+  <!-- Mobile Footer -->
+  <div class="md:hidden px-5 pt-10 pb-8 flex flex-col gap-6">
+    <div class="flex items-center gap-3">
+      <img
+        src={emblemImage}
+        alt={SITE.shortName}
+        width="320"
+        height="226"
+        loading="lazy"
+        class="h-[38px] w-[48px] object-contain"
+      />
+      <div class="font-semibold text-[14px] tracking-[0.56px] text-[#268b7c] leading-tight">
+        <p>KARYA AGRI</p>
+        <p>NUSANTARA</p>
+      </div>
+    </div>
+
+    <p class="text-[13px] leading-[1.45] text-black">{COPY.footer.description}</p>
+
+    <div class="grid grid-cols-2 gap-8">
+      <div class="flex flex-col gap-2.5">
+        <h3 class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
+        {FOOTER_NAV.mobileSitemap.map((item) =>
+          item.openQuote ? (
+            <button
+              type="button"
+              data-open-quote=""
+              class="text-[13px] text-[#3b4d3e] text-left cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ) : (
+            <a href={item.href} class="text-[13px] text-[#3b4d3e]">
+              {item.label}
+            </a>
+          )
+        )}
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <h3 class="font-medium text-[14px] text-[#145035]">Products</h3>
+        {FOOTER_NAV.mobileProducts.map((item) => (
+          <a href={item.href} class="text-[13px] text-[#3b4d3e]">
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5 font-medium text-[13px] text-[#145035]">
+      <a
+        href={SITE.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-2 w-fit"
+      >
+        {SITE.phoneDisplay}
+      </a>
+      <a href={SITE.mailtoUrl} class="underline underline-offset-2 w-fit">
+        {SITE.email}
+      </a>
+    </div>
+
+    <div class="border-t border-black/18 pt-4 flex flex-col gap-1.5 text-[11px] text-[#687066]">
+      <p>{SITE.copyright}</p>
+      <p>{COPY.footer.legalLinks}</p>
+    </div>
+  </div>
+</footer>

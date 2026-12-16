@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SITE, openQuoteModal } from '@/data/site';
+import { SITE, asset, openQuoteModal } from '@/data/site';
 
 export default function FloatingMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function FloatingMenu() {
   return (
     <div
       ref={containerRef}
-      className="fixed top-4 md:top-[clamp(14px,1.15vw,22px)] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-40px)] max-w-[350px] md:max-w-none md:w-[clamp(290px,22.9vw,440px)]"
+      className="fixed top-4 md:top-[var(--header-top)] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-40px)] max-w-[350px] md:max-w-none md:w-[clamp(290px,22.9vw,440px)]"
     >
       {isOpen ? (
         <nav
@@ -49,18 +49,18 @@ export default function FloatingMenu() {
             onClick={() => setIsOpen(false)}
             aria-expanded="true"
             aria-label="Close navigation menu"
-            className="flex h-[54px] md:h-[clamp(42px,2.92vw,56px)] items-center justify-between w-full cursor-pointer"
+            className="flex h-[54px] md:h-[var(--header-h)] items-center justify-between w-full cursor-pointer"
           >
             <span className="text-[15px] md:text-[clamp(13.5px,0.89vw,17px)] font-normal text-white">Menu</span>
             <img
-              src="/icons/menu-close-mobile.svg"
+              src={asset('/icons/menu-close-mobile.svg')}
               alt=""
               width={36}
               height={10}
               className="md:hidden h-[10px] w-[36px]"
             />
             <img
-              src="/icons/menu-close-light.svg"
+              src={asset('/icons/menu-close-light.svg')}
               alt=""
               width={56}
               height={12}
@@ -108,13 +108,13 @@ export default function FloatingMenu() {
 
           <div className="flex flex-col gap-2 md:gap-2.5 pt-5 md:pt-[clamp(18px,1.25vw,24px)]">
             <a
-              href={`mailto:${SITE.email}`}
+              href={SITE.mailtoUrl}
               className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
             >
               {SITE.email} {'\u2197'}
             </a>
             <a
-              href={`https://wa.me/${SITE.whatsappNumber}`}
+              href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
@@ -129,10 +129,10 @@ export default function FloatingMenu() {
           onClick={() => setIsOpen(true)}
           aria-expanded="false"
           aria-label="Open navigation menu"
-          className="bg-white border border-[#e5e0d8] rounded-[6px] flex h-[54px] md:h-[clamp(42px,2.92vw,56px)] items-center justify-between px-[18px] md:px-[clamp(18px,1.35vw,26px)] w-full cursor-pointer shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:border-[#cfc8bc] transition-colors"
+          className="bg-white border border-[#e5e0d8] rounded-[6px] flex h-[54px] md:h-[var(--header-h)] items-center justify-between px-[18px] md:px-[clamp(18px,1.35vw,26px)] w-full cursor-pointer shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:border-[#cfc8bc] transition-colors"
         >
           <img
-            src="/images/kan-emblem.webp"
+            src={asset('/images/kan-emblem.webp')}
             alt={SITE.shortName}
             width={320}
             height={226}
@@ -143,14 +143,14 @@ export default function FloatingMenu() {
           <span className="flex items-center gap-3 md:gap-0">
             <span className="md:hidden text-[15px] font-normal text-[#111]">Menu</span>
             <img
-              src="/icons/menu-bars-mobile.svg"
+              src={asset('/icons/menu-bars-mobile.svg')}
               alt=""
               width={36}
               height={9}
               className="md:hidden h-[9px] w-[36px]"
             />
             <img
-              src="/icons/menu-bars-dark.svg"
+              src={asset('/icons/menu-bars-dark.svg')}
               alt=""
               width={56}
               height={10}

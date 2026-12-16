@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Aspekta";
-  src: url("/fonts/AspektaVF.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --gutter: clamp(32px, 4.17vw, 80px);
+  --section-py: clamp(72px, 8.75vw, 168px);
+  --heading-section: clamp(34px, 3.33vw, 64px);
+  --header-top: clamp(14px, 1.15vw, 22px);
+  --header-h: clamp(42px, 2.92vw, 56px);
 }
 
 @theme {

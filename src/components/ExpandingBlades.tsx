@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TIMBER_LINES, openQuoteModal } from '@/data/site';
+import { TIMBER_LINES, asset, openQuoteModal } from '@/data/site';
 
 export default function ExpandingBlades() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -12,10 +12,10 @@ export default function ExpandingBlades() {
       className="bg-[#ebebeb] border-t border-[#dad5c9]"
     >
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 px-5 md:px-[clamp(32px,4.17vw,80px)] pt-14 md:pt-[clamp(64px,6.25vw,120px)] pb-6 md:pb-[clamp(28px,2.7vw,52px)]">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 px-5 md:px-[var(--gutter)] pt-14 md:pt-[clamp(64px,6.25vw,120px)] pb-6 md:pb-[clamp(28px,2.7vw,52px)]">
         <h2
           id="timber-lines-heading"
-          className="text-[28px] md:text-[clamp(34px,3.33vw,64px)] font-normal md:font-light leading-[1.16] md:leading-[1.06] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111]"
+          className="text-[28px] md:text-[var(--heading-section)] font-normal md:font-light leading-[1.16] md:leading-[1.06] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111]"
         >
           Three timber lines,
           <br />
@@ -45,7 +45,7 @@ export default function ExpandingBlades() {
               View catalog
             </span>
             <img
-              src="/icons/arrow-right-dark.svg"
+              src={asset('/icons/arrow-right-dark.svg')}
               alt=""
               width={16}
               height={16}
@@ -112,7 +112,7 @@ export default function ExpandingBlades() {
                           {line.ctaLabel}
                         </span>
                         <img
-                          src="/icons/arrow-diagonal-light.svg"
+                          src={asset('/icons/arrow-diagonal-light.svg')}
                           alt=""
                           width={18}
                           height={18}
@@ -134,7 +134,7 @@ export default function ExpandingBlades() {
                       {line.id}
                     </span>
                     <img
-                      src="/icons/arrow-diagonal-muted.svg"
+                      src={asset('/icons/arrow-diagonal-muted.svg')}
                       alt=""
                       width={20}
                       height={20}
