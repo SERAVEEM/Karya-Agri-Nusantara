@@ -1,0 +1,18 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Counter from '@/components/Counter';
+---
+
+<Layout title="Karya Agri Nusantara">
+  <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-start justify-center gap-6 px-6 py-16">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-semibold tracking-tight text-stone-900">
+        Karya Agri Nusantara
+      </h1>
+      <p class="text-stone-600">
+        Astro + React + Tailwind CSS v4 starter is ready.
+      </p>
+    </div>
+    <Counter client:load />
+  </main>
+</Layout>
