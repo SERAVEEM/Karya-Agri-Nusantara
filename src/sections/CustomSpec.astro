@@ -1,0 +1,46 @@
+---
+import { COPY, asset } from '@/data/site';
+---
+
+<section
+  id="custom-spec"
+  aria-labelledby="custom-spec-heading"
+  class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-9 md:pt-[clamp(40px,3.33vw,64px)] pb-11 md:pb-[clamp(44px,3.75vw,72px)]"
+>
+  <div class="h-px bg-[#dad5c9] mb-5 md:mb-[clamp(32px,2.92vw,56px)]" />
+
+  <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 lg:gap-12">
+    <div data-reveal="up" class="flex flex-col gap-3 md:gap-[clamp(10px,0.83vw,16px)]">
+      <p class="text-[11px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.06em] md:tracking-[0.08em] text-[#737373]">
+        {COPY.customSpec.eyebrow}
+      </p>
+      <h2
+        id="custom-spec-heading"
+        class="text-[26px] md:text-[clamp(28px,2.19vw,42px)] font-normal leading-[1.2] md:leading-[1.14] tracking-[-0.02em] text-[#111] max-w-[clamp(460px,40.6vw,780px)]"
+      >
+        {COPY.customSpec.title}
+      </h2>
+    </div>
+
+    <div data-reveal="up" class="flex flex-col items-start gap-5 md:gap-[clamp(16px,1.25vw,24px)]">
+      <p class="text-[15px] md:text-[clamp(13.5px,0.94vw,18px)] leading-[1.48] md:leading-[1.55] text-[#4a4a4a] max-w-[clamp(360px,29.2vw,560px)]">
+        {COPY.customSpec.body}
+      </p>
+
+      <button
+        type="button"
+        data-open-quote=""
+        class="bg-[#111] text-white rounded-full inline-flex items-center gap-2.5 md:gap-3 px-[22px] py-3.5 md:px-[clamp(20px,1.46vw,28px)] md:py-[clamp(12px,0.83vw,16px)] text-[14px] md:text-[clamp(13px,0.78vw,15px)] font-medium cursor-pointer hover:bg-[#222] transition-colors"
+      >
+        <span>{COPY.customSpec.cta}</span>
+        <img
+          src={asset('/icons/arrow-quote-light.svg')}
+          alt=""
+          width="16"
+          height="16"
+          class="size-[14px] md:size-[clamp(13px,0.83vw,16px)]"
+        />
+      </button>
+    </div>
+  </div>
+</section>

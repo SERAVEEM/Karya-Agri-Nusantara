@@ -1,7 +1,14 @@
 ---
-import { COPY, FOOTER_NAV, SITE, asset } from '@/data/site';
+import { COPY, FOOTER_NAV, SITE, asset, type PageId } from '@/data/site';
 
+interface Props {
+  activePage?: PageId;
+}
+
+const { activePage = 'home' } = Astro.props;
 const emblemImage = asset('/images/kan-emblem.webp');
+const mobileSitemap =
+  activePage === 'products' ? FOOTER_NAV.mobileSitemapProducts : FOOTER_NAV.mobileSitemapHome;
 ---
 
 <footer class="bg-white">
@@ -120,7 +127,7 @@ const emblemImage = asset('/images/kan-emblem.webp');
     <div class="grid grid-cols-2 gap-8">
       <div class="flex flex-col gap-2.5">
         <h3 class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
-        {FOOTER_NAV.mobileSitemap.map((item) =>
+        {mobileSitemap.map((item) =>
           item.openQuote ? (
             <button
               type="button"

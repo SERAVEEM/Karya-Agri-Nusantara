@@ -1,0 +1,28 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import FloatingMenu from '@/components/FloatingMenu';
+import CatalogHeader from '@/sections/CatalogHeader.astro';
+import ProductCatalog from '@/components/ProductCatalog';
+import CustomSpec from '@/sections/CustomSpec.astro';
+import DirectContact from '@/sections/DirectContact.astro';
+import Footer from '@/sections/Footer.astro';
+import QuoteModal from '@/components/QuoteModal';
+import { SITE } from '@/data/site';
+---
+
+<Layout
+  title={`Export Timber Catalog — ${SITE.legalName}`}
+  description="Browse CV. Karya Agri Nusantara export timber lines: Wood Pallets, Wood Pellets, and 100% Mahogany Wood Shavings with technical specifications and direct mill quotes."
+>
+  <FloatingMenu client:load activePage="products" />
+
+  <main>
+    <CatalogHeader />
+    <ProductCatalog client:load />
+    <CustomSpec />
+    <DirectContact />
+  </main>
+
+  <Footer activePage="products" />
+  <QuoteModal client:load />
+</Layout>

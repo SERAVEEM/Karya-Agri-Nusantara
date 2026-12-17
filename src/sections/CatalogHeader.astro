@@ -1,0 +1,46 @@
+---
+import { COPY, ROUTES, SITE, asset } from '@/data/site';
+---
+
+<section class="relative bg-[#ebebeb]">
+  <header class="hidden md:flex absolute top-[var(--header-top)] inset-x-0 z-20 h-[var(--header-h)] items-center justify-between px-[var(--gutter)]">
+    <a
+      href={ROUTES.home}
+      aria-label={`${SITE.shortName} Home`}
+      class="block h-[clamp(44px,3.6vw,68px)] w-auto shrink-0"
+    >
+      <img
+        src={asset('/images/kan-emblem.webp')}
+        alt={SITE.shortName}
+        width="320"
+        height="226"
+        class="h-full w-auto object-contain"
+      />
+    </a>
+
+    <button
+      type="button"
+      data-open-quote=""
+      class="px-2 py-2 text-[clamp(13px,0.89vw,17px)] tracking-[-0.005em] text-[#111] hover:opacity-75 transition-opacity cursor-pointer"
+    >
+      {COPY.contact.cta}
+    </button>
+  </header>
+
+  <div class="pt-[104px] md:pt-[clamp(112px,9.48vw,182px)] pb-7 md:pb-[clamp(32px,2.92vw,56px)] px-5 md:px-[var(--gutter)]">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 lg:gap-12">
+      <div class="flex flex-col gap-3 md:gap-[clamp(10px,0.83vw,16px)]">
+        <p class="text-[11px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] text-[#737373]">
+          {COPY.catalog.eyebrow}
+        </p>
+        <h1 class="text-[36px] md:text-[clamp(40px,3.96vw,76px)] font-light leading-[1.14] md:leading-[1.08] tracking-[-0.02em] md:tracking-[-0.03em] text-[#111] max-w-[clamp(520px,49vw,940px)]">
+          {COPY.catalog.title}
+        </h1>
+      </div>
+
+      <p class="text-[15px] md:text-[clamp(13.5px,0.94vw,18px)] leading-[1.48] md:leading-[1.55] text-[#4a4a4a] lg:max-w-[clamp(320px,27vw,520px)]">
+        {COPY.catalog.lead}
+      </p>
+    </div>
+  </div>
+</section>

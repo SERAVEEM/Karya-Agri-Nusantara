@@ -1,12 +1,22 @@
 export type TimberProductName = 'Wood Pallets' | 'Wood Pellets' | 'Wood Shavings';
+export type ProductCategoryKey = 'all' | 'industrial' | 'biomass' | 'bedding';
+export type PageId = 'home' | 'products';
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
 
 export interface TimberLine {
   id: string;
   title: TimberProductName;
+  filterKey: Exclude<ProductCategoryKey, 'all'>;
   category: string;
+  catalogCategory: string;
   description: string;
   desktopSpecs: string;
   mobileSpecs: string;
+  specs: ProductSpec[];
   ctaLabel: string;
   image: string;
   width: number;
@@ -28,12 +38,24 @@ export interface NavItem {
   openQuote?: boolean;
 }
 
+export interface CatalogFilter {
+  key: ProductCategoryKey;
+  desktopLabel: string;
+  mobileLabel: string;
+}
+
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Prefix a root-relative public asset path with the configured Astro base URL. */
+/** Prefix a root-relative public asset or route path with the configured Astro base URL. */
 export function asset(path: string): string {
-  return `${BASE}/${path.replace(/^\//, '')}`;
+  const clean = path.replace(/^\//, '');
+  return clean ? `${BASE}/${clean}` : `${BASE}/`;
 }
+
+export const ROUTES = {
+  home: asset('/'),
+  products: asset('/products/'),
+} as const;
 
 export const QUOTE_EVENT = 'kan:open-quote';
 
@@ -60,6 +82,13 @@ export const SITE = {
   copyright: '© 2026 Karya Agri Nusantara. All Rights Reserved.',
 } as const;
 
+export function buildWhatsAppProductUrl(product: TimberProductName): string {
+  const text = encodeURIComponent(
+    `Hello ${SITE.legalName}, I would like to inquire about ${product}.`
+  );
+  return `${SITE.whatsappUrl}?text=${text}`;
+}
+
 export const COPY = {
   hero: {
     headlineLine1: 'We organise export, precision timber,',
@@ -78,6 +107,18 @@ export const COPY = {
       "We focus on providing wood-based products for industrial and commercial applications. With a commitment to long-term business relationships, we deliver reliable sourcing, consistent communication, and solutions tailored to each customer's requirements.",
     ],
   },
+  catalog: {
+    eyebrow: 'EXPORT TIMBER CATALOG · INDONESIA',
+    title: 'Timber lines milled for global transit.',
+    lead: 'Indonesian wood-based products for industrial and commercial applications, connecting forestry resources to global buyers.',
+    meta: '03 EXPORT LINES · EXPANDABLE CATALOG',
+  },
+  customSpec: {
+    eyebrow: 'BESPOKE MILLING & NEW LINES',
+    title: 'Need custom dimensions or container specifications?',
+    body: 'Open to discussing product specifications, Fine or Medium grades, order quantities, and supply requirements tailored to your industrial needs.',
+    cta: 'Request Custom Spec',
+  },
   contact: {
     heading: 'We are ready to plan your next shipment.',
     mobileHeadingLine1: 'We are ready to plan',
@@ -91,28 +132,41 @@ export const COPY = {
   },
 } as const;
 
+export const CATALOG_FILTERS: CatalogFilter[] = [
+  { key: 'all', desktopLabel: 'All (03)', mobileLabel: 'All (03)' },
+  { key: 'industrial', desktopLabel: 'Industrial (01)', mobileLabel: 'Industrial' },
+  { key: 'biomass', desktopLabel: 'Biomass (01)', mobileLabel: 'Biomass' },
+  { key: 'bedding', desktopLabel: 'Bedding (01)', mobileLabel: 'Bedding' },
+];
+
 export const FOOTER_NAV = {
   desktopSitemap: [
-    { label: 'About', href: '#mill-story' },
-    { label: 'Mill Craft', href: '#mill-story' },
-    { label: 'Process', href: '#process' },
-    { label: 'Timber Lines', href: '#timber-lines' },
+    { label: 'About', href: `${ROUTES.home}#mill-story` },
+    { label: 'Mill Craft', href: `${ROUTES.home}#mill-story` },
+    { label: 'Process', href: `${ROUTES.home}#process` },
+    { label: 'Timber Lines', href: ROUTES.products },
   ] satisfies NavItem[],
   desktopProducts: [
-    { label: 'Wood Shavings', href: '#timber-lines' },
-    { label: 'Wood Pallets', href: '#timber-lines' },
-    { label: 'Wood Pellets', href: '#timber-lines' },
+    { label: 'Wood Shavings', href: ROUTES.products },
+    { label: 'Wood Pallets', href: ROUTES.products },
+    { label: 'Wood Pellets', href: ROUTES.products },
   ] satisfies NavItem[],
-  mobileSitemap: [
-    { label: 'Home', href: '#home' },
-    { label: 'Products', href: '#timber-lines' },
-    { label: 'Why KAN', href: '#process' },
+  mobileSitemapHome: [
+    { label: 'Home', href: ROUTES.home },
+    { label: 'Products', href: ROUTES.products },
+    { label: 'Why KAN', href: `${ROUTES.home}#process` },
+    { label: 'Contact', openQuote: true },
+  ] satisfies NavItem[],
+  mobileSitemapProducts: [
+    { label: 'Home', href: ROUTES.home },
+    { label: 'Catalog', href: ROUTES.products },
+    { label: 'Custom Specs', href: `${ROUTES.products}#custom-spec` },
     { label: 'Contact', openQuote: true },
   ] satisfies NavItem[],
   mobileProducts: [
-    { label: 'Wood Pallets', href: '#timber-lines' },
-    { label: 'Wood Pellets', href: '#timber-lines' },
-    { label: 'Wood Shavings', href: '#timber-lines' },
+    { label: 'Wood Pallets', href: ROUTES.products },
+    { label: 'Wood Pellets', href: ROUTES.products },
+    { label: 'Wood Shavings', href: ROUTES.products },
   ] satisfies NavItem[],
 };
 
@@ -120,11 +174,18 @@ export const TIMBER_LINES: TimberLine[] = [
   {
     id: '01',
     title: 'Wood Pallets',
+    filterKey: 'industrial',
     category: 'EXPORT & INDUSTRIAL',
+    catalogCategory: 'INDUSTRIAL · EXPORT GRADE',
     description:
       'Wooden platforms designed for handling, storing, and transporting goods. Suitable for warehousing, logistics, and industrial supply chains.',
     desktopSpecs: 'EXPORT GRADE  |  KILN-DRIED  |  CUSTOM LOAD',
     mobileSpecs: 'WAREHOUSING  /  LOGISTICS  /  CUSTOM SPECS',
+    specs: [
+      { label: 'TREATMENT', value: 'ISPM-15 HT' },
+      { label: 'MOISTURE', value: '< 20% KD' },
+      { label: 'DISPATCH', value: '40FT HC FCL' },
+    ],
     ctaLabel: 'Explore Wood Pallets',
     image: asset('/images/blade-pallets.webp'),
     width: 1440,
@@ -133,11 +194,18 @@ export const TIMBER_LINES: TimberLine[] = [
   {
     id: '02',
     title: 'Wood Pellets',
+    filterKey: 'biomass',
     category: 'BIOMASS FUEL',
+    catalogCategory: 'BIOMASS · RENEWABLE FUEL',
     description:
       'Compressed biomass fuel made from processed wood materials. Commonly used for heating systems, industrial boilers, and biomass energy applications.',
     desktopSpecs: 'HIGH CALORIFIC  |  LOW ASH  |  BULK FCL',
     mobileSpecs: 'BIOMASS FUEL  /  INDUSTRIAL BOILERS  /  BULK FCL',
+    specs: [
+      { label: 'DIAMETER', value: '6MM / 8MM' },
+      { label: 'ASH CONTENT', value: '< 1.5% LOW' },
+      { label: 'PACKING', value: 'JUMBO / BULK' },
+    ],
     ctaLabel: 'Explore Wood Pellets',
     image: asset('/images/blade-pellets.webp'),
     width: 1440,
@@ -146,11 +214,18 @@ export const TIMBER_LINES: TimberLine[] = [
   {
     id: '03',
     title: 'Wood Shavings',
+    filterKey: 'bedding',
     category: '100% MAHOGANY WOOD',
+    catalogCategory: 'BEDDING · 100% MAHOGANY',
     description:
       'Produced from 100% Mahogany wood-processing activities, available in Fine and Medium grades for animal bedding and industrial uses depending on customer specifications.',
     desktopSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
     mobileSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
+    specs: [
+      { label: 'SCREENING', value: 'LOW DUST' },
+      { label: 'MOISTURE', value: '< 15% KD' },
+      { label: 'PACKING', value: 'PRESSED BALES' },
+    ],
     ctaLabel: 'Explore Wood Shavings',
     image: asset('/images/blade-shavings.webp'),
     width: 1440,

@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { SITE, asset, openQuoteModal } from '@/data/site';
+import { ROUTES, SITE, asset, openQuoteModal, type PageId } from '@/data/site';
 
-export default function FloatingMenu() {
+interface FloatingMenuProps {
+  activePage?: PageId;
+}
+
+export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -26,12 +30,13 @@ export default function FloatingMenu() {
     };
   }, [isOpen]);
 
-  const navigateTo = (hash: string) => {
+  const navigateHome = () => {
     setIsOpen(false);
-    const target = document.querySelector(hash);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (activePage === 'home') {
+      document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' });
+      return;
     }
+    window.location.href = ROUTES.home;
   };
 
   return (
@@ -71,23 +76,40 @@ export default function FloatingMenu() {
           <div className="flex flex-col pt-2 md:pt-2.5 w-full">
             <button
               type="button"
-              onClick={() => navigateTo('#home')}
+              onClick={navigateHome}
               className="border-b border-white/16 flex gap-3 md:gap-3.5 items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left cursor-pointer hover:opacity-90"
             >
-              <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
-              <span className="font-medium text-[16px] md:text-[clamp(15px,0.94vw,18px)] text-white">Home</span>
+              {activePage === 'home' && (
+                <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
+              )}
+              <span
+                className={`text-[16px] md:text-[clamp(15px,0.94vw,18px)] ${
+                  activePage === 'home'
+                    ? 'font-medium text-white'
+                    : 'font-normal text-white/88 hover:text-white'
+                }`}
+              >
+                Home
+              </span>
             </button>
 
             <a
-              href="#timber-lines"
+              href={ROUTES.products}
               onClick={() => setIsOpen(false)}
-              className="border-b border-white/16 flex items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left text-[16px] md:text-[clamp(15px,0.94vw,18px)] text-white/88 hover:text-white transition-colors"
+              className={`border-b border-white/16 flex gap-3 md:gap-3.5 items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left text-[16px] md:text-[clamp(15px,0.94vw,18px)] transition-colors ${
+                activePage === 'products'
+                  ? 'font-medium text-white'
+                  : 'text-white/88 hover:text-white'
+              }`}
             >
-              Products
+              {activePage === 'products' && (
+                <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
+              )}
+              <span>Products</span>
             </a>
 
             <a
-              href="#mill-story"
+              href={activePage === 'home' ? '#mill-story' : `${ROUTES.home}#mill-story`}
               onClick={() => setIsOpen(false)}
               className="hidden md:flex border-b border-white/16 items-center py-[clamp(16px,1.25vw,24px)] w-full text-left text-[clamp(15px,0.94vw,18px)] text-white/86 hover:text-white transition-colors"
             >

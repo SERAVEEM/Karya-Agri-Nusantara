@@ -1,0 +1,149 @@
+import { useState } from 'react';
+import {
+  CATALOG_FILTERS,
+  COPY,
+  TIMBER_LINES,
+  asset,
+  buildWhatsAppProductUrl,
+  openQuoteModal,
+  type ProductCategoryKey,
+} from '@/data/site';
+
+export default function ProductCatalog() {
+  const [activeFilter, setActiveFilter] = useState<ProductCategoryKey>('all');
+
+  const visibleLines =
+    activeFilter === 'all'
+      ? TIMBER_LINES
+      : TIMBER_LINES.filter((line) => line.filterKey === activeFilter);
+
+  const countLabel =
+    activeFilter === 'all'
+      ? COPY.catalog.meta
+      : `0${visibleLines.length} MATCHING LINE · EXPANDABLE CATALOG`;
+
+  return (
+    <section aria-label="Product catalog" className="bg-[#ebebeb]">
+      {/* Filter Bar */}
+      <div className="px-5 md:px-[var(--gutter)] pb-7 md:pb-[clamp(24px,2.1vw,40px)]">
+        <div className="md:border-b md:border-[#dad5c9] md:pb-[clamp(14px,1.04vw,20px)] flex items-center justify-between gap-4">
+          <div role="tablist" aria-label="Filter products by category" className="flex flex-wrap gap-2">
+            {CATALOG_FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter.key;
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(filter.key)}
+                  className={`rounded-full px-3.5 py-2 md:px-[clamp(14px,1.04vw,20px)] md:py-[clamp(7px,0.52vw,10px)] text-[13px] md:text-[clamp(12px,0.73vw,14px)] leading-[18px] cursor-pointer transition-colors ${
+                    isSelected
+                      ? 'bg-[#111] text-white font-medium border border-[#111]'
+                      : 'border border-[#dad5c9] text-[#4a4a4a] hover:border-[#111] hover:text-[#111]'
+                  }`}
+                >
+                  <span className="md:hidden">{filter.mobileLabel}</span>
+                  <span className="hidden md:inline">{filter.desktopLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="hidden md:inline text-[clamp(10px,0.625vw,12px)] tracking-[0.06em] tabular-nums text-[#737373]">
+            {countLabel}
+          </span>
+        </div>
+      </div>
+
+      {/* Product Cards Stack */}
+      <div className="px-5 md:px-[var(--gutter)] pb-11 md:pb-[clamp(56px,5vw,96px)] flex flex-col gap-5 md:gap-[clamp(20px,1.67vw,32px)]">
+        {visibleLines.map((line) => (
+          <article
+            key={line.id}
+            className="bg-white p-5 md:p-[clamp(24px,2.08vw,40px)] flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-[18px] lg:gap-[clamp(28px,3.1vw,60px)] lg:h-[clamp(420px,31.25vw,600px)]"
+          >
+            {/* Info Column */}
+            <div className="flex flex-col justify-between gap-[18px] lg:gap-0 lg:h-full lg:w-[43%] lg:shrink-0">
+              <div className="flex items-center justify-between">
+                <span className="font-light text-[36px] md:text-[clamp(40px,3.33vw,64px)] leading-none tracking-[-0.03em] tabular-nums text-[#111]">
+                  {line.id}
+                </span>
+                <span className="text-[10px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.06em] md:tracking-[0.08em] text-[#737373]">
+                  {line.catalogCategory}
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-3.5 md:gap-[clamp(14px,1.04vw,20px)]">
+                <h2 className="text-[26px] md:text-[clamp(28px,2.29vw,44px)] font-normal leading-[1.15] tracking-[-0.02em] text-[#111]">
+                  {line.title}
+                </h2>
+                <p className="text-[15px] md:text-[clamp(13.5px,0.94vw,18px)] leading-[1.48] md:leading-[1.55] text-[#4a4a4a] max-w-[clamp(420px,33.3vw,640px)]">
+                  {line.description}
+                </p>
+
+                <div className="border-t border-[#dad5c9] pt-4 md:pt-[clamp(12px,0.94vw,18px)]">
+                  <dl className="flex items-start justify-between lg:justify-start lg:gap-[clamp(24px,2.3vw,44px)]">
+                    {line.specs.map((spec) => (
+                      <div key={spec.label} className="flex flex-col gap-0.5 md:gap-1">
+                        <dt className="text-[10px] md:text-[clamp(9.5px,0.57vw,11px)] tracking-[0.04em] md:tracking-[0.06em] text-[#737373]">
+                          {spec.label}
+                        </dt>
+                        <dd className="font-medium text-[13px] md:text-[clamp(13px,0.78vw,15px)] text-[#111]">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => openQuoteModal(line.title)}
+                  className="flex items-center gap-2.5 md:gap-[clamp(10px,0.83vw,16px)] cursor-pointer group"
+                >
+                  <span className="font-medium text-[15px] md:text-[clamp(14px,0.94vw,18px)] text-[#111]">
+                    Request a Quote
+                  </span>
+                  <span className="border-[1.25px] border-[#111] rounded-full size-[42px] md:size-[clamp(38px,2.7vw,52px)] flex items-center justify-center group-hover:bg-[#111]/5 transition-colors">
+                    <img
+                      src={asset('/icons/arrow-quote-dark.svg')}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="size-[14px] md:size-[clamp(13px,0.83vw,16px)] transition-transform group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </button>
+
+                <a
+                  href={buildWhatsAppProductUrl(line.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] text-[#4a4a4a] underline underline-offset-4 hover:text-[#111] transition-colors"
+                >
+                  <span className="md:hidden">WhatsApp</span>
+                  <span className="hidden md:inline">WhatsApp Desk</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Product Image */}
+            <div className="relative h-[210px] sm:h-[300px] lg:h-full w-full lg:flex-1 rounded-[10px] overflow-hidden bg-black">
+              <img
+                src={line.image}
+                alt={line.title}
+                width={line.width}
+                height={line.height}
+                loading="lazy"
+                className="size-full object-cover"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

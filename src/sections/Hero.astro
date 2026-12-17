@@ -1,5 +1,5 @@
 ---
-import { COPY, SITE, asset } from '@/data/site';
+import { COPY, ROUTES, SITE, asset } from '@/data/site';
 
 const videoFiles = Object.keys(import.meta.glob('/public/video/hero.{mp4,webm}'));
 const hasMp4 = videoFiles.includes('/public/video/hero.mp4');
@@ -94,7 +94,7 @@ const hasHeroVideo = hasMp4 || hasWebm;
       </p>
 
       <a
-        href="#timber-lines"
+        href={ROUTES.products}
         class="inline-flex items-center justify-center rounded-full bg-white md:bg-[#e9ecee] border border-white md:border-[#e9ecee] px-6 py-[13px] md:px-[clamp(14px,1.04vw,20px)] md:py-[clamp(5px,0.42vw,8px)] text-[13px] md:text-[clamp(11px,0.83vw,16px)] font-medium md:font-[450] md:uppercase tracking-[0.02em] text-[#111] md:text-[#17161c] hover:bg-white transition-colors whitespace-nowrap shrink-0"
       >
         {COPY.hero.cta}

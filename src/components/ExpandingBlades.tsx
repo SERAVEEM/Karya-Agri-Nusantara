@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TIMBER_LINES, asset, openQuoteModal } from '@/data/site';
+import { ROUTES, TIMBER_LINES, asset, openQuoteModal } from '@/data/site';
 
 export default function ExpandingBlades() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,23 +23,21 @@ export default function ExpandingBlades() {
         </h2>
 
         {/* Mobile catalog link */}
-        <button
-          type="button"
-          onClick={() => openQuoteModal(activeLine.title)}
-          className="lg:hidden py-1 text-[14px] font-medium text-[#111] underline underline-offset-4 text-left w-fit cursor-pointer"
+        <a
+          href={ROUTES.products}
+          className="lg:hidden py-1 text-[14px] font-medium text-[#111] underline underline-offset-4 text-left w-fit"
         >
           View catalog {'\u2192'}
-        </button>
+        </a>
 
         {/* Desktop controls */}
         <div className="hidden lg:flex items-center gap-[clamp(18px,1.67vw,32px)] shrink-0">
           <span className="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] tabular-nums text-[#737373]">
             {activeLine.id} | 03
           </span>
-          <button
-            type="button"
-            onClick={() => openQuoteModal(activeLine.title)}
-            className="flex items-center gap-2.5 cursor-pointer group"
+          <a
+            href={ROUTES.products}
+            className="flex items-center gap-2.5 group"
           >
             <span className="font-medium text-[clamp(13px,0.83vw,16px)] text-[#111] underline underline-offset-4 group-hover:opacity-75 transition-opacity">
               View catalog
@@ -51,7 +49,7 @@ export default function ExpandingBlades() {
               height={16}
               className="size-[clamp(13px,0.83vw,16px)] transition-transform group-hover:translate-x-0.5"
             />
-          </button>
+          </a>
         </div>
       </div>
 
