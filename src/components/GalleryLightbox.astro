@@ -1,0 +1,166 @@
+---
+import { asset } from '@/data/site';
+---
+
+<dialog
+  id="gallery-lightbox"
+  aria-labelledby="gallery-lightbox-caption"
+  class="m-auto p-0 border-0 bg-transparent max-w-[92vw] max-h-[92svh] overflow-visible opacity-0 transition-opacity duration-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)] [&.is-open]:opacity-100 backdrop:bg-black/80 backdrop:backdrop-blur-[6px] backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-[520ms] [&.is-open]:backdrop:opacity-100 motion-reduce:transition-none"
+>
+  <div class="relative flex flex-col items-center gap-3.5 opacity-0 scale-[0.86] translate-y-6 transition-[opacity,transform] duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)] [.is-open_&]:opacity-100 [.is-open_&]:scale-100 [.is-open_&]:translate-y-0 motion-reduce:transition-none motion-reduce:transform-none">
+    <button
+      type="button"
+      data-gallery-close
+      aria-label="Close photo preview"
+      class="self-end bg-white border border-[#dad5c9] rounded-full size-9 md:size-10 flex items-center justify-center cursor-pointer shadow-md hover:border-[#111] transition-colors"
+    >
+      <img
+        src={asset('/icons/modal-close-dark.svg')}
+        alt=""
+        width="18"
+        height="18"
+        class="size-4"
+      />
+    </button>
+
+    <div class="relative flex items-center justify-center">
+      <button
+        type="button"
+        data-gallery-prev
+        aria-label="Previous photo"
+        class="absolute left-2.5 md:-left-16 z-10 bg-white/92 border border-[#dad5c9] rounded-full size-10 md:size-11 flex items-center justify-center cursor-pointer shadow-md hover:bg-white hover:border-[#111] transition-colors"
+      >
+        <img
+          src={asset('/icons/arrow-left-dark.svg')}
+          alt=""
+          width="20"
+          height="20"
+          class="size-4 md:size-[18px]"
+        />
+      </button>
+
+      <img
+        id="gallery-lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[80svh] max-w-[88vw] md:max-w-[76vw] w-auto h-auto rounded-[12px] bg-black object-contain shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+      />
+
+      <button
+        type="button"
+        data-gallery-next
+        aria-label="Next photo"
+        class="absolute right-2.5 md:-right-16 z-10 bg-white/92 border border-[#dad5c9] rounded-full size-10 md:size-11 flex items-center justify-center cursor-pointer shadow-md hover:bg-white hover:border-[#111] transition-colors"
+      >
+        <img
+          src={asset('/icons/arrow-right-dark.svg')}
+          alt=""
+          width="20"
+          height="20"
+          class="size-4 md:size-[18px]"
+        />
+      </button>
+    </div>
+
+    <p
+      id="gallery-lightbox-caption"
+      class="text-[13px] md:text-[14px] text-white/90 text-center max-w-[min(90vw,560px)]"
+    />
+  </div>
+</dialog>
+
+<script>
+  interface LightboxItem {
+    src: string;
+    alt: string;
+  }
+
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const lightboxImg = document.getElementById('gallery-lightbox-img') as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById('gallery-lightbox-caption');
+
+  if (dialog && lightboxImg && lightboxCaption) {
+    let items: LightboxItem[] = [];
+    let closeTimer: number | undefined;
+    let activeIndex = 0;
+
+    const showAt = (index: number) => {
+      if (items.length === 0) return;
+      activeIndex = (index + items.length) % items.length;
+      const item = items[activeIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      lightboxCaption.textContent = item.alt;
+    };
+
+    const openWith = (nextItems: LightboxItem[], startIndex: number) => {
+      if (nextItems.length === 0) return;
+      items = nextItems;
+      if (closeTimer !== undefined) {
+        window.clearTimeout(closeTimer);
+        closeTimer = undefined;
+      }
+      showAt(startIndex);
+      if (!dialog.open) {
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+        void dialog.offsetWidth;
+      }
+      requestAnimationFrame(() => dialog.classList.add('is-open'));
+    };
+
+    const closeLightbox = () => {
+      if (!dialog.open || closeTimer !== undefined) return;
+      dialog.classList.remove('is-open');
+      const finish = () => {
+        closeTimer = undefined;
+        if (dialog.open) dialog.close();
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finish();
+        return;
+      }
+      closeTimer = window.setTimeout(finish, 560);
+    };
+
+    const galleryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+    if (galleryButtons.length > 0) {
+      const galleryItems = galleryButtons
+        .map((btn) => ({
+          src: btn.dataset.gallerySrc ?? '',
+          alt: btn.dataset.galleryAlt ?? '',
+        }))
+        .filter((item) => item.src !== '');
+
+      galleryButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openWith(galleryItems, idx));
+      });
+    }
+
+    window.addEventListener('kan:open-lightbox', (event) => {
+      const custom = event as CustomEvent<{ items?: LightboxItem[]; index?: number }>;
+      if (custom.detail?.items && custom.detail.items.length > 0) {
+        openWith(custom.detail.items, custom.detail.index ?? 0);
+      }
+    });
+
+    dialog.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showAt(activeIndex - 1));
+    dialog.querySelector('[data-gallery-next]')?.addEventListener('click', () => showAt(activeIndex + 1));
+    dialog.querySelector('[data-gallery-close]')?.addEventListener('click', closeLightbox);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeLightbox();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showAt(activeIndex - 1);
+      if (event.key === 'ArrowRight') showAt(activeIndex + 1);
+    });
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
+  }
+</script>

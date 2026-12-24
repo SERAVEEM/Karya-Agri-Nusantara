@@ -1,4 +1,5 @@
 ---
+import DesktopHeader from '@/components/DesktopHeader.astro';
 import { COPY, ROUTES, SITE, asset } from '@/data/site';
 
 const videoFiles = Object.keys(import.meta.glob('/public/video/hero.{mp4,webm}'));
@@ -57,29 +58,7 @@ const hasHeroVideo = hasMp4 || hasWebm;
     </picture>
   )}
 
-  <header class="hidden md:flex absolute top-[var(--header-top)] inset-x-0 z-20 h-[var(--header-h)] items-center justify-between px-[var(--gutter)]">
-    <a
-      href="#home"
-      aria-label={`${SITE.shortName} Home`}
-      class="block h-[clamp(44px,3.6vw,68px)] w-auto shrink-0"
-    >
-      <img
-        src={asset('/images/kan-emblem.webp')}
-        alt={SITE.shortName}
-        width="320"
-        height="226"
-        class="h-full w-auto object-contain"
-      />
-    </a>
-
-    <button
-      type="button"
-      data-open-quote=""
-      class="px-2 py-2 text-[clamp(13px,0.89vw,17px)] tracking-[-0.005em] text-white hover:opacity-80 transition-opacity cursor-pointer"
-    >
-      {COPY.contact.cta}
-    </button>
-  </header>
+  <DesktopHeader lightText logoHref="#home" />
 
   <div class="relative z-10 mx-auto w-full max-w-[clamp(380px,54vw,1040px)] px-6 pb-[52px] md:pb-[clamp(56px,13vh,165px)] pt-28 flex flex-col items-center">
     <h1 class="max-w-[342px] md:max-w-[clamp(560px,50vw,960px)] text-center font-medium md:font-[450] text-[30px] md:text-[clamp(30px,2.78vw,53.33px)] leading-[1.2] tracking-[-0.02em] text-white md:text-[#e9ecee]">

@@ -1,0 +1,36 @@
+---
+import { COPY, ROUTES, SITE, asset } from '@/data/site';
+
+interface Props {
+  lightText?: boolean;
+  logoHref?: string;
+}
+
+const { lightText = false, logoHref = ROUTES.home } = Astro.props;
+---
+
+<header class="hidden md:flex absolute top-[var(--header-top)] inset-x-0 z-20 h-[var(--header-h)] items-center justify-between px-[var(--gutter)]">
+  <a
+    href={logoHref}
+    aria-label={`${SITE.shortName} Home`}
+    class="block h-[clamp(44px,3.6vw,68px)] w-auto shrink-0"
+  >
+    <img
+      src={asset('/images/kan-emblem.webp')}
+      alt={SITE.shortName}
+      width="320"
+      height="226"
+      class="h-full w-auto object-contain"
+    />
+  </a>
+
+  <button
+    type="button"
+    data-open-quote=""
+    class={`px-2 py-2 text-[clamp(13px,0.89vw,17px)] tracking-[-0.005em] transition-opacity cursor-pointer ${
+      lightText ? 'text-white hover:opacity-80' : 'text-[#111] hover:opacity-75'
+    }`}
+  >
+    {COPY.contact.cta}
+  </button>
+</header>

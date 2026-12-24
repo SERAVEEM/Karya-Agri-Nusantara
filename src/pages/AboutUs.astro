@@ -1,0 +1,164 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import FloatingMenu from '@/components/FloatingMenu';
+import DesktopHeader from '@/components/DesktopHeader.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import RevealWords from '@/components/RevealWords.astro';
+import GlobalReach from '@/sections/GlobalReach.astro';
+import Footer from '@/sections/Footer.astro';
+import QuoteModal from '@/components/QuoteModal';
+import { COPY, SITE } from '@/data/site';
+---
+
+<Layout
+  title={`About Us — ${SITE.legalName}`}
+  description="Learn about CV. Karya Agri Nusantara, an Indonesian timber export company in Malang supplying Wood Pallets, Wood Pellets, and Wood Shavings."
+>
+  <FloatingMenu client:load activePage="about" />
+
+  <main>
+    <section aria-labelledby="about-heading" class="relative bg-[#ebebeb] min-h-svh flex flex-col justify-center">
+      <DesktopHeader />
+
+      <div class="w-full pt-[104px] md:pt-[clamp(96px,7vw,136px)] pb-14 md:pb-[clamp(48px,4.5vw,88px)] px-5 md:px-[var(--gutter)]">
+        <h1
+          id="about-heading"
+          data-reveal="words"
+          class="text-[34px] md:text-[clamp(38px,3.75vw,72px)] font-normal leading-[1.15] md:leading-[1.12] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111] max-w-[clamp(480px,56vw,1060px)]"
+        >
+          <RevealWords text={COPY.about.heading} />
+        </h1>
+
+        <div class="h-px bg-black/20 my-7 md:my-[clamp(32px,3.125vw,60px)]" />
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-[clamp(32px,4vw,72px)] items-start">
+          <div data-reveal="up" class="flex items-center gap-3">
+            <span class="bg-[#111] size-2 md:size-[9px] shrink-0" aria-hidden="true" />
+            <span class="text-[16px] md:text-[clamp(16px,1.04vw,20px)] text-[#111]">
+              {COPY.about.label}
+            </span>
+          </div>
+
+          <div
+            data-reveal="up"
+            class="flex flex-col gap-5 md:gap-[clamp(20px,1.8vw,34px)] text-[17px] md:text-[clamp(16px,1.09vw,21px)] leading-[1.55] md:leading-[1.6] text-[#2b2b2b] max-w-[clamp(420px,38vw,720px)]"
+          >
+            {COPY.about.paragraphs.map((text) => (
+              <p>{text}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {COPY.about.features.map((feature) => {
+      const isImageLeft = feature.imagePosition === 'left';
+      return (
+        <section
+          aria-labelledby={`${feature.id}-heading`}
+          class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] py-14 md:py-[clamp(56px,5.5vw,96px)] md:min-h-svh flex items-center"
+        >
+          <div class="w-full max-w-[clamp(960px,84vw,1440px)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[clamp(40px,4.5vw,84px)] items-center">
+            <div
+              data-reveal="up"
+              class={`flex flex-col gap-5 md:gap-[clamp(18px,1.6vw,28px)] ${
+                isImageLeft ? 'lg:order-2' : ''
+              }`}
+            >
+              <h2
+                id={`${feature.id}-heading`}
+                class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111]"
+              >
+                {feature.heading}
+              </h2>
+
+              <div class="flex flex-col gap-4 md:gap-[clamp(16px,1.4vw,24px)] text-[17px] md:text-[clamp(16px,1.04vw,20px)] leading-[1.55] md:leading-[1.6] text-[#2b2b2b] max-w-[clamp(400px,36vw,580px)]">
+                {feature.paragraphs.map((text) => (
+                  <p>{text}</p>
+                ))}
+              </div>
+            </div>
+
+            <div
+              data-reveal="fade"
+              class={`rounded-[16px] md:rounded-[22px] overflow-hidden bg-black w-full ${
+                isImageLeft
+                  ? 'lg:order-1 aspect-[4/5] max-w-[min(100%,62svh)]'
+                  : 'aspect-[16/10] max-h-[66svh]'
+              }`}
+            >
+              <img
+                src={feature.image}
+                alt={feature.imageAlt}
+                width={feature.width}
+                height={feature.height}
+                loading="lazy"
+                class="size-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <section
+      aria-labelledby="about-gallery-heading"
+      class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-12 md:pt-[clamp(64px,6vw,108px)] pb-16 md:pb-[clamp(64px,6vw,108px)] md:min-h-svh flex flex-col justify-center"
+    >
+      <div data-reveal="up" class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]">
+        <h2
+          id="about-gallery-heading"
+          class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111] text-center"
+        >
+          {COPY.about.gallery.heading}
+        </h2>
+        <span class="block w-12 md:w-14 h-[3.5px] bg-[#145035]" aria-hidden="true" />
+      </div>
+
+      <div
+        data-reveal="fade"
+        class="w-full flex items-start justify-start md:justify-center overflow-x-auto pt-3 pb-6 md:py-4 md:overflow-visible max-w-[clamp(760px,72vw,1260px)] mx-auto"
+      >
+        {COPY.about.gallery.images.map((item, idx) => {
+          const dist = Math.abs(idx - 2);
+          const stepClass =
+            dist === 0
+              ? 'mt-10 md:mt-[clamp(48px,5.2vw,92px)] z-30'
+              : dist === 1
+                ? 'mt-5 md:mt-[clamp(24px,2.6vw,46px)] z-20'
+                : 'mt-0 z-10';
+          const overlapClass = idx > 0 ? '-ml-3 md:-ml-[clamp(14px,1.5vw,26px)]' : '';
+
+          return (
+            <button
+              type="button"
+              data-gallery-item
+              data-gallery-src={item.src}
+              data-gallery-alt={item.alt}
+              aria-label={`View full image: ${item.alt}`}
+              class={`relative shrink-0 w-[148px] sm:w-[172px] md:w-auto md:flex-1 bg-white p-[3px] md:p-1 rounded-[10px] md:rounded-[14px] border border-black/10 shadow-[0_10px_28px_rgba(0,0,0,0.08)] cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-40 hover:scale-[1.08] md:hover:scale-110 hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#145035] motion-reduce:hover:transform-none ${stepClass} ${overlapClass}`}
+            >
+              <div class="aspect-[3/5] rounded-[8px] md:rounded-[11px] overflow-hidden bg-black">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  class="size-full object-cover"
+                />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <GalleryLightbox />
+    </section>
+
+    <GlobalReach />
+  </main>
+
+  <Footer activePage="about" />
+  <QuoteModal client:load />
+</Layout>

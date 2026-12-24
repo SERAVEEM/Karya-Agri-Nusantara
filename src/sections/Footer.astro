@@ -46,18 +46,20 @@ const mobileSitemap =
 
       <div class="flex flex-col justify-between">
         <div>
-          <div class="flex items-center gap-[clamp(10px,0.85vw,16px)]">
-            <img
-              src={emblemImage}
-              alt={SITE.shortName}
-              width="320"
-              height="226"
-              loading="lazy"
-              class="h-[clamp(64px,6vw,116px)] w-auto object-contain"
-            />
-            <div class="text-[#268b7c] font-bold leading-none">
-              <p class="text-[clamp(20px,1.77vw,34px)]">KARYA AGRI</p>
-              <p class="text-[clamp(24px,2.13vw,41px)] mt-1">NUSANTARA</p>
+          <div class="flex items-end gap-[clamp(10px,0.9vw,16px)]">
+            <div class="relative shrink-0 h-[clamp(56px,4.8vw,92px)] aspect-[10/9] overflow-hidden">
+              <img
+                src={emblemImage}
+                alt={SITE.shortName}
+                width="320"
+                height="226"
+                loading="lazy"
+                class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[49%] w-[225%] max-w-none h-auto pointer-events-none"
+              />
+            </div>
+            <div class="text-[#268b7c] font-bold leading-none pb-[clamp(2px,0.2vw,4px)]">
+              <p class="text-[clamp(15px,1.25vw,24px)] tracking-[0.02em]">KARYA AGRI</p>
+              <p class="text-[clamp(20px,1.65vw,32px)] tracking-[0.01em] mt-1">NUSANTARA</p>
             </div>
           </div>
 
@@ -107,18 +109,20 @@ const mobileSitemap =
 
   <!-- Mobile Footer -->
   <div class="md:hidden px-5 pt-10 pb-8 flex flex-col gap-6">
-    <div class="flex items-center gap-3">
-      <img
-        src={emblemImage}
-        alt={SITE.shortName}
-        width="320"
-        height="226"
-        loading="lazy"
-        class="h-[38px] w-[48px] object-contain"
-      />
-      <div class="font-semibold text-[14px] tracking-[0.56px] text-[#268b7c] leading-tight">
-        <p>KARYA AGRI</p>
-        <p>NUSANTARA</p>
+    <div class="flex items-end gap-2.5">
+      <div class="relative shrink-0 h-[40px] aspect-[10/9] overflow-hidden">
+        <img
+          src={emblemImage}
+          alt={SITE.shortName}
+          width="320"
+          height="226"
+          loading="lazy"
+          class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[49%] w-[225%] max-w-none h-auto pointer-events-none"
+        />
+      </div>
+      <div class="font-bold text-[#268b7c] leading-none pb-0.5">
+        <p class="text-[12px] tracking-[0.03em]">KARYA AGRI</p>
+        <p class="text-[15px] tracking-[0.01em] mt-0.5">NUSANTARA</p>
       </div>
     </div>
 

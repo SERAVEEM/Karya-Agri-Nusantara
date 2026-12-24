@@ -109,11 +109,18 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
             </a>
 
             <a
-              href={activePage === 'home' ? '#mill-story' : `${ROUTES.home}#mill-story`}
+              href={ROUTES.about}
               onClick={() => setIsOpen(false)}
-              className="hidden md:flex border-b border-white/16 items-center py-[clamp(16px,1.25vw,24px)] w-full text-left text-[clamp(15px,0.94vw,18px)] text-white/86 hover:text-white transition-colors"
+              className={`border-b border-white/16 flex gap-3 md:gap-3.5 items-center py-[18px] md:py-[clamp(16px,1.25vw,24px)] w-full text-left text-[16px] md:text-[clamp(15px,0.94vw,18px)] transition-colors ${
+                activePage === 'about'
+                  ? 'font-medium text-white'
+                  : 'text-white/88 hover:text-white'
+              }`}
             >
-              About Us
+              {activePage === 'about' && (
+                <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
+              )}
+              <span>About Us</span>
             </a>
 
             <button

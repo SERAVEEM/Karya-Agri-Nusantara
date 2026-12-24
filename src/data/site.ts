@@ -1,24 +1,33 @@
 export type TimberProductName = 'Wood Pallets' | 'Wood Pellets' | 'Wood Shavings';
 export type ProductCategoryKey = 'all' | 'industrial' | 'biomass' | 'bedding';
-export type PageId = 'home' | 'products';
+export type PageId = 'home' | 'products' | 'about';
 
 export interface ProductSpec {
   label: string;
   value: string;
 }
 
+export type TimberProductSlug = 'wood-pallets' | 'wood-pellets' | 'wood-shavings';
+
 export interface TimberLine {
   id: string;
+  slug: TimberProductSlug;
   title: TimberProductName;
   filterKey: Exclude<ProductCategoryKey, 'all'>;
   category: string;
   catalogCategory: string;
   description: string;
+  overview: string;
   desktopSpecs: string;
   mobileSpecs: string;
   specs: ProductSpec[];
+  metrics: string[];
+  applicationsLeft: string[];
+  applicationsRight: string[];
+  exportSpecs: ProductSpec[];
   ctaLabel: string;
   image: string;
+  gallery: string[];
   width: number;
   height: number;
 }
@@ -52,9 +61,14 @@ export function asset(path: string): string {
   return clean ? `${BASE}/${clean}` : `${BASE}/`;
 }
 
+export function productDetailUrl(slug: TimberProductSlug): string {
+  return asset(`/products/${slug}/`);
+}
+
 export const ROUTES = {
   home: asset('/'),
   products: asset('/products/'),
+  about: asset('/AboutUs/'),
 } as const;
 
 export const QUOTE_EVENT = 'kan:open-quote';
@@ -107,6 +121,110 @@ export const COPY = {
       "We focus on providing wood-based products for industrial and commercial applications. With a commitment to long-term business relationships, we deliver reliable sourcing, consistent communication, and solutions tailored to each customer's requirements.",
     ],
   },
+  about: {
+    label: 'About Us',
+    heading: 'Lorem ipsum dolor sit amet, aliquet felis viverra congue',
+    paragraphs: [
+      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris in aliquam sem fringilla ut morbi tincidunt augue. Nunc lobortis mattis aliquam faucibus purus in massa tempor nec feugiat nisl pretium fusce id velit ut tortor.',
+      'Lorem ipsum dolor sit amet',
+    ],
+    features: [
+      {
+        id: 'about-transit',
+        heading: 'Lorem Ipsum',
+        paragraphs: [
+          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris.',
+          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices.',
+        ],
+        image: asset('/images/stage-1.webp'),
+        imageAlt: 'CV. Karya Agri Nusantara export wood processing facility',
+        width: 1200,
+        height: 675,
+        imagePosition: 'right' as const,
+      },
+      {
+        id: 'about-sourcing',
+        heading: 'Lorem Ipsum',
+        paragraphs: [
+          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris.',
+          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices.',
+        ],
+        image: asset('/images/monograph-mill-yard.webp'),
+        imageAlt: 'Stacked export timber racks inside CV. Karya Agri Nusantara mill yard',
+        width: 682,
+        height: 910,
+        imagePosition: 'left' as const,
+      },
+    ],
+    gallery: {
+      heading: 'Our Gallery',
+      images: [
+        {
+          src: asset('/images/stage-4.webp'),
+          alt: 'Mill yard loading operations and wood shavings stockpile',
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: asset('/images/stage-2.webp'),
+          alt: 'Craftsman milling timber inside Karya Agri Nusantara workshop',
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: asset('/images/blade-shavings.webp'),
+          alt: '100% Mahogany fine wood shavings inspection',
+          width: 1440,
+          height: 1920,
+        },
+        {
+          src: asset('/images/blade-pallets.webp'),
+          alt: 'Export-grade stacked timber inside Indonesian mill yard',
+          width: 1440,
+          height: 1920,
+        },
+        {
+          src: asset('/images/mill-yard-contact.webp'),
+          alt: 'Cyclone dust extraction and conveyor line at Karya Agri Nusantara',
+          width: 1800,
+          height: 1012,
+        },
+      ],
+    },
+    globalReach: {
+      heading: 'Global Reach',
+      origin: {
+        code: 'IDN',
+        country: 'Indonesia',
+        lon: 112.6326,
+        lat: -7.9666,
+        targetsLabel: 'Origin & Export Routes',
+        targets: ['Malang, East Java (Base)', 'China', 'Japan'],
+      },
+      destinations: [
+        {
+          code: 'CHN',
+          country: 'China',
+          lon: 105.0,
+          lat: 35.0,
+          archLift: 44,
+          departDelayMs: 800,
+          targetsLabel: 'Reached Region',
+          targets: ['Shanghai', 'Qingdao', 'Guangzhou'],
+        },
+        {
+          code: 'JPN',
+          country: 'Japan',
+          lon: 138.2,
+          lat: 36.2,
+          archLift: 50,
+          departDelayMs: 2250,
+          targetsLabel: 'Reached Region',
+          targets: ['Tokyo', 'Yokohama', 'Osaka'],
+        },
+      ],
+    },
+  },
   catalog: {
     eyebrow: 'EXPORT TIMBER CATALOG · INDONESIA',
     title: 'Timber lines milled for global transit.',
@@ -141,44 +259,47 @@ export const CATALOG_FILTERS: CatalogFilter[] = [
 
 export const FOOTER_NAV = {
   desktopSitemap: [
-    { label: 'About', href: `${ROUTES.home}#mill-story` },
+    { label: 'About', href: ROUTES.about },
     { label: 'Mill Craft', href: `${ROUTES.home}#mill-story` },
     { label: 'Process', href: `${ROUTES.home}#process` },
     { label: 'Timber Lines', href: ROUTES.products },
   ] satisfies NavItem[],
   desktopProducts: [
-    { label: 'Wood Shavings', href: ROUTES.products },
-    { label: 'Wood Pallets', href: ROUTES.products },
-    { label: 'Wood Pellets', href: ROUTES.products },
+    { label: 'Wood Shavings', href: productDetailUrl('wood-shavings') },
+    { label: 'Wood Pallets', href: productDetailUrl('wood-pallets') },
+    { label: 'Wood Pellets', href: productDetailUrl('wood-pellets') },
   ] satisfies NavItem[],
   mobileSitemapHome: [
     { label: 'Home', href: ROUTES.home },
     { label: 'Products', href: ROUTES.products },
-    { label: 'Why KAN', href: `${ROUTES.home}#process` },
+    { label: 'About', href: ROUTES.about },
     { label: 'Contact', openQuote: true },
   ] satisfies NavItem[],
   mobileSitemapProducts: [
     { label: 'Home', href: ROUTES.home },
     { label: 'Catalog', href: ROUTES.products },
-    { label: 'Custom Specs', href: `${ROUTES.products}#custom-spec` },
+    { label: 'About', href: ROUTES.about },
     { label: 'Contact', openQuote: true },
   ] satisfies NavItem[],
   mobileProducts: [
-    { label: 'Wood Pallets', href: ROUTES.products },
-    { label: 'Wood Pellets', href: ROUTES.products },
-    { label: 'Wood Shavings', href: ROUTES.products },
+    { label: 'Wood Pallets', href: productDetailUrl('wood-pallets') },
+    { label: 'Wood Pellets', href: productDetailUrl('wood-pellets') },
+    { label: 'Wood Shavings', href: productDetailUrl('wood-shavings') },
   ] satisfies NavItem[],
 };
 
 export const TIMBER_LINES: TimberLine[] = [
   {
     id: '01',
+    slug: 'wood-pallets',
     title: 'Wood Pallets',
     filterKey: 'industrial',
     category: 'EXPORT & INDUSTRIAL',
     catalogCategory: 'INDUSTRIAL · EXPORT GRADE',
     description:
       'Wooden platforms designed for handling, storing, and transporting goods. Suitable for warehousing, logistics, and industrial supply chains.',
+    overview:
+      'Engineered in our Malang facility for domestic and international cargo handling. Available in standard export footprints or custom deck and stringer dimensions, kiln-dried and heat-treated to meet international phytosanitary transit rules.',
     desktopSpecs: 'EXPORT GRADE  |  KILN-DRIED  |  CUSTOM LOAD',
     mobileSpecs: 'WAREHOUSING  /  LOGISTICS  /  CUSTOM SPECS',
     specs: [
@@ -186,19 +307,36 @@ export const TIMBER_LINES: TimberLine[] = [
       { label: 'MOISTURE', value: '< 20% KD' },
       { label: 'DISPATCH', value: '40FT HC FCL' },
     ],
+    exportSpecs: [
+      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
+      { label: 'Ash Content', value: '< 1.5%' },
+      { label: 'Bark & Fines', value: '< 2.0%' },
+      { label: 'Certification', value: 'SVLK Verified Legal' },
+    ],
+    metrics: ['15-35 mm', '< 15%', '3,000+ MT'],
+    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
     ctaLabel: 'Explore Wood Pallets',
     image: asset('/images/blade-pallets.webp'),
+    gallery: [
+      asset('/images/blade-pallets.webp'),
+      asset('/images/monograph-mill-yard.webp'),
+      asset('/images/hero-desktop.webp'),
+    ],
     width: 1440,
     height: 1920,
   },
   {
     id: '02',
+    slug: 'wood-pellets',
     title: 'Wood Pellets',
     filterKey: 'biomass',
     category: 'BIOMASS FUEL',
     catalogCategory: 'BIOMASS · RENEWABLE FUEL',
     description:
       'Compressed biomass fuel made from processed wood materials. Commonly used for heating systems, industrial boilers, and biomass energy applications.',
+    overview:
+      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra.',
     desktopSpecs: 'HIGH CALORIFIC  |  LOW ASH  |  BULK FCL',
     mobileSpecs: 'BIOMASS FUEL  /  INDUSTRIAL BOILERS  /  BULK FCL',
     specs: [
@@ -206,19 +344,36 @@ export const TIMBER_LINES: TimberLine[] = [
       { label: 'ASH CONTENT', value: '< 1.5% LOW' },
       { label: 'PACKING', value: 'JUMBO / BULK' },
     ],
+    exportSpecs: [
+      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
+      { label: 'Ash Content', value: '< 1.5%' },
+      { label: 'Bark & Fines', value: '< 2.0%' },
+      { label: 'Certification', value: 'SVLK Verified Legal' },
+    ],
+    metrics: ['15-35 mm', '< 15%', '3,000+ MT'],
+    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
     ctaLabel: 'Explore Wood Pellets',
     image: asset('/images/blade-pellets.webp'),
+    gallery: [
+      asset('/images/blade-pellets.webp'),
+      asset('/images/stage-1.webp'),
+      asset('/images/stage-3.webp'),
+    ],
     width: 1440,
     height: 810,
   },
   {
     id: '03',
+    slug: 'wood-shavings',
     title: 'Wood Shavings',
     filterKey: 'bedding',
     category: '100% MAHOGANY WOOD',
     catalogCategory: 'BEDDING · 100% MAHOGANY',
     description:
       'Produced from 100% Mahogany wood-processing activities, available in Fine and Medium grades for animal bedding and industrial uses depending on customer specifications.',
+    overview:
+      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra.',
     desktopSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
     mobileSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
     specs: [
@@ -226,8 +381,22 @@ export const TIMBER_LINES: TimberLine[] = [
       { label: 'MOISTURE', value: '< 15% KD' },
       { label: 'PACKING', value: 'PRESSED BALES' },
     ],
+    exportSpecs: [
+      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
+      { label: 'Ash Content', value: '< 1.5%' },
+      { label: 'Bark & Fines', value: '< 2.0%' },
+      { label: 'Certification', value: 'SVLK Verified Legal' },
+    ],
+    metrics: ['15-35 mm', '< 15%', '3,000+ MT'],
+    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
     ctaLabel: 'Explore Wood Shavings',
     image: asset('/images/blade-shavings.webp'),
+    gallery: [
+      asset('/images/blade-shavings.webp'),
+      asset('/images/stage-2.webp'),
+      asset('/images/stage-4.webp'),
+    ],
     width: 1440,
     height: 1920,
   },

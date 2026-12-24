@@ -6,6 +6,7 @@ import {
   asset,
   buildWhatsAppProductUrl,
   openQuoteModal,
+  productDetailUrl,
   type ProductCategoryKey,
 } from '@/data/site';
 
@@ -61,7 +62,11 @@ export default function ProductCatalog() {
         {visibleLines.map((line) => (
           <article
             key={line.id}
-            className="bg-white p-5 md:p-[clamp(24px,2.08vw,40px)] flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-[18px] lg:gap-[clamp(28px,3.1vw,60px)] lg:h-[clamp(420px,31.25vw,600px)]"
+            onClick={(e) => {
+              if (e.target instanceof Element && e.target.closest('a, button')) return;
+              window.location.href = productDetailUrl(line.slug);
+            }}
+            className="bg-white p-5 md:p-[clamp(24px,2.08vw,40px)] flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-[18px] lg:gap-[clamp(28px,3.1vw,60px)] lg:h-[clamp(420px,31.25vw,600px)] cursor-pointer transition-shadow hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
           >
             {/* Info Column */}
             <div className="flex flex-col justify-between gap-[18px] lg:gap-0 lg:h-full lg:w-[43%] lg:shrink-0">
@@ -75,9 +80,11 @@ export default function ProductCatalog() {
               </div>
 
               <div className="flex flex-col gap-3.5 md:gap-[clamp(14px,1.04vw,20px)]">
-                <h2 className="text-[26px] md:text-[clamp(28px,2.29vw,44px)] font-normal leading-[1.15] tracking-[-0.02em] text-[#111]">
-                  {line.title}
-                </h2>
+                <a href={productDetailUrl(line.slug)} className="group w-fit">
+                  <h2 className="text-[26px] md:text-[clamp(28px,2.29vw,44px)] font-normal leading-[1.15] tracking-[-0.02em] text-[#111] group-hover:text-[#145035] transition-colors">
+                    {line.title}
+                  </h2>
+                </a>
                 <p className="text-[15px] md:text-[clamp(13.5px,0.94vw,18px)] leading-[1.48] md:leading-[1.55] text-[#4a4a4a] max-w-[clamp(420px,33.3vw,640px)]">
                   {line.description}
                 </p>
@@ -98,7 +105,7 @@ export default function ProductCatalog() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
                 <button
                   type="button"
                   onClick={() => openQuoteModal(line.title)}
@@ -118,29 +125,41 @@ export default function ProductCatalog() {
                   </span>
                 </button>
 
-                <a
-                  href={buildWhatsAppProductUrl(line.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] text-[#4a4a4a] underline underline-offset-4 hover:text-[#111] transition-colors"
-                >
-                  <span className="md:hidden">WhatsApp</span>
-                  <span className="hidden md:inline">WhatsApp Desk</span>
-                </a>
+                <div className="flex items-center gap-4 md:gap-5">
+                  <a
+                    href={productDetailUrl(line.slug)}
+                    className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] font-medium text-[#111] underline underline-offset-4 hover:text-[#145035] transition-colors"
+                  >
+                    View Details
+                  </a>
+                  <a
+                    href={buildWhatsAppProductUrl(line.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] text-[#4a4a4a] underline underline-offset-4 hover:text-[#111] transition-colors"
+                  >
+                    <span className="md:hidden">WhatsApp</span>
+                    <span className="hidden md:inline">WhatsApp Desk</span>
+                  </a>
+                </div>
               </div>
             </div>
 
             {/* Product Image */}
-            <div className="relative h-[210px] sm:h-[300px] lg:h-full w-full lg:flex-1 rounded-[10px] overflow-hidden bg-black">
+            <a
+              href={productDetailUrl(line.slug)}
+              aria-label={`View ${line.title} details`}
+              className="group relative block h-[210px] sm:h-[300px] lg:h-full w-full lg:flex-1 rounded-[10px] overflow-hidden bg-black"
+            >
               <img
                 src={line.image}
                 alt={line.title}
                 width={line.width}
                 height={line.height}
                 loading="lazy"
-                className="size-full object-cover"
+                className="size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
               />
-            </div>
+            </a>
           </article>
         ))}
       </div>

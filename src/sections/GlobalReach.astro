@@ -1,0 +1,611 @@
+---
+import { COPY } from '@/data/site';
+import { WORLD_COUNTRIES, WORLD_MAP_VIEWBOX, projectLonLat } from '@/data/worldMapPaths';
+
+const { heading, origin, destinations } = COPY.about.globalReach;
+
+const countryByCode = new Map(WORLD_COUNTRIES.map((c) => [c.code, c]));
+const destinationCodes = new Set<string>(destinations.map((d) => d.code));
+const originPt = projectLonLat(origin.lon, origin.lat);
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+const routes = destinations.map((dest) => {
+  const destPt = projectLonLat(dest.lon, dest.lat);
+  const dx = destPt.x - originPt.x;
+  const peakY = Math.min(originPt.y, destPt.y) - dest.archLift;
+  const cp1x = round1(originPt.x + dx * 0.18);
+  const cp1y = round1(peakY + (originPt.y - peakY) * 0.18);
+  const cp2x = round1(destPt.x - dx * 0.22);
+  const cp2y = round1(peakY - dest.archLift * 0.35);
+  const arcD = `M ${originPt.x} ${originPt.y} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${destPt.x} ${destPt.y}`;
+  const pathData = countryByCode.get(dest.code)?.d ?? '';
+  return {
+    ...dest,
+    destPt,
+    arcD,
+    pathData,
+  };
+});
+
+const routeConfigs = routes.map((r) => ({
+  code: r.code,
+  destX: r.destPt.x,
+  destY: r.destPt.y,
+  departDelayMs: r.departDelayMs,
+}));
+
+const hoverDetails = [
+  {
+    code: origin.code,
+    country: origin.country,
+    targetsLabel: origin.targetsLabel,
+    targets: origin.targets,
+  },
+  ...destinations.map((dest) => ({
+    code: dest.code,
+    country: dest.country,
+    targetsLabel: dest.targetsLabel,
+    targets: dest.targets,
+  })),
+];
+---
+
+<section
+  id="global-reach"
+  aria-labelledby="global-reach-heading"
+  class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] py-14 md:py-[clamp(64px,6vw,108px)] md:min-h-svh flex flex-col justify-center"
+>
+  <div data-reveal="up" class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]">
+    <h2
+      id="global-reach-heading"
+      class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111] text-center"
+    >
+      {heading}
+    </h2>
+    <span class="block w-12 md:w-14 h-[3.5px] bg-[#145035]" aria-hidden="true" />
+  </div>
+
+  <div data-reveal="fade" class="w-full max-w-[clamp(760px,78vw,1320px)] mx-auto flex flex-col gap-5 md:gap-6">
+    <div id="gr-map-wrap" class="relative w-full px-1 pb-1 sm:px-3 sm:pb-3 md:px-[clamp(12px,1.5vw,24px)] md:pb-[clamp(12px,1.5vw,24px)]">
+      <svg
+        id="global-reach-svg"
+        viewBox={WORLD_MAP_VIEWBOX}
+        role="img"
+        aria-label="World map showing Karya Agri Nusantara base in Malang, Indonesia and placeholder flight routes to China and Japan"
+        class="w-full h-auto block select-none"
+      >
+        <defs>
+          <radialGradient id="gr-halo-origin" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c87d4b" stop-opacity="0.75" />
+            <stop offset="45%" stop-color="#7d4e2d" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#7d4e2d" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="gr-halo-dest" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.88" />
+            <stop offset="45%" stop-color="#268b7c" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#1f6a48" stop-opacity="0" />
+          </radialGradient>
+          {routes.map((route) => (
+            <clipPath id={`clip-dest-${route.code}`}>
+              <path d={route.pathData} />
+            </clipPath>
+          ))}
+        </defs>
+
+        {/* Layer 1: Base countries */}
+        <g>
+          {WORLD_COUNTRIES.map((country) => {
+            const isOrigin = country.code === origin.code;
+            const isDest = destinationCodes.has(country.code);
+            const isInteractive = isOrigin || isDest;
+            return (
+              <path
+                id={isDest ? `dest-path-${country.code}` : isOrigin ? `origin-path-${country.code}` : undefined}
+                data-country-code={isInteractive ? country.code : undefined}
+                d={country.d}
+                fill={isOrigin ? '#7d4e2d' : '#e4decb'}
+                stroke={isOrigin ? '#5e391f' : '#9e9585'}
+                stroke-width={isOrigin ? '0.6' : '0.5'}
+                class={isInteractive ? 'cursor-pointer transition-colors duration-200' : undefined}
+              >
+                {!isInteractive && <title>{country.name}</title>}
+              </path>
+            );
+          })}
+        </g>
+
+        {/* Layer 2: Expanding green country fills clipped to each destination country */}
+        <g id="gr-dynamic-fills" class="pointer-events-none">
+          {routes.map((route) => (
+            <g>
+              <g clip-path={`url(#clip-dest-${route.code})`}>
+                <circle
+                  data-fill-circle={route.code}
+                  cx={route.destPt.x}
+                  cy={route.destPt.y}
+                  r="0"
+                  fill="#1f6a48"
+                  class="transition-colors duration-200"
+                />
+              </g>
+              <path
+                data-fill-border={route.code}
+                d={route.pathData}
+                fill="none"
+                stroke="#145035"
+                stroke-opacity="0.5"
+                stroke-width="0.6"
+                opacity="0"
+              />
+            </g>
+          ))}
+        </g>
+
+        {/* Layer 3: Dual-stroke 3D flight arches */}
+        <g id="gr-dynamic-arcs" class="pointer-events-none" opacity="0">
+          {routes.map((route) => (
+            <g>
+              <path
+                data-flight-glow={route.code}
+                d={route.arcD}
+                fill="none"
+                stroke="#6ee7b7"
+                stroke-opacity="0.6"
+                stroke-width="3.4"
+                stroke-linecap="round"
+              />
+              <path
+                data-flight-path={route.code}
+                d={route.arcD}
+                fill="none"
+                stroke="#145035"
+                stroke-width="1.65"
+                stroke-linecap="round"
+              />
+            </g>
+          ))}
+        </g>
+
+        {/* Layer 4: Pre-visible destination & origin breathing beacons */}
+        <g class="pointer-events-none">
+          {routes.map((route) => (
+            <g>
+              <circle
+                data-country-code={route.code}
+                cx={route.destPt.x}
+                cy={route.destPt.y}
+                r="12"
+                fill="url(#gr-halo-dest)"
+                class="gr-beacon-halo pointer-events-auto cursor-pointer"
+              />
+              <circle
+                data-dest-pulse={route.code}
+                cx={route.destPt.x}
+                cy={route.destPt.y}
+                r="3"
+                fill="none"
+                stroke="#6ee7b7"
+                stroke-width="1.4"
+                opacity="0"
+              />
+              <circle
+                data-country-code={route.code}
+                cx={route.destPt.x}
+                cy={route.destPt.y}
+                r="2.5"
+                fill="#145035"
+                stroke="#ebebeb"
+                stroke-width="1.1"
+                class="pointer-events-auto cursor-pointer"
+              />
+            </g>
+          ))}
+
+          <g
+            data-country-code={origin.code}
+            class="pointer-events-auto cursor-pointer"
+            aria-label="Origin base: Malang, East Java, Indonesia"
+          >
+            <circle
+              cx={originPt.x}
+              cy={originPt.y}
+              r="13"
+              fill="url(#gr-halo-origin)"
+              class="gr-beacon-halo"
+            />
+            <circle
+              cx={originPt.x}
+              cy={originPt.y}
+              r="4.5"
+              fill="#ebebeb"
+              stroke="#7d4e2d"
+              stroke-width="1.5"
+            />
+            <circle cx={originPt.x} cy={originPt.y} r="2.1" fill="#7d4e2d" />
+          </g>
+        </g>
+
+        {/* Layer 5: Animated airplanes */}
+        <g class="pointer-events-none">
+          {routes.map((route) => (
+            <g data-plane={route.code} opacity="0">
+              <path
+                fill="#145035"
+                stroke="#ebebeb"
+                stroke-width="0.5"
+                stroke-linejoin="round"
+                d="M6.5 0 L1.8 -1.4 L-1.4 -6 L-2.9 -6 L-1.2 -1.3 L-4.8 -1.1 L-6.1 -2.9 L-7.2 -2.9 L-6.3 0 L-7.2 2.9 L-6.1 2.9 L-4.8 1.1 L-1.2 1.3 L-2.9 6 L-1.4 6 L1.8 1.4 Z"
+              />
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      {/* Hover Detail Tooltip */}
+      <div
+        id="gr-tooltip"
+        role="tooltip"
+        aria-hidden="true"
+        class="pointer-events-none absolute left-0 top-0 z-20 w-[230px] sm:w-[260px] rounded-[10px] border border-[#dad5c9] bg-white/96 p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.14)] backdrop-blur-[4px] opacity-0 transition-opacity duration-150"
+      >
+        <div class="flex items-center gap-2.5">
+          <div id="gr-tip-flags" class="w-6 h-4 rounded-[3px] border border-black/15 overflow-hidden shrink-0">
+            <svg data-flag="IDN" viewBox="0 0 24 16" class="size-full hidden" aria-hidden="true">
+              <rect width="24" height="8" fill="#ce1126" />
+              <rect y="8" width="24" height="8" fill="#ffffff" />
+            </svg>
+            <svg data-flag="CHN" viewBox="0 0 24 16" class="size-full hidden" aria-hidden="true">
+              <rect width="24" height="16" fill="#de2910" />
+              <polygon fill="#ffde00" points="4.5,2.2 5.1,4 7,4 5.5,5.1 6.1,6.9 4.5,5.8 2.9,6.9 3.5,5.1 2,4 3.9,4" />
+              <circle cx="8.6" cy="2.3" r="0.65" fill="#ffde00" />
+              <circle cx="9.8" cy="3.8" r="0.65" fill="#ffde00" />
+              <circle cx="9.8" cy="5.8" r="0.65" fill="#ffde00" />
+              <circle cx="8.6" cy="7.3" r="0.65" fill="#ffde00" />
+            </svg>
+            <svg data-flag="JPN" viewBox="0 0 24 16" class="size-full hidden" aria-hidden="true">
+              <rect width="24" height="16" fill="#ffffff" />
+              <circle cx="12" cy="8" r="4.4" fill="#bc002d" />
+            </svg>
+          </div>
+          <p id="gr-tip-country" class="text-[17px] font-semibold leading-tight text-[#111]" />
+        </div>
+        <div class="border-t border-[#dad5c9]/80 mt-2.5 pt-2.5">
+          <p id="gr-tip-label" class="text-[10.5px] text-[#737373] mb-1.5" />
+          <div id="gr-tip-targets" class="flex flex-wrap gap-1.5" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    type="application/json"
+    id="global-reach-data"
+    set:html={JSON.stringify({ routeConfigs, hoverDetails })}
+  />
+</section>
+
+<style>
+  @keyframes gr-beacon-breathe {
+    0%,
+    100% {
+      transform: scale(0.48);
+      opacity: 0.22;
+    }
+    50% {
+      transform: scale(1.42);
+      opacity: 0.95;
+    }
+  }
+
+  .gr-beacon-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gr-beacon-breathe 2s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  interface RouteConfig {
+    code: string;
+    destX: number;
+    destY: number;
+    departDelayMs: number;
+  }
+
+  interface HoverDetail {
+    code: string;
+    country: string;
+    targetsLabel: string;
+    targets: string[];
+  }
+
+  const section = document.getElementById('global-reach');
+  const mapWrap = document.getElementById('gr-map-wrap');
+  const svg = document.getElementById('global-reach-svg');
+  const fillsGroup = document.getElementById('gr-dynamic-fills');
+  const arcsGroup = document.getElementById('gr-dynamic-arcs');
+  const dataEl = document.getElementById('global-reach-data');
+  const tooltip = document.getElementById('gr-tooltip');
+  const tipCountry = document.getElementById('gr-tip-country');
+  const tipLabel = document.getElementById('gr-tip-label');
+  const tipTargets = document.getElementById('gr-tip-targets');
+
+  if (section && mapWrap && svg && fillsGroup && arcsGroup && dataEl?.textContent) {
+    const parsed = JSON.parse(dataEl.textContent) as {
+      routeConfigs: RouteConfig[];
+      hoverDetails: HoverDetail[];
+    };
+
+    const hoverMap = new Map(parsed.hoverDetails.map((item) => [item.code, item]));
+
+    const FLIGHT_DURATION = 1750;
+    const FILL_DURATION = 1100;
+    const PLANE_FADE_DURATION = 280;
+
+    const easeOutFlight = (t: number) => 1 - Math.pow(1 - t, 2.2);
+    const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
+
+    const routeNodes = parsed.routeConfigs
+      .map((cfg) => {
+        const glowPathEl = svg.querySelector<SVGPathElement>(`[data-flight-glow="${cfg.code}"]`);
+        const pathEl = svg.querySelector<SVGPathElement>(`[data-flight-path="${cfg.code}"]`);
+        const planeEl = svg.querySelector<SVGGElement>(`[data-plane="${cfg.code}"]`);
+        const fillCircle = svg.querySelector<SVGCircleElement>(`[data-fill-circle="${cfg.code}"]`);
+        const fillBorder = svg.querySelector<SVGPathElement>(`[data-fill-border="${cfg.code}"]`);
+        const destPulse = svg.querySelector<SVGCircleElement>(`[data-dest-pulse="${cfg.code}"]`);
+        const countryPath = svg.querySelector<SVGPathElement>(`#dest-path-${cfg.code}`);
+
+        if (!glowPathEl || !pathEl || !planeEl || !fillCircle || !fillBorder || !destPulse || !countryPath) {
+          return null;
+        }
+
+        const totalLen = pathEl.getTotalLength();
+        const lenStr = totalLen.toFixed(1);
+        glowPathEl.setAttribute('stroke-dasharray', lenStr);
+        glowPathEl.setAttribute('stroke-dashoffset', lenStr);
+        pathEl.setAttribute('stroke-dasharray', lenStr);
+        pathEl.setAttribute('stroke-dashoffset', lenStr);
+
+        const bbox = countryPath.getBBox();
+        const maxDX = Math.max(Math.abs(cfg.destX - bbox.x), Math.abs(bbox.x + bbox.width - cfg.destX));
+        const maxDY = Math.max(Math.abs(cfg.destY - bbox.y), Math.abs(bbox.y + bbox.height - cfg.destY));
+        const maxRadius = Math.hypot(maxDX, maxDY) + 8;
+
+        return {
+          ...cfg,
+          glowPathEl,
+          pathEl,
+          planeEl,
+          fillCircle,
+          fillBorder,
+          destPulse,
+          countryPath,
+          totalLen,
+          lenStr,
+          maxRadius,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
+    const routeNodeMap = new Map(routeNodes.map((node) => [node.code, node]));
+    const originPathEl = svg.querySelector<SVGPathElement>('#origin-path-IDN');
+
+    let rafId: number | null = null;
+    let hasPlayed = false;
+
+    const applyFinalState = () => {
+      fillsGroup.setAttribute('opacity', '1');
+      arcsGroup.setAttribute('opacity', '1');
+      for (const r of routeNodes) {
+        r.glowPathEl.setAttribute('stroke-dashoffset', '0');
+        r.pathEl.setAttribute('stroke-dashoffset', '0');
+        r.fillCircle.setAttribute('r', r.maxRadius.toFixed(1));
+        r.fillBorder.setAttribute('opacity', '1');
+        r.planeEl.setAttribute('opacity', '0');
+        r.destPulse.setAttribute('opacity', '0');
+      }
+    };
+
+    const resetRoutes = () => {
+      arcsGroup.setAttribute('opacity', '0');
+      for (const r of routeNodes) {
+        r.glowPathEl.setAttribute('stroke-dashoffset', r.lenStr);
+        r.pathEl.setAttribute('stroke-dashoffset', r.lenStr);
+        r.fillCircle.setAttribute('r', '0');
+        r.fillBorder.setAttribute('opacity', '0');
+        r.planeEl.setAttribute('opacity', '0');
+        r.destPulse.setAttribute('opacity', '0');
+        r.destPulse.setAttribute('r', '3');
+      }
+    };
+
+    const playOnce = () => {
+      if (hasPlayed) return;
+      hasPlayed = true;
+      resetRoutes();
+      fillsGroup.setAttribute('opacity', '1');
+      arcsGroup.setAttribute('opacity', '1');
+
+      const startTime = performance.now();
+      const totalEnd = Math.max(...routeNodes.map((r) => r.departDelayMs + FLIGHT_DURATION + FILL_DURATION));
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+
+        for (const r of routeNodes) {
+          const tRoute = elapsed - r.departDelayMs;
+          if (tRoute <= 0) continue;
+
+          if (tRoute < FLIGHT_DURATION) {
+            const flightT = tRoute / FLIGHT_DURATION;
+            const eased = easeOutFlight(flightT);
+            const dashStr = ((1 - eased) * r.totalLen).toFixed(1);
+            r.glowPathEl.setAttribute('stroke-dashoffset', dashStr);
+            r.pathEl.setAttribute('stroke-dashoffset', dashStr);
+
+            const dist = eased * r.totalLen;
+            const pt = r.pathEl.getPointAtLength(dist);
+            const ptStart =
+              dist + 1.5 <= r.totalLen ? pt : r.pathEl.getPointAtLength(Math.max(0, dist - 1.5));
+            const ptEnd =
+              dist + 1.5 <= r.totalLen ? r.pathEl.getPointAtLength(dist + 1.5) : pt;
+            const angle = (Math.atan2(ptEnd.y - ptStart.y, ptEnd.x - ptStart.x) * 180) / Math.PI;
+
+            r.planeEl.setAttribute(
+              'transform',
+              `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(1.2)`
+            );
+            r.planeEl.setAttribute('opacity', '1');
+          } else {
+            r.glowPathEl.setAttribute('stroke-dashoffset', '0');
+            r.pathEl.setAttribute('stroke-dashoffset', '0');
+
+            const arriveElapsed = tRoute - FLIGHT_DURATION;
+            const fadeOutT = Math.min(1, arriveElapsed / PLANE_FADE_DURATION);
+            r.planeEl.setAttribute('opacity', Math.max(0, 1 - fadeOutT).toFixed(2));
+
+            const fillT = Math.min(1, arriveElapsed / FILL_DURATION);
+            const easedFill = easeOutQuart(fillT);
+
+            r.fillCircle.setAttribute('r', (easedFill * r.maxRadius).toFixed(1));
+            r.fillBorder.setAttribute('opacity', fillT.toFixed(2));
+            r.destPulse.setAttribute('r', (3 + easedFill * 14).toFixed(1));
+            r.destPulse.setAttribute('opacity', ((1 - fillT) * 0.85).toFixed(2));
+          }
+        }
+
+        if (elapsed < totalEnd) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          applyFinalState();
+          rafId = null;
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.15 && !hasPlayed) {
+              playOnce();
+            } else if (!entry.isIntersecting) {
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+              hasPlayed = false;
+              resetRoutes();
+            }
+          }
+        },
+        { threshold: [0, 0.15] }
+      );
+      observer.observe(section);
+    } else {
+      playOnce();
+    }
+
+    const rect = section.getBoundingClientRect();
+    const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+    const refHeight = Math.min(rect.height, window.innerHeight);
+    if (refHeight > 0 && visibleHeight / refHeight >= 0.15 && !hasPlayed) {
+      playOnce();
+    }
+
+    // Hover detail tooltip & country highlight
+    if (tooltip && tipCountry && tipLabel && tipTargets) {
+      let activeCode: string | null = null;
+
+      const setCountryHighlight = (code: string, highlighted: boolean) => {
+        if (code === 'IDN') {
+          originPathEl?.setAttribute('fill', highlighted ? '#8f5934' : '#7d4e2d');
+          return;
+        }
+        const node = routeNodeMap.get(code);
+        if (!node) return;
+        node.fillCircle.setAttribute('fill', highlighted ? '#268055' : '#1f6a48');
+        node.countryPath.setAttribute('fill', highlighted ? '#d9d1bc' : '#e4decb');
+      };
+
+      const positionTooltip = (event: PointerEvent) => {
+        const wrapRect = mapWrap.getBoundingClientRect();
+        const cursorX = event.clientX - wrapRect.left;
+        const cursorY = event.clientY - wrapRect.top;
+        const tipWidth = tooltip.offsetWidth || 240;
+        const tipHeight = tooltip.offsetHeight || 120;
+
+        const clampedX = Math.max(12, Math.min(cursorX - tipWidth / 2, wrapRect.width - tipWidth - 12));
+        const posY = cursorY < tipHeight + 20 ? cursorY + 18 : cursorY - tipHeight - 14;
+        tooltip.style.transform = `translate3d(${Math.round(clampedX)}px, ${Math.round(posY)}px, 0)`;
+      };
+
+      const hideTooltip = () => {
+        if (activeCode) {
+          setCountryHighlight(activeCode, false);
+          activeCode = null;
+        }
+        tooltip.style.opacity = '0';
+        tooltip.setAttribute('aria-hidden', 'true');
+      };
+
+      const showTooltip = (code: string, event: PointerEvent) => {
+        const info = hoverMap.get(code);
+        if (!info) return;
+
+        if (activeCode !== code) {
+          if (activeCode) setCountryHighlight(activeCode, false);
+          activeCode = code;
+          setCountryHighlight(code, true);
+
+          tipCountry.textContent = info.country;
+          tooltip.querySelectorAll<SVGElement>('[data-flag]').forEach((flagEl) => {
+            flagEl.classList.toggle('hidden', flagEl.dataset.flag !== code);
+          });
+          tipLabel.textContent = info.targetsLabel;
+          tipTargets.replaceChildren(
+            ...info.targets.map((target) => {
+              const chip = document.createElement('span');
+              chip.className =
+                'rounded-full bg-[#f4f2ec] border border-[#dad5c9] px-2.5 py-1 text-[11.5px] font-medium text-[#145035] whitespace-nowrap';
+              chip.textContent = target;
+              return chip;
+            })
+          );
+        }
+
+        positionTooltip(event);
+        tooltip.style.opacity = '1';
+        tooltip.setAttribute('aria-hidden', 'false');
+      };
+
+      mapWrap.addEventListener('pointerover', (event) => {
+        const target = (event.target as Element | null)?.closest('[data-country-code]');
+        const code = target?.getAttribute('data-country-code');
+        if (code && hoverMap.has(code)) {
+          showTooltip(code, event);
+        }
+      });
+
+      mapWrap.addEventListener('pointermove', (event) => {
+        const target = (event.target as Element | null)?.closest('[data-country-code]');
+        const code = target?.getAttribute('data-country-code');
+        if (code && hoverMap.has(code)) {
+          showTooltip(code, event);
+        } else if (activeCode) {
+          hideTooltip();
+        }
+      });
+
+      mapWrap.addEventListener('pointerleave', () => {
+        hideTooltip();
+      });
+
+      // Prevent unused lint warning for rafId in strict checks
+      void rafId;
+    }
+  }
+</script>

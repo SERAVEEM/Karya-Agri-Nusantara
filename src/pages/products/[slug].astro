@@ -1,0 +1,258 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import DesktopHeader from '@/components/DesktopHeader.astro';
+import FloatingMenu from '@/components/FloatingMenu';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import Footer from '@/sections/Footer.astro';
+import QuoteModal from '@/components/QuoteModal';
+import {
+  ROUTES,
+  SITE,
+  TIMBER_LINES,
+  asset,
+  buildWhatsAppProductUrl,
+  type TimberLine,
+} from '@/data/site';
+
+export function getStaticPaths() {
+  return TIMBER_LINES.map((line) => ({
+    params: { slug: line.slug },
+    props: { line },
+  }));
+}
+
+interface Props {
+  line: TimberLine;
+}
+
+const { line } = Astro.props;
+const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
+---
+
+<Layout
+  title={`${line.title} — ${SITE.legalName}`}
+  description={line.description}
+>
+  <FloatingMenu client:load activePage="products" />
+
+  <main>
+    <section class="relative bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-[92px] md:pt-[clamp(96px,7.5vw,124px)] pb-16 md:pb-[clamp(72px,7vw,128px)]">
+      <DesktopHeader />
+
+      <div class="w-full max-w-[clamp(920px,80vw,1360px)] mx-auto">
+        {/* Left Sticky Back + Gallery, Right Scrollable Details */}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[clamp(44px,5.5vw,96px)] items-start">
+          {/* Left: Sticky Back Button, Image & Thumbnails */}
+          <div class="lg:sticky lg:top-[clamp(96px,7.5vw,124px)] w-full max-w-[min(100%,56svh)] lg:justify-self-center flex flex-col gap-3">
+            <div class="mb-1 md:mb-2">
+              <a
+                href={ROUTES.products}
+                aria-label="Back to all products"
+                class="inline-flex items-center justify-center rounded-full border border-[#111]/35 size-9 md:size-10 hover:border-[#111] hover:bg-black/5 transition-colors"
+              >
+                <img
+                  src={asset('/icons/arrow-left-dark.svg')}
+                  alt=""
+                  width="16"
+                  height="16"
+                  class="size-3.5 md:size-4"
+                />
+              </a>
+            </div>
+
+            <button
+              type="button"
+              id="pd-main-btn"
+              aria-label={`Open full preview of ${line.title}`}
+              class="group aspect-square w-full rounded-[6px] md:rounded-[8px] overflow-hidden bg-black cursor-pointer"
+            >
+              <img
+                id="pd-main-img"
+                src={line.image}
+                alt={line.title}
+                width={line.width}
+                height={line.height}
+                class="size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              />
+            </button>
+
+          <div class="flex items-center gap-2.5 md:gap-3">
+            {line.gallery.map((imgSrc, idx) => (
+              <button
+                type="button"
+                data-pd-thumb={imgSrc}
+                data-pd-alt={`${line.title} — ${idx + 1} / ${line.gallery.length}`}
+                aria-label={`View ${line.title} image ${idx + 1}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class={`size-[60px] sm:size-[68px] md:size-[clamp(58px,4.4vw,76px)] rounded-[6px] overflow-hidden bg-black cursor-pointer border-2 transition-opacity ${
+                  idx === 0 ? 'border-[#145035] opacity-100' : 'border-transparent opacity-70 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={imgSrc}
+                  alt=""
+                  width="200"
+                  height="200"
+                  loading="lazy"
+                  class="size-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Scrollable Product Information */}
+        <div class="flex flex-col gap-7 md:gap-[clamp(28px,2.5vw,44px)] lg:pt-[44px] w-full">
+          {/* Title & Overview */}
+          <div class="flex flex-col gap-3 md:gap-4">
+            <h1 class="text-[30px] md:text-[clamp(32px,2.6vw,48px)] font-medium leading-[1.15] tracking-[-0.02em] text-[#145035]">
+              Lorem Ipsum
+            </h1>
+            <p class="text-[15px] md:text-[clamp(14px,0.94vw,18px)] leading-[1.6] text-[#2b2b2b]">
+              {line.overview}
+            </p>
+          </div>
+
+          {/* 3-Column Highlight Metrics */}
+          <div class="border-y border-[#dad5c9] py-5 md:py-6">
+            <div class="grid grid-cols-3 divide-x divide-[#dad5c9]">
+              {line.metrics.map((metric, idx) => (
+                <div
+                  class={`flex items-center justify-center text-center px-2 ${
+                    idx === 0 ? 'justify-start text-left pl-0' : idx === 2 ? 'justify-end text-right pr-0' : ''
+                  }`}
+                >
+                  <span class="text-[18px] sm:text-[22px] md:text-[clamp(20px,1.75vw,32px)] font-medium tracking-[-0.02em] tabular-nums text-[#145035]">
+                    {metric}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Applications (2 Columns) */}
+          <div class="grid grid-cols-2 gap-6 md:gap-10">
+            <div class="flex flex-col gap-2.5">
+              <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+                Applications
+              </h2>
+              <ul class="flex flex-col gap-2 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)] text-[#2b2b2b]">
+                {line.applicationsLeft.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+                Applications
+              </h2>
+              <ul class="flex flex-col gap-2 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)] text-[#2b2b2b]">
+                {line.applicationsRight.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Technical Specifications */}
+          <div class="flex flex-col gap-3">
+            <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+              Technical Specifications
+            </h2>
+            <dl class="flex flex-col border-t border-[#dad5c9]">
+              {line.exportSpecs.map((spec) => (
+                <div class="border-b border-[#dad5c9] py-3.5 md:py-4 flex items-center justify-between gap-4 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)]">
+                  <dt class="text-[#5c5c5c]">{spec.label}</dt>
+                  <dd class="font-medium text-[#111] text-right">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Contact Us Icons */}
+          <div class="flex flex-col gap-3 pt-1">
+            <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+              Contact Us
+            </h2>
+            <div class="flex items-center gap-3">
+              <a
+                href={buildWhatsAppProductUrl(line.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat on WhatsApp about ${line.title}`}
+                class="bg-[#145035] hover:bg-[#0f3d28] size-11 md:size-12 rounded-[8px] flex items-center justify-center transition-colors"
+              >
+                <img
+                  src={asset('/icons/icon-whatsapp.svg')}
+                  alt=""
+                  width="22"
+                  height="22"
+                  class="size-5 md:size-[22px]"
+                />
+              </a>
+              <a
+                href={`${SITE.mailtoUrl}?subject=${mailSubject}`}
+                aria-label={`Email about ${line.title}`}
+                class="bg-[#145035] hover:bg-[#0f3d28] size-11 md:size-12 rounded-[8px] flex items-center justify-center transition-colors"
+              >
+                <img
+                  src={asset('/icons/icon-gmail.svg')}
+                  alt=""
+                  width="22"
+                  height="22"
+                  class="size-5 md:size-[22px]"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <GalleryLightbox />
+  <Footer activePage="products" />
+  <QuoteModal client:load />
+</Layout>
+
+<script>
+  const mainBtn = document.getElementById('pd-main-btn');
+  const mainImg = document.getElementById('pd-main-img') as HTMLImageElement | null;
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pd-thumb]'));
+
+  if (mainImg && thumbs.length > 0) {
+    let activeIdx = 0;
+
+    thumbs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.pdThumb;
+        if (!src) return;
+        activeIdx = idx;
+        mainImg.src = src;
+        thumbs.forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-pressed', active ? 'true' : 'false');
+          t.classList.toggle('border-[#145035]', active);
+          t.classList.toggle('opacity-100', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('opacity-70', !active);
+        });
+      });
+    });
+
+    mainBtn?.addEventListener('click', () => {
+      const items = thumbs.map((t) => ({
+        src: t.dataset.pdThumb ?? '',
+        alt: t.dataset.pdAlt ?? '',
+      })).filter((item) => item.src !== '');
+
+      window.dispatchEvent(
+        new CustomEvent('kan:open-lightbox', {
+          detail: { items, index: activeIdx },
+        })
+      );
+    });
+  }
+</script>
