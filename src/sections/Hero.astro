@@ -12,34 +12,8 @@ const hasHeroVideo = hasMp4 || hasWebm;
   id="home"
   class="relative bg-black min-h-[760px] md:h-svh md:min-h-[600px] md:max-h-[1080px] overflow-hidden flex flex-col justify-end"
 >
-  {hasHeroVideo ? (
-    <>
-      <video
-        id="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        disablepictureinpicture
-        aria-hidden="true"
-        poster={asset('/images/hero-desktop.webp')}
-        class="block absolute inset-0 size-full object-cover opacity-64 md:opacity-66 pointer-events-none"
-      >
-        {hasWebm && <source src={asset('/video/hero.webm')} type="video/webm" />}
-        {hasMp4 && <source src={asset('/video/hero.mp4')} type="video/mp4" />}
-      </video>
-      <script is:inline>
-        (() => {
-          const v = document.getElementById('hero-video');
-          if (!v) return;
-          v.muted = true;
-          v.defaultMuted = true;
-        })();
-      </script>
-    </>
-  ) : (
-    <picture>
+  <div class="absolute inset-0 opacity-64 md:opacity-66 pointer-events-none">
+    <picture id="hero-fallback" class="block absolute inset-0 size-full">
       <source
         media="(min-width: 768px)"
         srcset={asset('/images/hero-desktop.webp')}
@@ -53,9 +27,60 @@ const hasHeroVideo = hasMp4 || hasWebm;
         height="540"
         fetchpriority="high"
         decoding="sync"
-        class="absolute inset-0 size-full object-cover opacity-64 md:opacity-66"
+        class="block size-full object-cover"
       />
     </picture>
+
+    {hasHeroVideo && (
+      <video
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+        {...({ 'webkit-playsinline': '' } as Record<string, string>)}
+        class="block absolute inset-0 size-full object-cover opacity-0"
+      >
+        {hasWebm && <source src={asset('/video/hero.webm')} type="video/webm" />}
+        {hasMp4 && <source src={asset('/video/hero.mp4')} type="video/mp4" />}
+      </video>
+    )}
+  </div>
+
+  {hasHeroVideo && (
+    <script is:inline>
+      (() => {
+        const v = document.getElementById('hero-video');
+        const fallback = document.getElementById('hero-fallback');
+        if (!v) return;
+        // ponytail: remove <video> from DOM on reduced-motion or autoplay block so iOS WebKit cannot draw its native play overlay
+        const removeVideo = () => v.remove();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          removeVideo();
+          return;
+        }
+        v.muted = true;
+        v.defaultMuted = true;
+        const showVideo = () => {
+          if (v.paused) return;
+          v.style.opacity = '1';
+          if (fallback) fallback.style.display = 'none';
+        };
+        v.addEventListener('playing', showVideo, { once: true });
+        v.addEventListener('error', removeVideo, { once: true });
+        if (!v.paused && v.readyState >= 2) {
+          showVideo();
+          return;
+        }
+        const p = v.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(removeVideo);
+        }
+      })();
+    </script>
   )}
 
   <DesktopHeader lightText logoHref="#home" />
