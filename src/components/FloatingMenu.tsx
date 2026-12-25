@@ -42,7 +42,7 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
   return (
     <div
       ref={containerRef}
-      className="fixed top-4 md:top-[var(--header-top)] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-40px)] max-w-[350px] md:max-w-none md:w-[clamp(290px,22.9vw,440px)]"
+      className="fixed top-4 md:top-[var(--header-top)] left-1/2 -translate-x-1/2 z-[45] w-[calc(100%-40px)] max-w-[350px] md:max-w-none md:w-[clamp(290px,22.9vw,440px)]"
     >
       {isOpen ? (
         <nav
