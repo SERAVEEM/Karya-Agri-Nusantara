@@ -92,3 +92,14 @@ html.js-reveal [data-reveal="words"].is-visible .reveal-word {
     transition: none !important;
   }
 }
+
+#hero-video::-webkit-media-controls,
+#hero-video::-webkit-media-controls-panel,
+#hero-video::-webkit-media-controls-play-button,
+#hero-video::-webkit-media-controls-start-playback-button,
+#hero-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
