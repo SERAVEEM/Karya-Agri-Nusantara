@@ -34,12 +34,6 @@
   body {
     overflow-x: clip;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
 }
 
 /* Progressive scroll-reveal aligned with Figma cubic-bezier(0.16, 1, 0.3, 1) */
@@ -84,14 +78,7 @@ html.js-reveal [data-reveal="words"].is-visible .reveal-word {
   transform: translate3d(0, 0, 0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.js-reveal [data-reveal],
-  html.js-reveal [data-reveal="words"] .reveal-word {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
+/* ponytail: no prefers-reduced-motion kill switch here so Windows MinAnimate=0 still renders landing showcase reveals */
 
 #hero-video::-webkit-media-controls,
 #hero-video::-webkit-media-controls-panel,

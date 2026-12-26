@@ -50,9 +50,8 @@ const fontFaceCss = `@font-face{font-family:"Aspekta";src:url("${fontHref}") for
     <style is:inline set:html={fontFaceCss} />
     <title>{title}</title>
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-reveal');
-      }
+      // ponytail: always enable reveal class so Windows MinAnimate=0 (prefers-reduced-motion: reduce) does not kill landing animations
+      document.documentElement.classList.add('js-reveal');
     </script>
   </head>
   <body class="min-h-screen bg-[#ebebeb] text-[#111] antialiased selection:bg-[#145035] selection:text-white">

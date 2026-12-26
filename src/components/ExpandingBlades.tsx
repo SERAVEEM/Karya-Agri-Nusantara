@@ -1,5 +1,11 @@
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { ROUTES, TIMBER_LINES, asset, openQuoteModal } from '@/data/site';
+
+const ACTIVE_FLEX = 2.615;
+const TOTAL_FLEX = ACTIVE_FLEX + Math.max(TIMBER_LINES.length - 1, 0);
+const ACTIVE_BLADE_W = `calc(${((ACTIVE_FLEX / TOTAL_FLEX) * 100).toFixed(3)}cqi - 1px)`;
+const IDLE_BLADE_W = `calc(${((1 / TOTAL_FLEX) * 100).toFixed(3)}cqi - 1px)`;
 
 export default function ExpandingBlades() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -54,13 +60,22 @@ export default function ExpandingBlades() {
       </div>
 
       {/* Desktop horizontal expanding blades */}
-      <div className="hidden lg:flex bg-black h-[clamp(500px,44.8vw,860px)] w-full overflow-hidden">
+      {/* ponytail: keep showcase transitions active even when Windows MinAnimate=0 reports prefers-reduced-motion: reduce */}
+      <div
+        className="@container hidden lg:flex bg-black h-[clamp(500px,44.8vw,860px)] w-full overflow-hidden"
+        style={
+          {
+            '--active-blade-w': ACTIVE_BLADE_W,
+            '--idle-blade-w': IDLE_BLADE_W,
+          } as CSSProperties
+        }
+      >
         {TIMBER_LINES.map((line, index) => {
           const isActive = index === activeIndex;
           return (
             <div
               key={line.id}
-              className={`relative h-full overflow-hidden bg-black transition-[flex] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+              className={`relative h-full overflow-hidden bg-black transition-[flex] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 isActive ? 'flex-[2.615]' : 'flex-1'
               } ${index > 0 ? 'border-l border-[#f6f4ef]/26' : ''}`}
             >
@@ -70,20 +85,20 @@ export default function ExpandingBlades() {
                 width={line.width}
                 height={line.height}
                 loading="lazy"
-                className={`absolute inset-0 size-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+                className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive ? 'opacity-78' : 'opacity-50 hover:opacity-62'
                 }`}
               />
               <div
                 aria-hidden="true"
-                className={`absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/62 transition-opacity duration-500 motion-reduce:transition-none ${
+                className={`absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/62 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
 
               <div
                 aria-hidden={!isActive}
-                className={`absolute inset-0 z-10 flex h-full flex-col justify-between pl-[clamp(36px,4.17vw,80px)] pr-[clamp(28px,2.9vw,56px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none motion-reduce:delay-0 ${
+                className={`absolute inset-y-0 left-0 w-[var(--active-blade-w)] z-10 flex h-full flex-col justify-between pl-[clamp(36px,4.17vw,80px)] pr-[clamp(28px,2.9vw,56px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] transition-[opacity,translate] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
                     ? 'opacity-100 translate-y-0 duration-[400ms] delay-150 pointer-events-auto'
                     : 'opacity-0 translate-y-2 duration-150 delay-0 pointer-events-none'
@@ -134,7 +149,7 @@ export default function ExpandingBlades() {
                 aria-label={`Expand ${line.title}`}
                 aria-hidden={isActive}
                 tabIndex={isActive ? -1 : 0}
-                className={`absolute inset-0 z-10 flex h-full w-full flex-col justify-between px-[clamp(22px,2.08vw,40px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none motion-reduce:delay-0 ${
+                className={`absolute inset-y-0 left-0 w-[var(--idle-blade-w)] z-10 flex h-full flex-col justify-between px-[clamp(22px,2.08vw,40px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
                     ? 'opacity-0 duration-150 delay-0 pointer-events-none'
                     : 'opacity-100 duration-300 delay-150 pointer-events-auto'
@@ -177,7 +192,7 @@ export default function ExpandingBlades() {
           return (
             <div
               key={line.id}
-              className={`relative bg-black w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+              className={`relative bg-black w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 isActive ? 'h-[380px]' : 'h-[114px]'
               } ${index > 0 ? 'border-t border-white/16' : ''}`}
             >
@@ -187,20 +202,20 @@ export default function ExpandingBlades() {
                 width={line.width}
                 height={line.height}
                 loading="lazy"
-                className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive ? 'opacity-72' : 'opacity-46'
                 }`}
               />
               <div
                 aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent via-black/55 via-[45%] to-black/90 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                className={`absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent via-black/55 via-[45%] to-black/90 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
 
               <div
                 aria-hidden={!isActive}
-                className={`absolute inset-x-0 top-0 z-10 flex h-[380px] flex-col justify-between px-5 pt-[22px] pb-6 text-left transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none motion-reduce:delay-0 ${
+                className={`absolute inset-x-0 top-0 z-10 flex h-[380px] flex-col justify-between px-5 pt-[22px] pb-6 text-left transition-[opacity,translate] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
                     ? 'opacity-100 translate-y-0 duration-[400ms] delay-150 pointer-events-auto'
                     : 'opacity-0 translate-y-2 duration-150 delay-0 pointer-events-none'
@@ -240,7 +255,7 @@ export default function ExpandingBlades() {
                 aria-label={`Expand ${line.title}`}
                 aria-hidden={isActive}
                 tabIndex={isActive ? -1 : 0}
-                className={`absolute inset-x-0 top-0 z-10 flex h-[114px] w-full items-center justify-between px-5 text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none motion-reduce:delay-0 ${
+                className={`absolute inset-x-0 top-0 z-10 flex h-[114px] w-full items-center justify-between px-5 text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
                     ? 'opacity-0 duration-150 delay-0 pointer-events-none'
                     : 'opacity-100 duration-300 delay-150 pointer-events-auto'
