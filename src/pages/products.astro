@@ -6,6 +6,7 @@ import ProductCatalog from '@/components/ProductCatalog';
 import CustomSpec from '@/sections/CustomSpec.astro';
 import DirectContact from '@/sections/DirectContact.astro';
 import Footer from '@/sections/Footer.astro';
+import FloatingContact from '@/components/FloatingContact.astro';
 import QuoteModal from '@/components/QuoteModal';
 import { SITE } from '@/data/site';
 ---
@@ -24,5 +25,6 @@ import { SITE } from '@/data/site';
   </main>
 
   <Footer activePage="products" />
+  <FloatingContact />
   <QuoteModal client:load />
 </Layout>

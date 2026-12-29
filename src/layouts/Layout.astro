@@ -60,6 +60,18 @@ const fontFaceCss = `@font-face{font-family:"Aspekta";src:url("${fontHref}") for
     <slot />
     <script>
       import { openQuoteModal, type TimberProductName } from '@/data/site';
+      import { applyDomTranslations, getStoredLang, setAppLang, type Lang } from '@/data/i18n';
+
+      applyDomTranslations(getStoredLang());
+
+      document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.langBtn as Lang | undefined;
+          if (next === 'en' || next === 'id') {
+            setAppLang(next);
+          }
+        });
+      });
 
       const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
       if ('IntersectionObserver' in window && els.length > 0) {

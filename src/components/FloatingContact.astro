@@ -1,0 +1,120 @@
+---
+import { SITE, asset } from '@/data/site';
+---
+
+<div
+  id="floating-contact"
+  class="fixed bottom-5 right-5 md:bottom-7 md:right-[var(--gutter)] z-40 flex flex-col items-end gap-2.5"
+>
+  <div
+    id="fc-panel"
+    role="menu"
+    aria-label="Direct contact options"
+    class="pointer-events-none opacity-0 translate-y-2 scale-95 origin-bottom-right flex flex-col items-end gap-2 transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] [&.is-open]:pointer-events-auto [&.is-open]:opacity-100 [&.is-open]:translate-y-0 [&.is-open]:scale-100"
+  >
+    <a
+      role="menuitem"
+      href={SITE.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-white border border-[#dad5c9] hover:border-[#145035] rounded-full pl-2 pr-4 py-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.14)] flex items-center gap-2.5 text-[13px] md:text-[13.5px] font-medium text-[#111] transition-colors whitespace-nowrap"
+    >
+      <span class="bg-[#145035] size-8 rounded-full flex items-center justify-center shrink-0">
+        <img
+          src={asset('/icons/icon-whatsapp.svg')}
+          alt=""
+          width="16"
+          height="16"
+          class="size-4"
+        />
+      </span>
+      <span>WhatsApp</span>
+    </a>
+
+    <a
+      role="menuitem"
+      href={SITE.mailtoUrl}
+      class="bg-white border border-[#dad5c9] hover:border-[#145035] rounded-full pl-2 pr-4 py-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.14)] flex items-center gap-2.5 text-[13px] md:text-[13.5px] font-medium text-[#111] transition-colors whitespace-nowrap"
+    >
+      <span class="bg-[#145035] size-8 rounded-full flex items-center justify-center shrink-0">
+        <img
+          src={asset('/icons/icon-gmail.svg')}
+          alt=""
+          width="16"
+          height="16"
+          class="size-4"
+        />
+      </span>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <button
+    type="button"
+    id="fc-toggle"
+    aria-expanded="false"
+    aria-controls="fc-panel"
+    aria-label="Open direct contact options"
+    class="bg-[#145035] hover:bg-[#0f3d28] text-white rounded-full px-5 py-3 md:px-6 md:py-3.5 shadow-[0_14px_36px_rgba(20,80,53,0.38)] hover:shadow-[0_18px_42px_rgba(20,80,53,0.46)] hover:-translate-y-0.5 border-[1.5px] border-white/75 inline-flex items-center gap-2.5 text-[14px] md:text-[15px] font-medium cursor-pointer transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.97]"
+  >
+    <svg
+      data-fc-icon="chat"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="size-[17px] shrink-0"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <svg
+      data-fc-icon="close"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="size-[17px] shrink-0 hidden"
+    >
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
+    <span data-i18n="nav.contact">Contact</span>
+  </button>
+</div>
+
+<script>
+  const root = document.getElementById('floating-contact');
+  const toggle = document.getElementById('fc-toggle');
+  const panel = document.getElementById('fc-panel');
+  const chatIcon = toggle?.querySelector<SVGElement>('[data-fc-icon="chat"]');
+  const closeIcon = toggle?.querySelector<SVGElement>('[data-fc-icon="close"]');
+
+  if (root && toggle && panel) {
+    let isOpen = false;
+
+    const setOpen = (next: boolean) => {
+      isOpen = next;
+      panel.classList.toggle('is-open', next);
+      toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+      chatIcon?.classList.toggle('hidden', next);
+      closeIcon?.classList.toggle('hidden', !next);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!isOpen));
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen) setOpen(false);
+    });
+
+    window.addEventListener('pointerdown', (event) => {
+      if (isOpen && event.target instanceof Node && !root.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>

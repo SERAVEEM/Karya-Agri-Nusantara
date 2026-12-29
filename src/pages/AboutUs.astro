@@ -6,6 +6,7 @@ import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import RevealWords from '@/components/RevealWords.astro';
 import GlobalReach from '@/sections/GlobalReach.astro';
 import Footer from '@/sections/Footer.astro';
+import FloatingContact from '@/components/FloatingContact.astro';
 import QuoteModal from '@/components/QuoteModal';
 import { COPY, SITE, asset } from '@/data/site';
 ---
@@ -24,6 +25,7 @@ import { COPY, SITE, asset } from '@/data/site';
         <h1
           id="about-heading"
           data-reveal="words"
+          data-i18n="about.heading"
           class="text-[34px] md:text-[clamp(38px,3.75vw,72px)] font-normal leading-[1.15] md:leading-[1.12] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111] max-w-[clamp(480px,56vw,1060px)]"
         >
           <RevealWords text={COPY.about.heading} />
@@ -34,7 +36,7 @@ import { COPY, SITE, asset } from '@/data/site';
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-[clamp(32px,4vw,72px)] items-start">
           <div data-reveal="up" class="flex items-center gap-3">
             <span class="bg-[#111] size-2 md:size-[9px] shrink-0" aria-hidden="true" />
-            <span class="text-[16px] md:text-[clamp(16px,1.04vw,20px)] text-[#111]">
+            <span data-i18n="about.label" class="text-[16px] md:text-[clamp(16px,1.04vw,20px)] text-[#111]">
               {COPY.about.label}
             </span>
           </div>
@@ -43,15 +45,15 @@ import { COPY, SITE, asset } from '@/data/site';
             data-reveal="up"
             class="flex flex-col gap-5 md:gap-[clamp(20px,1.8vw,34px)] text-[17px] md:text-[clamp(16px,1.09vw,21px)] leading-[1.55] md:leading-[1.6] text-[#2b2b2b] max-w-[clamp(420px,38vw,720px)]"
           >
-            {COPY.about.paragraphs.map((text) => (
-              <p>{text}</p>
+            {COPY.about.paragraphs.map((text, pIdx) => (
+              <p data-i18n={`about.p${pIdx + 1}`}>{text}</p>
             ))}
           </div>
         </div>
       </div>
     </section>
 
-    {COPY.about.features.map((feature) => {
+    {COPY.about.features.map((feature, fIdx) => {
       const isImageLeft = feature.imagePosition === 'left';
       return (
         <section
@@ -61,20 +63,23 @@ import { COPY, SITE, asset } from '@/data/site';
           <div class="w-full max-w-[clamp(960px,84vw,1440px)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[clamp(48px,5vw,84px)] items-center">
             <div
               data-reveal="up"
-              class={`flex flex-col gap-5 md:gap-[clamp(18px,1.6vw,28px)] w-full max-w-[clamp(440px,39vw,640px)] ${
-                isImageLeft ? 'lg:order-2' : ''
+              class={`flex flex-col gap-5 md:gap-[clamp(18px,1.6vw,28px)] w-full ${
+                isImageLeft
+                  ? 'max-w-[clamp(440px,39vw,640px)] lg:order-2'
+                  : 'lg:max-w-[clamp(380px,33vw,490px)] min-[1720px]:max-w-[640px]'
               }`}
             >
               <h2
                 id={`${feature.id}-heading`}
+                data-i18n={`about.f${fIdx}.heading`}
                 class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111]"
               >
                 {feature.heading}
               </h2>
 
               <div class="flex flex-col gap-4 md:gap-[clamp(16px,1.4vw,24px)] text-[17px] md:text-[clamp(16px,1.04vw,20px)] leading-[1.55] md:leading-[1.6] text-[#2b2b2b]">
-                {feature.paragraphs.map((text) => (
-                  <p>{text}</p>
+                {feature.paragraphs.map((text, pIdx) => (
+                  <p data-i18n={`about.f${fIdx}.p${pIdx + 1}`}>{text}</p>
                 ))}
               </div>
             </div>
@@ -83,7 +88,7 @@ import { COPY, SITE, asset } from '@/data/site';
               data-reveal="fade"
               class={`rounded-[16px] md:rounded-[22px] overflow-hidden bg-black w-full ${
                 isImageLeft
-                  ? 'lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:justify-self-start lg:ml-[clamp(24px,3.5vw,56px)]'
+                  ? 'lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:mx-0 lg:justify-self-start'
                   : 'aspect-[16/10] max-h-[58svh]'
               }`}
             >
@@ -122,7 +127,7 @@ import { COPY, SITE, asset } from '@/data/site';
 
         <div class="relative z-10 flex items-center gap-3">
           <span data-v-bar class="block w-8 h-[2.5px] bg-[#6ee7b7]" aria-hidden="true" />
-          <span data-v-eyebrow class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a7f3d0]">
+          <span data-v-eyebrow data-i18n="about.vision.eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a7f3d0]">
             {COPY.about.visionMission.vision.eyebrow}
           </span>
         </div>
@@ -130,6 +135,7 @@ import { COPY, SITE, asset } from '@/data/site';
         <h2
           id="our-vision-heading"
           data-v-headline
+          data-i18n="about.vision.headline"
           class="relative z-10 text-[26px] sm:text-[30px] md:text-[clamp(28px,2.6vw,44px)] font-light leading-[1.2] tracking-[-0.025em] text-white max-w-[26ch]"
         >
           {COPY.about.visionMission.vision.headline}
@@ -137,7 +143,7 @@ import { COPY, SITE, asset } from '@/data/site';
 
         <div class="relative z-10 pt-5 md:pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <span data-v-rule class="absolute top-0 inset-x-0 h-px bg-white/20" aria-hidden="true" />
-          <p data-v-subline class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[52ch]">
+          <p data-v-subline data-i18n="about.vision.subline" class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[52ch]">
             {COPY.about.visionMission.vision.subline}
           </p>
 
@@ -145,6 +151,7 @@ import { COPY, SITE, asset } from '@/data/site';
             {COPY.about.visionMission.vision.tags.map((tag, tagIdx) => (
               <span
                 data-v-tag
+                data-i18n={`about.vision.tag${tagIdx}`}
                 style={`--tag-index: ${tagIdx}`}
                 class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11.5px] font-medium text-white/95 whitespace-nowrap"
               >
@@ -164,6 +171,7 @@ import { COPY, SITE, asset } from '@/data/site';
       <div data-reveal="mission-head" class="flex flex-col items-center gap-2.5 md:gap-3 mb-8 md:mb-[clamp(28px,2.8vw,48px)]">
         <h2
           id="our-mission-heading"
+          data-i18n="about.mission.heading"
           class="text-[28px] md:text-[clamp(28px,2.35vw,42px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111] text-center"
         >
           {COPY.about.visionMission.mission.heading}
@@ -226,10 +234,10 @@ import { COPY, SITE, asset } from '@/data/site';
             </div>
 
             <div class="flex flex-col gap-1">
-              <h3 class="text-[16px] md:text-[clamp(15.5px,1.02vw,18px)] font-semibold leading-[1.25] text-[#111]">
+              <h3 data-i18n={`about.mission.${idx}.title`} class="text-[16px] md:text-[clamp(15.5px,1.02vw,18px)] font-semibold leading-[1.25] text-[#111]">
                 {item.title}
               </h3>
-              <p class="text-[13.5px] md:text-[clamp(13px,0.84vw,14.5px)] leading-[1.5] text-[#4a4a4a]">
+              <p data-i18n={`about.mission.${idx}.desc`} class="text-[13.5px] md:text-[clamp(13px,0.84vw,14.5px)] leading-[1.5] text-[#4a4a4a]">
                 {item.description}
               </p>
             </div>
@@ -245,6 +253,7 @@ import { COPY, SITE, asset } from '@/data/site';
       <div data-reveal="up" class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]">
         <h2
           id="about-gallery-heading"
+          data-i18n="about.gallery.heading"
           class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111] text-center"
         >
           {COPY.about.gallery.heading}
@@ -253,11 +262,12 @@ import { COPY, SITE, asset } from '@/data/site';
       </div>
 
       <div
-        data-reveal="fade"
+        data-reveal="gallery-deck"
         class="w-full flex items-start justify-start md:justify-center overflow-x-auto pt-3 pb-6 md:py-4 md:overflow-visible max-w-[clamp(760px,72vw,1260px)] mx-auto"
       >
         {COPY.about.gallery.images.map((item, idx) => {
-          const dist = Math.abs(idx - 2);
+          const offset = idx - 2;
+          const dist = Math.abs(offset);
           const stepClass =
             dist === 0
               ? 'mt-10 md:mt-[clamp(48px,5.2vw,92px)] z-30'
@@ -273,17 +283,20 @@ import { COPY, SITE, asset } from '@/data/site';
               data-gallery-src={item.src}
               data-gallery-alt={item.alt}
               aria-label={`View full image: ${item.alt}`}
-              class={`relative shrink-0 w-[148px] sm:w-[172px] md:w-auto md:flex-1 bg-white p-[3px] md:p-1 rounded-[10px] md:rounded-[14px] border border-black/10 shadow-[0_10px_28px_rgba(0,0,0,0.08)] cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-[35] hover:scale-[1.08] md:hover:scale-110 hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#145035] motion-reduce:hover:transform-none ${stepClass} ${overlapClass}`}
+              style={`--fan-offset: ${offset}; --fan-dist: ${dist}`}
+              class={`group relative shrink-0 w-[148px] sm:w-[172px] md:w-auto md:flex-1 cursor-pointer hover:z-[35] focus:outline-none ${stepClass} ${overlapClass}`}
             >
-              <div class="aspect-[3/5] rounded-[8px] md:rounded-[11px] overflow-hidden bg-black">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  class="size-full object-cover"
-                />
+              <div class="bg-white p-[3px] md:p-1 rounded-[10px] md:rounded-[14px] border border-black/10 shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] md:group-hover:scale-110 group-hover:-translate-y-2 group-hover:shadow-[0_24px_48px_rgba(0,0,0,0.18)] group-focus-visible:ring-2 group-focus-visible:ring-[#145035] motion-reduce:group-hover:transform-none">
+                <div class="aspect-[3/5] rounded-[8px] md:rounded-[11px] overflow-hidden bg-black">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    class="size-full object-cover"
+                  />
+                </div>
               </div>
             </button>
           );
@@ -297,5 +310,6 @@ import { COPY, SITE, asset } from '@/data/site';
   </main>
 
   <Footer activePage="about" />
+  <FloatingContact />
   <QuoteModal client:load />
 </Layout>

@@ -34,7 +34,7 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
 >
   <main>
     <section class="relative bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-6 md:pt-[max(84px,calc(23svh-39px))] pb-16 md:pb-[clamp(72px,7vw,128px)]">
-      <DesktopHeader backHref={ROUTES.products} backLabel="Back to all products" hideQuote />
+      <DesktopHeader backHref={ROUTES.products} backLabel="Back to all products" hideLang />
 
       <div class="w-full">
         {/* Left 50% Centered Sticky Gallery, Right 50% Scrollable Details */}
@@ -105,7 +105,10 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
             <h1 class="text-[30px] md:text-[clamp(32px,2.6vw,48px)] font-medium leading-[1.08] tracking-[-0.02em] text-[#145035]">
               Lorem Ipsum
             </h1>
-            <p class="text-[15px] md:text-[clamp(14px,0.94vw,18px)] leading-[1.6] text-[#2b2b2b]">
+            <p
+              data-i18n={`pd.overview.${line.slug}`}
+              class="text-[15px] md:text-[clamp(14px,0.94vw,18px)] leading-[1.6] text-[#2b2b2b]"
+            >
               {line.overview}
             </p>
           </div>
@@ -130,7 +133,7 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
           {/* Applications (2 Columns) */}
           <div class="grid grid-cols-2 gap-6 md:gap-10">
             <div class="flex flex-col gap-2.5">
-              <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+              <h2 data-i18n="pd.applications" class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
                 Applications
               </h2>
               <ul class="flex flex-col gap-2 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)] text-[#2b2b2b]">
@@ -141,7 +144,7 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
             </div>
 
             <div class="flex flex-col gap-2.5">
-              <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+              <h2 data-i18n="pd.applications" class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
                 Applications
               </h2>
               <ul class="flex flex-col gap-2 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)] text-[#2b2b2b]">
@@ -154,51 +157,69 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
 
           {/* Technical Specifications */}
           <div class="flex flex-col gap-3">
-            <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+            <h2 data-i18n="pd.specs" class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
               Technical Specifications
             </h2>
             <dl class="flex flex-col border-t border-[#dad5c9]">
-              {line.exportSpecs.map((spec) => (
-                <div class="border-b border-[#dad5c9] py-3.5 md:py-4 flex items-center justify-between gap-4 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)]">
-                  <dt class="text-[#5c5c5c]">{spec.label}</dt>
-                  <dd class="font-medium text-[#111] text-right">{spec.value}</dd>
-                </div>
-              ))}
+              {line.exportSpecs.map((spec) => {
+                const labelKey =
+                  spec.label === 'Raw Material'
+                    ? 'pd.spec.raw'
+                    : spec.label === 'Ash Content'
+                      ? 'pd.spec.ash'
+                      : spec.label === 'Bark & Fines'
+                        ? 'pd.spec.bark'
+                        : spec.label === 'Certification'
+                          ? 'pd.spec.cert'
+                          : undefined;
+                const valKey =
+                  spec.value === '100% Indonesian Hardwood'
+                    ? 'pd.spec.rawVal'
+                    : spec.value === 'SVLK Verified Legal'
+                      ? 'pd.spec.certVal'
+                      : undefined;
+                return (
+                  <div class="border-b border-[#dad5c9] py-3.5 md:py-4 flex items-center justify-between gap-4 text-[14px] md:text-[clamp(13.5px,0.89vw,16px)]">
+                    <dt data-i18n={labelKey} class="text-[#5c5c5c]">{spec.label}</dt>
+                    <dd data-i18n={valKey} class="font-medium text-[#111] text-right">{spec.value}</dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
 
           {/* Contact Us Icons */}
           <div class="flex flex-col gap-3 pt-1">
-            <h2 class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
+            <h2 data-i18n="pd.contact" class="text-[13px] md:text-[14px] font-semibold text-[#145035]">
               Contact Us
             </h2>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3.5">
               <a
                 href={buildWhatsAppProductUrl(line.title)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Chat on WhatsApp about ${line.title}`}
-                class="bg-[#145035] hover:bg-[#0f3d28] size-11 md:size-12 rounded-[8px] flex items-center justify-center transition-colors"
+                class="bg-[#145035] hover:bg-[#0f3d28] size-12 md:size-14 rounded-[8px] flex items-center justify-center transition-colors"
               >
                 <img
                   src={asset('/icons/icon-whatsapp.svg')}
                   alt=""
-                  width="22"
-                  height="22"
-                  class="size-5 md:size-[22px]"
+                  width="28"
+                  height="28"
+                  class="size-6 md:size-7"
                 />
               </a>
               <a
                 href={`${SITE.mailtoUrl}?subject=${mailSubject}`}
                 aria-label={`Email about ${line.title}`}
-                class="bg-[#145035] hover:bg-[#0f3d28] size-11 md:size-12 rounded-[8px] flex items-center justify-center transition-colors"
+                class="bg-[#145035] hover:bg-[#0f3d28] size-12 md:size-14 rounded-[8px] flex items-center justify-center transition-colors"
               >
                 <img
                   src={asset('/icons/icon-gmail.svg')}
                   alt=""
-                  width="22"
-                  height="22"
-                  class="size-5 md:size-[22px]"
+                  width="28"
+                  height="28"
+                  class="size-6 md:size-7"
                 />
               </a>
             </div>

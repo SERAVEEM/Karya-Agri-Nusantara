@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ROUTES, SITE, asset, openQuoteModal, type PageId } from '@/data/site';
+import { useLang } from '@/data/i18n';
 
 interface FloatingMenuProps {
   activePage?: PageId;
@@ -7,6 +8,8 @@ interface FloatingMenuProps {
 
 export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [lang, setLang] = useLang();
+  const isId = lang === 'id';
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -89,7 +92,7 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
                     : 'font-normal text-white/88 hover:text-white'
                 }`}
               >
-                Home
+                {isId ? 'Beranda' : 'Home'}
               </span>
             </button>
 
@@ -105,7 +108,7 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
               {activePage === 'products' && (
                 <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
               )}
-              <span>Products</span>
+              <span>{isId ? 'Produk' : 'Products'}</span>
             </a>
 
             <a
@@ -120,7 +123,7 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
               {activePage === 'about' && (
                 <span className="bg-white size-[6px] md:size-[7px] shrink-0" aria-hidden="true" />
               )}
-              <span>About Us</span>
+              <span>{isId ? 'Tentang Kami' : 'About Us'}</span>
             </a>
 
             <button
@@ -131,25 +134,54 @@ export default function FloatingMenu({ activePage = 'home' }: FloatingMenuProps)
               }}
               className="flex md:hidden border-b border-white/16 items-center py-[18px] w-full text-left text-[16px] text-white/88 hover:text-white cursor-pointer"
             >
-              Request a Quote
+              {isId ? 'Minta Penawaran' : 'Request a Quote'}
             </button>
           </div>
 
-          <div className="flex flex-col gap-2 md:gap-2.5 pt-5 md:pt-[clamp(18px,1.25vw,24px)]">
-            <a
-              href={SITE.mailtoUrl}
-              className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
+          <div className="flex items-end justify-between gap-4 pt-5 md:pt-[clamp(18px,1.25vw,24px)]">
+            <div className="flex flex-col gap-2 md:gap-2.5">
+              <a
+                href={SITE.mailtoUrl}
+                className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
+              >
+                {SITE.email} {'\u2197'}
+              </a>
+              <a
+                href={SITE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
+              >
+                {SITE.phoneDisplay} {'\u2197'}
+              </a>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Language"
+              className="md:hidden inline-flex items-center gap-0.5 rounded-[6px] border border-white/20 bg-white/10 p-0.5 shrink-0"
             >
-              {SITE.email} {'\u2197'}
-            </a>
-            <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-1 text-[13px] md:text-[clamp(12px,0.73vw,14px)] text-white/78 hover:text-white transition-colors w-fit"
-            >
-              {SITE.phoneDisplay} {'\u2197'}
-            </a>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={!isId}
+                className={`px-2 py-1 rounded-[4px] text-[11px] tracking-[0.04em] cursor-pointer transition-colors ${
+                  !isId ? 'bg-white text-[#111] font-medium' : 'text-white/75'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('id')}
+                aria-pressed={isId}
+                className={`px-2 py-1 rounded-[4px] text-[11px] tracking-[0.04em] cursor-pointer transition-colors ${
+                  isId ? 'bg-white text-[#111] font-medium' : 'text-white/75'
+                }`}
+              >
+                ID
+              </button>
+            </div>
           </div>
         </nav>
       ) : (

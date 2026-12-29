@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { QUOTE_EVENT, SITE, TIMBER_LINES, asset, type TimberProductName } from '@/data/site';
+import { useLang } from '@/data/i18n';
 
 export default function QuoteModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const [lang] = useLang();
+  const isId = lang === 'id';
   const [company, setCompany] = useState('');
   const [destination, setDestination] = useState('');
   const [product, setProduct] = useState<TimberProductName>('Wood Pallets');
@@ -84,16 +87,16 @@ export default function QuoteModal() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5 md:gap-2.5">
             <span className="md:hidden font-medium text-[10px] tracking-[0.8px] text-[#5c5c5c]">
-              DIRECT MILL DESK · INDONESIA
+              {isId ? 'MEJA PABRIK LANGSUNG · INDONESIA' : 'DIRECT MILL DESK · INDONESIA'}
             </span>
             <span className="hidden md:inline font-mono font-medium text-[11px] tracking-[1.1px] text-[#9e6b43]">
-              DIRECT MILL DESK · QUOTE INQUIRY
+              {isId ? 'MEJA PABRIK LANGSUNG · PENAWARAN' : 'DIRECT MILL DESK · QUOTE INQUIRY'}
             </span>
             <h2
               id="quote-modal-title"
               className="font-medium md:font-light text-[24px] md:text-[clamp(26px,1.88vw,36px)] leading-tight tracking-[-0.48px] md:tracking-[-0.72px] text-[#111]"
             >
-              Request container pricing.
+              {isId ? 'Minta penawaran harga kontainer.' : 'Request container pricing.'}
             </h2>
           </div>
 
@@ -117,7 +120,7 @@ export default function QuoteModal() {
         <form onSubmit={handleSendEmail} className="flex flex-col gap-[18px] md:gap-[22px]">
           <label htmlFor="quote-company" className="flex flex-col gap-1.5 md:gap-2 md:border-b md:border-[#dad5c9] md:pb-3.5">
             <span className="font-medium md:font-mono md:font-normal text-[10px] tracking-[0.8px] md:tracking-[1px] text-[#5c5c5c] md:text-[#737373]">
-              COMPANY / BUYER NAME
+              {isId ? 'NAMA PERUSAHAAN / PEMBELI' : 'COMPANY / BUYER NAME'}
             </span>
             <input
               id="quote-company"
@@ -125,14 +128,14 @@ export default function QuoteModal() {
               type="text"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="PT / Global Logistics Buyer"
+              placeholder={isId ? 'PT / Pembeli Logistik' : 'PT / Global Logistics Buyer'}
               className="bg-white md:bg-transparent border border-[#dad5c9] md:border-0 px-3.5 py-3 md:p-0 text-[14px] md:text-[16px] text-[#111] placeholder:text-[#737373] focus:outline-none"
             />
           </label>
 
           <label htmlFor="quote-destination" className="flex flex-col gap-1.5 md:gap-2 md:border-b md:border-[#dad5c9] md:pb-3.5">
             <span className="font-medium md:font-mono md:font-normal text-[10px] tracking-[0.8px] md:tracking-[1px] text-[#5c5c5c] md:text-[#737373]">
-              DESTINATION PORT &amp; COUNTRY
+              {isId ? 'PELABUHAN & NEGARA TUJUAN' : 'DESTINATION PORT & COUNTRY'}
             </span>
             <input
               id="quote-destination"
@@ -147,7 +150,7 @@ export default function QuoteModal() {
 
           <div className="flex flex-col gap-2 md:gap-3">
             <span className="font-medium md:font-mono md:font-normal text-[10px] tracking-[0.8px] md:tracking-[1px] text-[#5c5c5c] md:text-[#737373]">
-              TIMBER PRODUCT LINE
+              {isId ? 'LINI PRODUK KAYU' : 'TIMBER PRODUCT LINE'}
             </span>
             <div className="flex flex-wrap gap-2">
               {TIMBER_LINES.map((line) => {
@@ -172,7 +175,7 @@ export default function QuoteModal() {
 
           <label htmlFor="quote-volume" className="flex flex-col gap-1.5 md:gap-2 md:border-b md:border-[#dad5c9] md:pb-3.5">
             <span className="font-medium md:font-mono md:font-normal text-[10px] tracking-[0.8px] md:tracking-[1px] text-[#5c5c5c] md:text-[#737373]">
-              ESTIMATED VOLUME &amp; SPECS
+              {isId ? 'ESTIMASI VOLUME & SPESIFIKASI' : 'ESTIMATED VOLUME & SPECS'}
             </span>
             <input
               id="quote-volume"
@@ -180,7 +183,7 @@ export default function QuoteModal() {
               type="text"
               value={volume}
               onChange={(e) => setVolume(e.target.value)}
-              placeholder="2 x 40ft HC FCL · Custom Dimensions"
+              placeholder={isId ? '2 x 40ft HC FCL · Dimensi Kustom' : '2 x 40ft HC FCL · Custom Dimensions'}
               className="bg-white md:bg-transparent border border-[#dad5c9] md:border-0 px-3.5 py-3 md:p-0 text-[14px] md:text-[16px] text-[#111] placeholder:text-[#737373] focus:outline-none"
             />
           </label>
@@ -197,7 +200,7 @@ export default function QuoteModal() {
               type="submit"
               className="bg-[#111] text-[#f6f4ef] md:rounded-full h-12 md:h-auto md:px-7 md:py-4 flex items-center justify-center gap-3 text-[14px] md:text-[15px] font-medium cursor-pointer hover:bg-[#222] transition-colors"
             >
-              <span>Send Quote Request</span>
+              <span>{isId ? 'Kirim Permintaan Penawaran' : 'Send Quote Request'}</span>
               <img
                 src={asset('/icons/arrow-quote-light.svg')}
                 alt=""
@@ -213,7 +216,7 @@ export default function QuoteModal() {
               className="bg-white border border-[#111] h-11 md:h-auto md:bg-transparent md:border-0 text-[#111] text-[13px] md:text-[14px] font-medium md:underline md:underline-offset-4 flex items-center justify-center cursor-pointer hover:opacity-75 transition-opacity"
             >
               <span className="md:hidden">WhatsApp · {SITE.phoneDisplay}</span>
-              <span className="hidden md:inline">WhatsApp Mill Desk</span>
+              <span className="hidden md:inline">{isId ? 'WhatsApp Meja Pabrik' : 'WhatsApp Mill Desk'}</span>
             </button>
           </div>
         </form>

@@ -1,6 +1,37 @@
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { ROUTES, TIMBER_LINES, asset, openQuoteModal } from '@/data/site';
+import { useLang } from '@/data/i18n';
+
+const ID_BLADES: Record<
+  string,
+  { category: string; description: string; desktopSpecs: string; mobileSpecs: string; ctaLabel: string }
+> = {
+  'wood-pallets': {
+    category: 'EKSPOR & INDUSTRI',
+    description:
+      'Palet kayu yang dirancang untuk penanganan, penyimpanan, dan pengiriman barang. Cocok untuk pergudangan, logistik, dan rantai pasok industri.',
+    desktopSpecs: 'KELAS EKSPOR  |  KILN-DRIED  |  BEBAN KUSTOM',
+    mobileSpecs: 'PERGUDANGAN  /  LOGISTIK  /  SPEK KUSTOM',
+    ctaLabel: 'Lihat Wood Pallets',
+  },
+  'wood-pellets': {
+    category: 'BAHAN BAKAR BIOMASSA',
+    description:
+      'Bahan bakar biomassa terkompresi dari material kayu olahan. Umumnya dipakai untuk sistem pemanas, boiler industri, dan energi biomassa.',
+    desktopSpecs: 'KALORI TINGGI  |  ABU RENDAH  |  KONTAINER CURAH',
+    mobileSpecs: 'BIOMASSA  /  BOILER INDUSTRI  /  KONTAINER CURAH',
+    ctaLabel: 'Lihat Wood Pellets',
+  },
+  'wood-shavings': {
+    category: '100% KAYU MAHONI',
+    description:
+      'Diproduksi dari 100% pemrosesan kayu Mahoni, tersedia dalam grade Fine dan Medium untuk alas hewan ternak dan kebutuhan industri sesuai spesifikasi pelanggan.',
+    desktopSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
+    mobileSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
+    ctaLabel: 'Lihat Wood Shavings',
+  },
+};
 
 const ACTIVE_FLEX = 2.615;
 const TOTAL_FLEX = ACTIVE_FLEX + Math.max(TIMBER_LINES.length - 1, 0);
@@ -9,6 +40,8 @@ const IDLE_BLADE_W = `calc(${((1 / TOTAL_FLEX) * 100).toFixed(3)}cqi - 1px)`;
 
 export default function ExpandingBlades() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [lang] = useLang();
+  const isId = lang === 'id';
   const activeLine = TIMBER_LINES[activeIndex];
 
   return (
@@ -23,9 +56,19 @@ export default function ExpandingBlades() {
           id="timber-lines-heading"
           className="text-[28px] md:text-[var(--heading-section)] font-normal md:font-light leading-[1.16] md:leading-[1.06] tracking-[-0.02em] md:tracking-[-0.025em] text-[#111]"
         >
-          Three timber lines,
-          <br />
-          one living mill.
+          {isId ? (
+            <>
+              Tiga lini kayu,
+              <br />
+              satu pabrik terpadu.
+            </>
+          ) : (
+            <>
+              Three timber lines,
+              <br />
+              one living mill.
+            </>
+          )}
         </h2>
 
         {/* Mobile catalog link */}
@@ -33,7 +76,7 @@ export default function ExpandingBlades() {
           href={ROUTES.products}
           className="lg:hidden py-1 text-[14px] font-medium text-[#111] underline underline-offset-4 text-left w-fit"
         >
-          View catalog {'\u2192'}
+          {isId ? 'Lihat katalog' : 'View catalog'} {'\u2192'}
         </a>
 
         {/* Desktop controls */}
@@ -46,7 +89,7 @@ export default function ExpandingBlades() {
             className="flex items-center gap-2.5 group"
           >
             <span className="font-medium text-[clamp(13px,0.83vw,16px)] text-[#111] underline underline-offset-4 group-hover:opacity-75 transition-opacity">
-              View catalog
+              {isId ? 'Lihat katalog' : 'View catalog'}
             </span>
             <img
               src={asset('/icons/arrow-right-dark.svg')}
@@ -72,6 +115,11 @@ export default function ExpandingBlades() {
       >
         {TIMBER_LINES.map((line, index) => {
           const isActive = index === activeIndex;
+          const localized = isId ? ID_BLADES[line.slug] : undefined;
+          const category = localized?.category ?? line.category;
+          const description = localized?.description ?? line.description;
+          const desktopSpecs = localized?.desktopSpecs ?? line.desktopSpecs;
+          const ctaLabel = localized?.ctaLabel ?? line.ctaLabel;
           return (
             <div
               key={line.id}
@@ -106,9 +154,9 @@ export default function ExpandingBlades() {
               >
                 <div className="flex items-center justify-between font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.1em]">
                   <span className="font-medium text-[#f6f4ef]">
-                    {line.id} / ACTIVE LINE
+                    {line.id} / {isId ? 'LINI AKTIF' : 'ACTIVE LINE'}
                   </span>
-                  <span className="text-[#e5e5e5]">{line.category}</span>
+                  <span className="text-[#e5e5e5]">{category}</span>
                 </div>
 
                 <div className="flex flex-col gap-[clamp(14px,1.25vw,24px)] w-full">
@@ -116,11 +164,11 @@ export default function ExpandingBlades() {
                     {line.title}
                   </h3>
                   <p className="text-[clamp(13.5px,0.89vw,17px)] leading-[1.6] text-[#e5e5e5] max-w-[clamp(440px,35.4vw,680px)]">
-                    {line.description}
+                    {description}
                   </p>
                   <div className="border-t border-[#f6f4ef]/24 flex flex-wrap items-center justify-between gap-4 pt-[clamp(16px,1.35vw,26px)]">
                     <span className="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] text-[#ccc]">
-                      {line.desktopSpecs}
+                      {desktopSpecs}
                     </span>
                     <button
                       type="button"
@@ -129,7 +177,7 @@ export default function ExpandingBlades() {
                       className="flex items-center gap-2.5 cursor-pointer group [-webkit-tap-highlight-color:transparent]"
                     >
                       <span className="font-medium text-[clamp(13px,0.83vw,16px)] text-[#f6f4ef] underline underline-offset-4">
-                        {line.ctaLabel}
+                        {ctaLabel}
                       </span>
                       <img
                         src={asset('/icons/arrow-diagonal-light.svg')}
@@ -170,13 +218,13 @@ export default function ExpandingBlades() {
 
                 <div className="flex flex-col gap-[clamp(8px,0.625vw,12px)] w-full">
                   <span className="font-mono text-[clamp(9.5px,0.57vw,11px)] tracking-[0.1em] text-[#ccc]">
-                    {line.category}
+                    {category}
                   </span>
                   <span className="font-light leading-[1.12] tracking-[-0.02em] text-[#f6f4ef] text-[clamp(22px,1.88vw,36px)]">
                     {line.title}
                   </span>
                   <span className="border-t border-[#f6f4ef]/20 pt-[clamp(10px,0.83vw,16px)] font-mono text-[clamp(9.5px,0.57vw,11px)] tracking-[0.1em] text-[#ccc]">
-                    EXPAND LINE
+                    {isId ? 'BUKA LINI' : 'EXPAND LINE'}
                   </span>
                 </div>
               </button>
@@ -189,6 +237,11 @@ export default function ExpandingBlades() {
       <div className="flex flex-col lg:hidden w-full">
         {TIMBER_LINES.map((line, index) => {
           const isActive = index === activeIndex;
+          const localized = isId ? ID_BLADES[line.slug] : undefined;
+          const category = localized?.category ?? line.category;
+          const description = localized?.description ?? line.description;
+          const mobileSpecs = localized?.mobileSpecs ?? line.mobileSpecs;
+          const ctaLabel = localized?.ctaLabel ?? line.ctaLabel;
           return (
             <div
               key={line.id}
@@ -222,8 +275,8 @@ export default function ExpandingBlades() {
                 }`}
               >
                 <div className="flex items-center justify-between font-medium text-[10px] tracking-[1px] text-white/85">
-                  <span>{line.id} / ACTIVE LINE</span>
-                  <span>{line.category}</span>
+                  <span>{line.id} / {isId ? 'LINI AKTIF' : 'ACTIVE LINE'}</span>
+                  <span>{category}</span>
                 </div>
 
                 <div className="flex flex-col gap-2.5">
@@ -231,11 +284,11 @@ export default function ExpandingBlades() {
                     {line.title}
                   </h3>
                   <p className="text-[14px] leading-[1.45] text-white/90">
-                    {line.description}
+                    {description}
                   </p>
                   <div className="border-t border-white/24 flex flex-col gap-1 pt-2.5">
                     <span className="text-[9px] font-medium tracking-[0.54px] text-white/80">
-                      {line.mobileSpecs}
+                      {mobileSpecs}
                     </span>
                     <button
                       type="button"
@@ -243,7 +296,7 @@ export default function ExpandingBlades() {
                       onClick={() => openQuoteModal(line.title)}
                       className="text-[12px] font-medium text-white underline underline-offset-4 text-left w-fit cursor-pointer [-webkit-tap-highlight-color:transparent]"
                     >
-                      {line.ctaLabel} {'\u2197'}
+                      {ctaLabel} {'\u2197'}
                     </button>
                   </div>
                 </div>
@@ -267,7 +320,7 @@ export default function ExpandingBlades() {
                   </span>
                   <div className="flex flex-col gap-0.5">
                     <span className="font-medium text-[9px] tracking-[0.72px] text-white/70">
-                      {line.category}
+                      {category}
                     </span>
                     <span className="text-[20px] tracking-[-0.2px] text-white">
                       {line.title}

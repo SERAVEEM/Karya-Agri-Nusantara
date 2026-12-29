@@ -62,7 +62,7 @@ const contactIcons = [
           </div>
 
           <address class="not-italic border-l border-[#dad5c9] pl-4 flex flex-col gap-0.5">
-            <span class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#145035]">
+            <span data-i18n="footer.location" class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#145035]">
               Location
             </span>
             <a
@@ -96,25 +96,27 @@ const contactIcons = [
             </div>
           </div>
 
-          <p class="mt-3 text-[clamp(12.5px,0.88vw,15.5px)] leading-[1.55] text-[#2b2b2b]">
+          <p data-i18n="footer.description" class="mt-3 text-[clamp(12.5px,0.88vw,15.5px)] leading-[1.55] text-[#2b2b2b]">
             {COPY.footer.description}
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-[clamp(32px,4vw,80px)] w-full">
           <div>
-            <h3 class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
+            <h3 data-i18n="footer.sitemap" class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Sitemap
             </h3>
             <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
               {FOOTER_NAV.sitemap.map((item) => {
                 const isActive = item.pageId === activePage;
+                const i18nKey = item.pageId ? `nav.${item.pageId}` : 'nav.contact';
                 return (
                   <li>
                     {item.openQuote ? (
                       <button
                         type="button"
                         data-open-quote=""
+                        data-i18n={i18nKey}
                         class="hover:text-[#145035] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                       >
                         {item.label}
@@ -132,7 +134,7 @@ const contactIcons = [
                         {isActive && (
                           <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />
                         )}
-                        <span>{item.label}</span>
+                        <span data-i18n={i18nKey}>{item.label}</span>
                       </a>
                     )}
                   </li>
@@ -142,7 +144,7 @@ const contactIcons = [
           </div>
 
           <div>
-            <h3 class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
+            <h3 data-i18n="footer.product" class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Product
             </h3>
             <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
@@ -173,7 +175,7 @@ const contactIcons = [
       </div>
     </div>
 
-    <p class="pt-[clamp(12px,1vw,18px)] text-center text-[clamp(12px,0.85vw,14px)] text-[#687066]">
+    <p data-i18n="footer.copyright" class="pt-[clamp(12px,1vw,18px)] text-center text-[clamp(12px,0.85vw,14px)] text-[#687066]">
       {SITE.copyright}
     </p>
   </div>
@@ -197,17 +199,19 @@ const contactIcons = [
       </div>
     </div>
 
-    <p class="text-[13px] leading-[1.45] text-black">{COPY.footer.description}</p>
+    <p data-i18n="footer.description" class="text-[13px] leading-[1.45] text-black">{COPY.footer.description}</p>
 
     <div class="grid grid-cols-2 gap-8">
       <div class="flex flex-col gap-2.5">
-        <h3 class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
+        <h3 data-i18n="footer.sitemap" class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
         {FOOTER_NAV.sitemap.map((item) => {
           const isActive = item.pageId === activePage;
+          const i18nKey = item.pageId ? `nav.${item.pageId}` : 'nav.contact';
           return item.openQuote ? (
             <button
               type="button"
               data-open-quote=""
+              data-i18n={i18nKey}
               class="text-[13px] text-[#737373] hover:text-[#145035] text-left cursor-pointer transition-colors"
             >
               {item.label}
@@ -223,14 +227,14 @@ const contactIcons = [
               }
             >
               {isActive && <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />}
-              <span>{item.label}</span>
+              <span data-i18n={i18nKey}>{item.label}</span>
             </a>
           );
         })}
       </div>
 
       <div class="flex flex-col gap-2.5">
-        <h3 class="font-medium text-[14px] text-[#145035]">Products</h3>
+        <h3 data-i18n="footer.products" class="font-medium text-[14px] text-[#145035]">Products</h3>
         {FOOTER_NAV.products.map((item) => {
           const isActive = Boolean(activeProductSlug && item.slug === activeProductSlug);
           return (

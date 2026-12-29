@@ -83,18 +83,22 @@ const hasHeroVideo = hasMp4 || hasWebm;
 
   <div class="relative z-10 mx-auto w-full max-w-[clamp(380px,54vw,1040px)] px-6 pb-[52px] md:pb-[clamp(56px,13vh,165px)] pt-28 flex flex-col items-center">
     <h1 class="max-w-[342px] md:max-w-[clamp(560px,50vw,960px)] text-center font-medium md:font-[450] text-[30px] md:text-[clamp(30px,2.78vw,53.33px)] leading-[1.2] tracking-[-0.02em] text-white md:text-[#e9ecee]">
-      {COPY.hero.headlineLine1}{' '}
+      <span data-i18n="hero.line1">{COPY.hero.headlineLine1}</span>{' '}
       <br class="hidden md:inline" />
-      {COPY.hero.headlineLine2}
+      <span data-i18n="hero.line2">{COPY.hero.headlineLine2}</span>
     </h1>
 
     <div class="mt-3.5 md:mt-[clamp(14px,1.25vw,24px)] flex flex-col md:flex-row items-center justify-center gap-3.5 md:gap-[clamp(12px,1.04vw,20px)] w-full">
-      <p class="max-w-[342px] md:max-w-none text-center text-[14px] md:text-[clamp(14px,1.25vw,24px)] leading-[1.45] md:leading-[1.5] tracking-[-0.02em] text-white/88 md:text-[#e9ecee]">
+      <p
+        data-i18n="hero.subline"
+        class="max-w-[342px] md:max-w-none text-center text-[14px] md:text-[clamp(14px,1.25vw,24px)] leading-[1.45] md:leading-[1.5] tracking-[-0.02em] text-white/88 md:text-[#e9ecee]"
+      >
         {COPY.hero.subline}
       </p>
 
       <a
         href={ROUTES.products}
+        data-i18n="hero.cta"
         class="inline-flex items-center justify-center rounded-full bg-white md:bg-[#e9ecee] border border-white md:border-[#e9ecee] px-6 py-[13px] md:px-[clamp(14px,1.04vw,20px)] md:py-[clamp(5px,0.42vw,8px)] text-[13px] md:text-[clamp(11px,0.83vw,16px)] font-medium md:font-[450] md:uppercase tracking-[0.02em] text-[#111] md:text-[#17161c] hover:bg-white transition-colors whitespace-nowrap shrink-0"
       >
         {COPY.hero.cta}

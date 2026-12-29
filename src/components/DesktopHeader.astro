@@ -1,12 +1,12 @@
 ---
-import { COPY, ROUTES, SITE, asset } from '@/data/site';
+import { ROUTES, SITE, asset } from '@/data/site';
 
 interface Props {
   lightText?: boolean;
   logoHref?: string;
   backHref?: string;
   backLabel?: string;
-  hideQuote?: boolean;
+  hideLang?: boolean;
 }
 
 const {
@@ -14,16 +14,40 @@ const {
   logoHref = ROUTES.home,
   backHref,
   backLabel = 'Back',
-  hideQuote = false,
+  hideLang = false,
 } = Astro.props;
 ---
 
-<header class="hidden md:flex absolute top-[var(--header-top)] inset-x-0 z-20 h-[var(--header-h)] items-center justify-between px-[var(--gutter)]">
+{!backHref && (
+  <a
+    href={logoHref}
+    data-sticky-logo=""
+    aria-label={`${SITE.shortName} Home`}
+    class="group hidden md:flex items-center justify-center fixed top-[var(--header-top)] left-[var(--gutter)] z-40 size-[var(--header-h)] rounded-[6px] p-[clamp(4px,0.31vw,6px)]"
+  >
+    {lightText && (
+      <span
+        data-logo-bg=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 rounded-[6px] bg-white border border-[#e5e0d8] group-hover:border-[#cfc8bc] shadow-[0_6px_20px_rgba(0,0,0,0.08)] transition-colors block"
+      />
+    )}
+    <img
+      src={asset('/favicon-192x192.png')}
+      alt={SITE.shortName}
+      width="192"
+      height="192"
+      class="relative z-10 size-full object-contain pointer-events-none transition-transform duration-200 group-hover:scale-[1.04]"
+    />
+  </a>
+)}
+
+<header class="hidden md:flex absolute top-[var(--header-top)] inset-x-0 z-20 h-[var(--header-h)] items-center justify-between px-[var(--gutter)] pointer-events-none">
   {backHref ? (
     <a
       href={backHref}
       aria-label={backLabel}
-      class="inline-flex items-center justify-center rounded-full border border-[#111]/35 size-10 hover:border-[#111] hover:bg-black/5 transition-colors shrink-0"
+      class="pointer-events-auto inline-flex items-center justify-center rounded-full border border-[#111]/35 size-10 hover:border-[#111] hover:bg-black/5 transition-colors shrink-0"
     >
       <img
         src={asset('/icons/arrow-left-dark.svg')}
@@ -34,30 +58,192 @@ const {
       />
     </a>
   ) : (
-    <a
-      href={logoHref}
-      aria-label={`${SITE.shortName} Home`}
-      class="block h-[clamp(44px,3.6vw,68px)] w-auto shrink-0"
-    >
-      <img
-        src={asset('/images/kan-emblem.webp')}
-        alt={SITE.shortName}
-        width="320"
-        height="226"
-        class="h-full w-auto object-contain"
-      />
-    </a>
+    <div aria-hidden="true" class="size-[var(--header-h)] shrink-0" />
   )}
 
-  {!hideQuote && (
-    <button
-      type="button"
-      data-open-quote=""
-      class={`px-2 py-2 text-[clamp(13px,0.89vw,17px)] tracking-[-0.005em] transition-opacity cursor-pointer ${
-        lightText ? 'text-white hover:opacity-80' : 'text-[#111] hover:opacity-75'
-      }`}
-    >
-      {COPY.contact.cta}
-    </button>
+  {!hideLang && (
+    <div id="desktop-lang-wrap" class="pointer-events-auto relative">
+      <button
+        type="button"
+        id="desktop-lang-toggle"
+        aria-expanded="false"
+        aria-haspopup="listbox"
+        aria-label="Select language"
+        class={`rounded-[6px] px-3 py-1.5 inline-flex items-center gap-2 text-[clamp(12px,0.8vw,14px)] font-medium tracking-[0.03em] cursor-pointer transition-colors ${
+          lightText
+            ? 'bg-black/25 border border-white/25 hover:border-white/45 text-white backdrop-blur-[4px]'
+            : 'bg-white border border-[#e5e0d8] hover:border-[#cfc8bc] text-[#111] shadow-[0_6px_20px_rgba(0,0,0,0.08)]'
+        }`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class={`size-3.5 shrink-0 ${lightText ? 'text-white/80' : 'text-[#5c5c5c]'}`}
+        >
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
+        </svg>
+        <span data-lang-current>EN</span>
+        <svg
+          data-lang-chevron
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="size-3 shrink-0 transition-transform duration-200"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <div
+        id="desktop-lang-menu"
+        role="listbox"
+        aria-label="Available languages"
+        class={`pointer-events-none opacity-0 -translate-y-1 scale-[0.98] origin-top-right absolute right-0 top-[calc(100%+6px)] min-w-[156px] rounded-[6px] p-1 z-50 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] [&.is-open]:pointer-events-auto [&.is-open]:opacity-100 [&.is-open]:translate-y-0 [&.is-open]:scale-100 ${
+          lightText
+            ? 'bg-[#111]/95 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.42)] backdrop-blur-[6px]'
+            : 'bg-white border border-[#e5e0d8] shadow-[0_16px_36px_rgba(0,0,0,0.12)]'
+        }`}
+      >
+        <button
+          type="button"
+          role="option"
+          data-lang-btn="en"
+          data-lang-light={lightText ? 'true' : 'false'}
+          aria-selected="true"
+          class={`w-full rounded-[4px] px-2.5 py-2 flex items-center justify-between gap-3 text-[13px] cursor-pointer transition-colors ${
+            lightText ? 'bg-white/14 text-white font-medium' : 'bg-[#f6f4ef] text-[#145035] font-medium'
+          }`}
+        >
+          <span>English</span>
+          <span class="text-[11px] opacity-65 tracking-[0.04em]">EN</span>
+        </button>
+        <button
+          type="button"
+          role="option"
+          data-lang-btn="id"
+          data-lang-light={lightText ? 'true' : 'false'}
+          aria-selected="false"
+          class={`w-full rounded-[4px] px-2.5 py-2 flex items-center justify-between gap-3 text-[13px] cursor-pointer transition-colors ${
+            lightText ? 'text-white/78 hover:text-white hover:bg-white/8' : 'text-[#4a4a4a] hover:text-[#111] hover:bg-[#f6f4ef]/60'
+          }`}
+        >
+          <span>Indonesia</span>
+          <span class="text-[11px] opacity-65 tracking-[0.04em]">ID</span>
+        </button>
+      </div>
+    </div>
   )}
 </header>
+
+<script>
+  const langWrap = document.getElementById('desktop-lang-wrap');
+  const langToggle = document.getElementById('desktop-lang-toggle');
+  const langMenu = document.getElementById('desktop-lang-menu');
+  const langChevron = langToggle?.querySelector<SVGElement>('[data-lang-chevron]');
+
+  if (langWrap && langToggle && langMenu) {
+    let langOpen = false;
+
+    const setLangOpen = (next: boolean) => {
+      langOpen = next;
+      langMenu.classList.toggle('is-open', next);
+      langToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+      langChevron?.classList.toggle('rotate-180', next);
+    };
+
+    langToggle.addEventListener('click', () => setLangOpen(!langOpen));
+    langMenu.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setLangOpen(false));
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && langOpen) setLangOpen(false);
+    });
+    window.addEventListener('pointerdown', (event) => {
+      if (langOpen && event.target instanceof Node && !langWrap.contains(event.target)) {
+        setLangOpen(false);
+      }
+    });
+  }
+
+  const stickyLogo = document.querySelector<HTMLAnchorElement>('[data-sticky-logo]');
+  const logoBg = stickyLogo?.querySelector<HTMLSpanElement>('[data-logo-bg]');
+
+  if (stickyLogo && logoBg) {
+    let wasNeeded: boolean | null = null;
+    let rafPending = false;
+
+    const needsBackingAt = (x: number, y: number): boolean => {
+      const stack = document.elementsFromPoint(x, y);
+      for (const node of stack) {
+        if (
+          stickyLogo.contains(node) ||
+          node.tagName === 'HTML' ||
+          node.tagName === 'BODY' ||
+          node.tagName === 'MAIN' ||
+          node.tagName === 'HEADER'
+        ) {
+          continue;
+        }
+        const tag = node.tagName;
+        if (tag !== 'DIV' && tag !== 'SECTION' && tag !== 'ARTICLE' && tag !== 'FOOTER') {
+          return true;
+        }
+        const bg = getComputedStyle(node).backgroundColor;
+        if (
+          bg &&
+          bg !== 'transparent' &&
+          bg !== 'rgba(0, 0, 0, 0)' &&
+          bg !== 'rgb(235, 235, 235)' &&
+          bg !== 'rgb(246, 244, 239)' &&
+          bg !== 'rgb(255, 255, 255)'
+        ) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const syncLogoSurface = () => {
+      rafPending = false;
+      const rect = stickyLogo.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const pad = 2;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const points: [number, number][] = [
+        [cx, cy],
+        [rect.left + pad, rect.top + pad],
+        [rect.right - pad, rect.top + pad],
+        [rect.left + pad, rect.bottom - pad],
+        [rect.right - pad, rect.bottom - pad],
+      ];
+
+      const needed = points.some(([px, py]) => needsBackingAt(px, py));
+      if (needed === wasNeeded) return;
+      wasNeeded = needed;
+
+      logoBg.classList.toggle('hidden', !needed);
+    };
+
+    const scheduleSync = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(syncLogoSurface);
+    };
+
+    syncLogoSurface();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+  }
+</script>

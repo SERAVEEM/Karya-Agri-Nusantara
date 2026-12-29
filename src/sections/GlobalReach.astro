@@ -58,6 +58,7 @@ const hoverDetails = [
   <div data-reveal="up" class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]">
     <h2
       id="global-reach-heading"
+      data-i18n="about.globalReach.heading"
       class="text-[30px] md:text-[clamp(30px,2.7vw,50px)] font-semibold md:font-medium leading-[1.15] tracking-[-0.02em] text-[#111] text-center"
     >
       {heading}
@@ -386,6 +387,8 @@ const hoverDetails = [
 </style>
 
 <script>
+  import { ID_GLOBAL_REACH_DETAILS, getStoredLang } from '@/data/i18n';
+
   interface RouteConfig {
     code: string;
     destX: number;
@@ -647,6 +650,7 @@ const hoverDetails = [
     // Hover detail tooltip & country highlight
     if (tooltip && tipCountry && tipLabel && tipTargets) {
       let activeCode: string | null = null;
+      let activeLang: string | null = null;
 
       const setCountryHighlight = (code: string, highlighted: boolean) => {
         if (code === 'IDN') {
@@ -683,19 +687,26 @@ const hoverDetails = [
       const showTooltip = (code: string, event: PointerEvent) => {
         const info = hoverMap.get(code);
         if (!info) return;
+        const lang = getStoredLang();
 
-        if (activeCode !== code) {
+        if (activeCode !== code || activeLang !== lang) {
           if (activeCode) setCountryHighlight(activeCode, false);
           activeCode = code;
+          activeLang = lang;
           setCountryHighlight(code, true);
 
-          tipCountry.textContent = info.country;
+          const idCopy = lang === 'id' ? ID_GLOBAL_REACH_DETAILS[code] : undefined;
+          const countryName = idCopy?.country ?? info.country;
+          const labelText = idCopy?.targetsLabel ?? info.targetsLabel;
+          const targetList = idCopy?.targets ?? info.targets;
+
+          tipCountry.textContent = countryName;
           tooltip.querySelectorAll<SVGElement>('[data-flag]').forEach((flagEl) => {
             flagEl.classList.toggle('hidden', flagEl.dataset.flag !== code);
           });
-          tipLabel.textContent = info.targetsLabel;
+          tipLabel.textContent = labelText;
           tipTargets.replaceChildren(
-            ...info.targets.map((target) => {
+            ...targetList.map((target) => {
               const chip = document.createElement('span');
               chip.className =
                 'rounded-full bg-[#f4f2ec] border border-[#dad5c9] px-2.5 py-1 text-[11.5px] font-medium text-[#145035] whitespace-nowrap';

@@ -9,9 +9,37 @@ import {
   productDetailUrl,
   type ProductCategoryKey,
 } from '@/data/site';
+import { useLang } from '@/data/i18n';
+
+const ID_FILTERS: Record<ProductCategoryKey, { desktop: string; mobile: string }> = {
+  all: { desktop: 'Semua (03)', mobile: 'Semua (03)' },
+  industrial: { desktop: 'Industri (01)', mobile: 'Industri' },
+  biomass: { desktop: 'Biomassa (01)', mobile: 'Biomassa' },
+  bedding: { desktop: 'Bedding (01)', mobile: 'Bedding' },
+};
+
+const ID_CATALOG_LINES: Record<string, { catalogCategory: string; description: string }> = {
+  'wood-pallets': {
+    catalogCategory: 'INDUSTRI · KELAS EKSPOR',
+    description:
+      'Palet kayu yang dirancang untuk penanganan, penyimpanan, dan pengiriman barang. Cocok untuk pergudangan, logistik, dan rantai pasok industri.',
+  },
+  'wood-pellets': {
+    catalogCategory: 'BIOMASSA · BAHAN BAKAR TERBARUKAN',
+    description:
+      'Bahan bakar biomassa terkompresi dari material kayu olahan. Umumnya dipakai untuk sistem pemanas, boiler industri, dan energi biomassa.',
+  },
+  'wood-shavings': {
+    catalogCategory: 'BEDDING · 100% MAHONI',
+    description:
+      'Diproduksi dari 100% pemrosesan kayu Mahoni, tersedia dalam grade Fine dan Medium untuk alas hewan ternak dan kebutuhan industri sesuai spesifikasi pelanggan.',
+  },
+};
 
 export default function ProductCatalog() {
   const [activeFilter, setActiveFilter] = useState<ProductCategoryKey>('all');
+  const [lang] = useLang();
+  const isId = lang === 'id';
 
   const visibleLines =
     activeFilter === 'all'
@@ -20,8 +48,12 @@ export default function ProductCatalog() {
 
   const countLabel =
     activeFilter === 'all'
-      ? COPY.catalog.meta
-      : `0${visibleLines.length} MATCHING LINE · EXPANDABLE CATALOG`;
+      ? isId
+        ? '03 LINI EKSPOR · KATALOG BERKEMBANG'
+        : COPY.catalog.meta
+      : isId
+        ? `0${visibleLines.length} LINI SESUAI · KATALOG BERKEMBANG`
+        : `0${visibleLines.length} MATCHING LINE · EXPANDABLE CATALOG`;
 
   return (
     <section aria-label="Product catalog" className="bg-[#ebebeb]">
@@ -44,8 +76,12 @@ export default function ProductCatalog() {
                       : 'border border-[#dad5c9] text-[#4a4a4a] hover:border-[#111] hover:text-[#111]'
                   }`}
                 >
-                  <span className="md:hidden">{filter.mobileLabel}</span>
-                  <span className="hidden md:inline">{filter.desktopLabel}</span>
+                  <span className="md:hidden">
+                    {isId ? ID_FILTERS[filter.key].mobile : filter.mobileLabel}
+                  </span>
+                  <span className="hidden md:inline">
+                    {isId ? ID_FILTERS[filter.key].desktop : filter.desktopLabel}
+                  </span>
                 </button>
               );
             })}
@@ -75,7 +111,7 @@ export default function ProductCatalog() {
                   {line.id}
                 </span>
                 <span className="text-[10px] md:text-[clamp(10px,0.625vw,12px)] tracking-[0.06em] md:tracking-[0.08em] text-[#737373]">
-                  {line.catalogCategory}
+                  {(isId ? ID_CATALOG_LINES[line.slug]?.catalogCategory : undefined) ?? line.catalogCategory}
                 </span>
               </div>
 
@@ -86,7 +122,7 @@ export default function ProductCatalog() {
                   </h2>
                 </a>
                 <p className="text-[15px] md:text-[clamp(13.5px,0.94vw,18px)] leading-[1.48] md:leading-[1.55] text-[#4a4a4a] max-w-[clamp(420px,33.3vw,640px)]">
-                  {line.description}
+                  {(isId ? ID_CATALOG_LINES[line.slug]?.description : undefined) ?? line.description}
                 </p>
 
                 <div className="border-t border-[#dad5c9] pt-4 md:pt-[clamp(12px,0.94vw,18px)]">
@@ -112,7 +148,7 @@ export default function ProductCatalog() {
                   className="flex items-center gap-2.5 md:gap-[clamp(10px,0.83vw,16px)] cursor-pointer group"
                 >
                   <span className="font-medium text-[15px] md:text-[clamp(14px,0.94vw,18px)] text-[#111]">
-                    Request a Quote
+                    {isId ? 'Minta Penawaran' : 'Request a Quote'}
                   </span>
                   <span className="border-[1.25px] border-[#111] rounded-full size-[42px] md:size-[clamp(38px,2.7vw,52px)] flex items-center justify-center group-hover:bg-[#111]/5 transition-colors">
                     <img
@@ -130,7 +166,7 @@ export default function ProductCatalog() {
                     href={productDetailUrl(line.slug)}
                     className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] font-medium text-[#111] underline underline-offset-4 hover:text-[#145035] transition-colors"
                   >
-                    View Details
+                    {isId ? 'Lihat Detail' : 'View Details'}
                   </a>
                   <a
                     href={buildWhatsAppProductUrl(line.title)}
@@ -139,7 +175,7 @@ export default function ProductCatalog() {
                     className="text-[14px] md:text-[clamp(13px,0.78vw,15px)] text-[#4a4a4a] underline underline-offset-4 hover:text-[#111] transition-colors"
                   >
                     <span className="md:hidden">WhatsApp</span>
-                    <span className="hidden md:inline">WhatsApp Desk</span>
+                    <span className="hidden md:inline">{isId ? 'Kontak WhatsApp' : 'WhatsApp Desk'}</span>
                   </a>
                 </div>
               </div>
