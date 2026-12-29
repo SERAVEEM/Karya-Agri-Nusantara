@@ -56,12 +56,8 @@ const hasHeroVideo = hasMp4 || hasWebm;
         const v = document.getElementById('hero-video');
         const fallback = document.getElementById('hero-fallback');
         if (!v) return;
-        // ponytail: remove <video> from DOM on reduced-motion or autoplay block so iOS WebKit cannot draw its native play overlay
+        // ponytail: remove <video> from DOM on error or autoplay block so iOS WebKit cannot draw its native play overlay; ignore reduced-motion so Windows MinAnimate=0 still plays the showcase video
         const removeVideo = () => v.remove();
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          removeVideo();
-          return;
-        }
         v.muted = true;
         v.defaultMuted = true;
         const showVideo = () => {

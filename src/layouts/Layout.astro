@@ -29,7 +29,9 @@ const fontFaceCss = `@font-face{font-family:"Aspekta";src:url("${fontHref}") for
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={asset('/images/hero-desktop.webp')} />
-    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={asset('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={asset('/favicon-192x192.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={asset('/apple-touch-icon.png')} />
     <link rel="preload" as="font" type="font/woff2" href={fontHref} crossorigin />
     {preloadHeroImage && (
       <>
@@ -50,9 +52,8 @@ const fontFaceCss = `@font-face{font-family:"Aspekta";src:url("${fontHref}") for
     <style is:inline set:html={fontFaceCss} />
     <title>{title}</title>
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-reveal');
-      }
+      // ponytail: always enable reveal class so Windows MinAnimate=0 (prefers-reduced-motion: reduce) does not kill landing animations
+      document.documentElement.classList.add('js-reveal');
     </script>
   </head>
   <body class="min-h-screen bg-[#ebebeb] text-[#111] antialiased selection:bg-[#145035] selection:text-white">
