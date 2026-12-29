@@ -1,22 +1,35 @@
 ---
-import { COPY, FOOTER_NAV, SITE, asset, type PageId } from '@/data/site';
+import { COPY, FOOTER_NAV, SITE, asset, type PageId, type TimberProductSlug } from '@/data/site';
 
 interface Props {
   activePage?: PageId;
+  activeProductSlug?: TimberProductSlug;
 }
 
-const { activePage = 'home' } = Astro.props;
+const { activePage = 'home', activeProductSlug } = Astro.props;
 const emblemImage = asset('/images/kan-emblem.webp');
-const mobileSitemap =
-  activePage === 'products' ? FOOTER_NAV.mobileSitemapProducts : FOOTER_NAV.mobileSitemapHome;
+const contactIcons = [
+  {
+    href: SITE.whatsappUrl,
+    external: true,
+    label: `Chat on WhatsApp (${SITE.phoneDisplay})`,
+    icon: asset('/icons/icon-whatsapp.svg'),
+  },
+  {
+    href: SITE.mailtoUrl,
+    external: false,
+    label: `Email ${SITE.email}`,
+    icon: asset('/icons/icon-gmail.svg'),
+  },
+];
 ---
 
 <footer class="bg-white">
   <!-- Desktop Footer -->
-  <div class="hidden md:block px-[var(--gutter)] pt-[clamp(48px,4.5vw,86px)] pb-[clamp(24px,2.2vw,42px)]">
-    <div class="grid grid-cols-[1.05fr_1fr] gap-[clamp(36px,4.17vw,80px)] pb-[clamp(32px,3vw,56px)] border-b border-black/20">
-      <div class="flex flex-col justify-between gap-[clamp(18px,1.5vw,28px)]">
-        <div class="w-full h-[clamp(280px,23.6vw,453px)] rounded-[6px] overflow-hidden border border-[#e5e0d8] bg-[#f6f4ef]">
+  <div class="hidden md:block px-[var(--gutter)] pt-[clamp(32px,2.8vw,48px)] pb-[clamp(18px,1.5vw,26px)]">
+    <div class="grid grid-cols-[1.05fr_1fr] items-start gap-[clamp(48px,6vw,112px)] pb-[clamp(22px,2vw,34px)] border-b border-black/15">
+      <div class="flex flex-col gap-3.5">
+        <div class="w-full h-[clamp(170px,13.5vw,215px)] rounded-[8px] overflow-hidden border border-[#dad5c9] bg-[#f6f4ef]">
           <iframe
             title={`${SITE.shortName} location in ${SITE.location}`}
             src={SITE.mapsEmbedUrl}
@@ -26,28 +39,48 @@ const mobileSitemap =
           />
         </div>
 
-        <div class="flex flex-wrap items-center gap-[clamp(24px,2.7vw,52px)] font-medium text-[clamp(15px,1.2vw,23px)] text-[#145035]">
-          <a
-            href={SITE.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline underline-offset-4 hover:opacity-75 transition-opacity"
-          >
-            {SITE.phoneDisplay}
-          </a>
-          <a
-            href={SITE.mailtoUrl}
-            class="underline underline-offset-4 hover:opacity-75 transition-opacity"
-          >
-            {SITE.email}
-          </a>
+        <div class="flex items-center gap-4 pt-0.5">
+          <div class="flex items-center gap-3 shrink-0">
+            {contactIcons.map((item) => (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                aria-label={item.label}
+                title={item.label}
+                class="bg-[#145035] hover:bg-[#0f3d28] size-10 md:size-11 rounded-[8px] flex items-center justify-center transition-colors"
+              >
+                <img
+                  src={item.icon}
+                  alt=""
+                  width="20"
+                  height="20"
+                  class="size-5"
+                />
+              </a>
+            ))}
+          </div>
+
+          <address class="not-italic border-l border-[#dad5c9] pl-4 flex flex-col gap-0.5">
+            <span class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#145035]">
+              Location
+            </span>
+            <a
+              href={SITE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[clamp(12px,0.82vw,13.5px)] leading-[1.45] text-[#2b2b2b] underline underline-offset-4 hover:text-[#145035] transition-colors w-fit"
+            >
+              {SITE.address}
+            </a>
+          </address>
         </div>
       </div>
 
-      <div class="flex flex-col justify-between">
+      <div class="flex flex-col gap-[clamp(20px,1.8vw,30px)]">
         <div>
-          <div class="flex items-end gap-[clamp(10px,0.9vw,16px)]">
-            <div class="relative shrink-0 h-[clamp(56px,4.8vw,92px)] aspect-[10/9] overflow-hidden">
+          <div class="flex items-end gap-[clamp(8px,0.75vw,14px)]">
+            <div class="relative shrink-0 h-[clamp(44px,3.4vw,62px)] aspect-[10/9] overflow-hidden">
               <img
                 src={emblemImage}
                 alt={SITE.shortName}
@@ -57,52 +90,90 @@ const mobileSitemap =
                 class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[49%] w-[225%] max-w-none h-auto pointer-events-none"
               />
             </div>
-            <div class="text-[#268b7c] font-bold leading-none pb-[clamp(2px,0.2vw,4px)]">
-              <p class="text-[clamp(15px,1.25vw,24px)] tracking-[0.02em]">KARYA AGRI</p>
-              <p class="text-[clamp(20px,1.65vw,32px)] tracking-[0.01em] mt-1">NUSANTARA</p>
+            <div class="text-[#268b7c] font-bold leading-none pb-[clamp(2px,0.15vw,3px)]">
+              <p class="text-[clamp(12px,0.95vw,17px)] tracking-[0.02em]">KARYA AGRI</p>
+              <p class="text-[clamp(16px,1.3vw,23px)] tracking-[0.01em] mt-0.5">NUSANTARA</p>
             </div>
           </div>
 
-          <p class="mt-[clamp(14px,1.25vw,24px)] text-[clamp(13px,0.93vw,18px)] leading-[1.5] text-black max-w-[clamp(420px,33.3vw,640px)]">
+          <p class="mt-3 text-[clamp(12.5px,0.88vw,15.5px)] leading-[1.55] text-[#2b2b2b]">
             {COPY.footer.description}
           </p>
         </div>
 
-        <div class="mt-[clamp(24px,2.1vw,40px)] grid grid-cols-2 gap-[clamp(28px,2.5vw,48px)] max-w-[clamp(340px,27vw,520px)]">
+        <div class="grid grid-cols-2 gap-[clamp(32px,4vw,80px)] w-full">
           <div>
-            <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+            <h3 class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Sitemap
             </h3>
-            <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-black/92">
-              {FOOTER_NAV.desktopSitemap.map((item) => (
-                <li>
-                  <a href={item.href} class="hover:text-[#145035] transition-colors">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
+              {FOOTER_NAV.sitemap.map((item) => {
+                const isActive = item.pageId === activePage;
+                return (
+                  <li>
+                    {item.openQuote ? (
+                      <button
+                        type="button"
+                        data-open-quote=""
+                        class="hover:text-[#145035] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <a
+                        href={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        class={
+                          isActive
+                            ? 'inline-flex items-center gap-2 font-medium text-[#111]'
+                            : 'hover:text-[#145035] hover:underline underline-offset-4 transition-colors'
+                        }
+                      >
+                        {isActive && (
+                          <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />
+                        )}
+                        <span>{item.label}</span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           <div>
-            <h3 class="font-bold text-[clamp(15px,1.2vw,23px)] text-[#145035] mb-[clamp(10px,0.85vw,16px)]">
+            <h3 class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Product
             </h3>
-            <ul class="flex flex-col gap-[clamp(8px,0.75vw,14px)] text-[clamp(14px,1.14vw,22px)] text-[#3b4d3e]">
-              {FOOTER_NAV.desktopProducts.map((item) => (
-                <li>
-                  <a href={item.href} class="hover:text-[#145035] transition-colors">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
+              {FOOTER_NAV.products.map((item) => {
+                const isActive = Boolean(activeProductSlug && item.slug === activeProductSlug);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class={
+                        isActive
+                          ? 'inline-flex items-center gap-2 font-medium text-[#111]'
+                          : 'hover:text-[#145035] hover:underline underline-offset-4 transition-colors'
+                      }
+                    >
+                      {isActive && (
+                        <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />
+                      )}
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="pt-[clamp(16px,1.25vw,24px)] text-center text-[clamp(12px,0.93vw,18px)] text-[#687066]">
+    <p class="pt-[clamp(12px,1vw,18px)] text-center text-[clamp(12px,0.85vw,14px)] text-[#687066]">
       {SITE.copyright}
     </p>
   </div>
@@ -131,45 +202,90 @@ const mobileSitemap =
     <div class="grid grid-cols-2 gap-8">
       <div class="flex flex-col gap-2.5">
         <h3 class="font-medium text-[14px] text-[#145035]">Sitemap</h3>
-        {mobileSitemap.map((item) =>
-          item.openQuote ? (
+        {FOOTER_NAV.sitemap.map((item) => {
+          const isActive = item.pageId === activePage;
+          return item.openQuote ? (
             <button
               type="button"
               data-open-quote=""
-              class="text-[13px] text-[#3b4d3e] text-left cursor-pointer"
+              class="text-[13px] text-[#737373] hover:text-[#145035] text-left cursor-pointer transition-colors"
             >
               {item.label}
             </button>
           ) : (
-            <a href={item.href} class="text-[13px] text-[#3b4d3e]">
-              {item.label}
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={
+                isActive
+                  ? 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#111]'
+                  : 'text-[13px] text-[#737373] hover:text-[#145035] transition-colors'
+              }
+            >
+              {isActive && <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />}
+              <span>{item.label}</span>
             </a>
-          )
-        )}
+          );
+        })}
       </div>
 
       <div class="flex flex-col gap-2.5">
         <h3 class="font-medium text-[14px] text-[#145035]">Products</h3>
-        {FOOTER_NAV.mobileProducts.map((item) => (
-          <a href={item.href} class="text-[13px] text-[#3b4d3e]">
-            {item.label}
-          </a>
-        ))}
+        {FOOTER_NAV.products.map((item) => {
+          const isActive = Boolean(activeProductSlug && item.slug === activeProductSlug);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={
+                isActive
+                  ? 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#111]'
+                  : 'text-[13px] text-[#737373] hover:text-[#145035] transition-colors'
+              }
+            >
+              {isActive && <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />}
+              <span>{item.label}</span>
+            </a>
+          );
+        })}
       </div>
     </div>
 
-    <div class="flex flex-col gap-1.5 font-medium text-[13px] text-[#145035]">
-      <a
-        href={SITE.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline underline-offset-2 w-fit"
-      >
-        {SITE.phoneDisplay}
-      </a>
-      <a href={SITE.mailtoUrl} class="underline underline-offset-2 w-fit">
-        {SITE.email}
-      </a>
+    <div class="flex items-center gap-3.5">
+      <div class="flex items-center gap-3 shrink-0">
+        {contactIcons.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            aria-label={item.label}
+            title={item.label}
+            class="bg-[#145035] hover:bg-[#0f3d28] size-11 rounded-[8px] flex items-center justify-center transition-colors"
+          >
+            <img
+              src={item.icon}
+              alt=""
+              width="22"
+              height="22"
+              class="size-5"
+            />
+          </a>
+        ))}
+      </div>
+
+      <address class="not-italic border-l border-[#dad5c9] pl-3.5 flex flex-col gap-0.5">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#145035]">
+          Location
+        </span>
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11.5px] leading-[1.4] text-[#2b2b2b] underline underline-offset-4 hover:text-[#145035] transition-colors w-fit"
+        >
+          {SITE.address}
+        </a>
+      </address>
     </div>
 
     <div class="border-t border-black/18 pt-4 flex flex-col gap-1.5 text-[11px] text-[#687066]">

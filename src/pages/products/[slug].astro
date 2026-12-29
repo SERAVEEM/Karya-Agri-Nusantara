@@ -1,21 +1,20 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import DesktopHeader from '@/components/DesktopHeader.astro';
-import FloatingMenu from '@/components/FloatingMenu';
 import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import Footer from '@/sections/Footer.astro';
 import QuoteModal from '@/components/QuoteModal';
 import {
+  PRODUCT_DETAIL_LINES,
   ROUTES,
   SITE,
-  TIMBER_LINES,
   asset,
   buildWhatsAppProductUrl,
   type TimberLine,
 } from '@/data/site';
 
 export function getStaticPaths() {
-  return TIMBER_LINES.map((line) => ({
+  return PRODUCT_DETAIL_LINES.map((line) => ({
     params: { slug: line.slug },
     props: { line },
   }));
@@ -33,29 +32,27 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
   title={`${line.title} — ${SITE.legalName}`}
   description={line.description}
 >
-  <FloatingMenu client:load activePage="products" />
-
   <main>
-    <section class="relative bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-[92px] md:pt-[clamp(96px,7.5vw,124px)] pb-16 md:pb-[clamp(72px,7vw,128px)]">
-      <DesktopHeader />
+    <section class="relative bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-6 md:pt-[max(84px,calc(23svh-39px))] pb-16 md:pb-[clamp(72px,7vw,128px)]">
+      <DesktopHeader backHref={ROUTES.products} backLabel="Back to all products" hideQuote />
 
-      <div class="w-full max-w-[clamp(920px,80vw,1360px)] mx-auto">
-        {/* Left Sticky Back + Gallery, Right Scrollable Details */}
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[clamp(44px,5.5vw,96px)] items-start">
-          {/* Left: Sticky Back Button, Image & Thumbnails */}
-          <div class="lg:sticky lg:top-[clamp(96px,7.5vw,124px)] w-full max-w-[min(100%,56svh)] lg:justify-self-center flex flex-col gap-3">
-            <div class="mb-1 md:mb-2">
+      <div class="w-full">
+        {/* Left 50% Centered Sticky Gallery, Right 50% Scrollable Details */}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[clamp(36px,4vw,72px)] items-start">
+          {/* Left: Mobile Back Button, Vertically & Horizontally Centered Sticky Image & Thumbnails */}
+          <div class="lg:sticky lg:top-[max(84px,calc(23svh-39px))] w-full max-w-[min(100%,54svh)] lg:justify-self-center flex flex-col gap-3.5">
+            <div class="md:hidden mb-1">
               <a
                 href={ROUTES.products}
                 aria-label="Back to all products"
-                class="inline-flex items-center justify-center rounded-full border border-[#111]/35 size-9 md:size-10 hover:border-[#111] hover:bg-black/5 transition-colors"
+                class="inline-flex items-center justify-center rounded-full border border-[#111]/35 size-9 hover:border-[#111] hover:bg-black/5 transition-colors"
               >
                 <img
                   src={asset('/icons/arrow-left-dark.svg')}
                   alt=""
                   width="16"
                   height="16"
-                  class="size-3.5 md:size-4"
+                  class="size-3.5"
                 />
               </a>
             </div>
@@ -102,10 +99,10 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
         </div>
 
         {/* Right: Scrollable Product Information */}
-        <div class="flex flex-col gap-7 md:gap-[clamp(28px,2.5vw,44px)] lg:pt-[44px] w-full">
+        <div class="flex flex-col gap-7 md:gap-[clamp(24px,2.2vw,40px)] w-full max-w-[clamp(440px,36vw,640px)]">
           {/* Title & Overview */}
           <div class="flex flex-col gap-3 md:gap-4">
-            <h1 class="text-[30px] md:text-[clamp(32px,2.6vw,48px)] font-medium leading-[1.15] tracking-[-0.02em] text-[#145035]">
+            <h1 class="text-[30px] md:text-[clamp(32px,2.6vw,48px)] font-medium leading-[1.08] tracking-[-0.02em] text-[#145035]">
               Lorem Ipsum
             </h1>
             <p class="text-[15px] md:text-[clamp(14px,0.94vw,18px)] leading-[1.6] text-[#2b2b2b]">
@@ -213,7 +210,7 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
   </main>
 
   <GalleryLightbox />
-  <Footer activePage="products" />
+  <Footer activePage="products" activeProductSlug={line.slug} />
   <QuoteModal client:load />
 </Layout>
 

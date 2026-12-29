@@ -1,4 +1,4 @@
-export type TimberProductName = 'Wood Pallets' | 'Wood Pellets' | 'Wood Shavings';
+export type TimberProductName = 'Wood Pallets' | 'Wood Pellets' | 'Wood Shavings' | 'Sawdust';
 export type ProductCategoryKey = 'all' | 'industrial' | 'biomass' | 'bedding';
 export type PageId = 'home' | 'products' | 'about';
 
@@ -7,7 +7,7 @@ export interface ProductSpec {
   value: string;
 }
 
-export type TimberProductSlug = 'wood-pallets' | 'wood-pellets' | 'wood-shavings';
+export type TimberProductSlug = 'wood-pallets' | 'wood-pellets' | 'wood-shavings' | 'sawdust';
 
 export interface TimberLine {
   id: string;
@@ -45,6 +45,8 @@ export interface NavItem {
   label: string;
   href?: string;
   openQuote?: boolean;
+  pageId?: PageId;
+  slug?: TimberProductSlug;
 }
 
 export interface CatalogFilter {
@@ -90,9 +92,12 @@ export const SITE = {
   phoneDisplay: '+62 823 2021 1516',
   whatsappNumber: '6282320211516',
   whatsappUrl: 'https://wa.me/6282320211516',
-  location: 'Malang, East Java, Indonesia',
+  location: 'Araya, Malang, East Java, Indonesia',
+  // shortcut: area-level Araya Malang address until exact street/block/ruko number is confirmed
+  address: 'Kawasan Kota Araya, Kec. Blimbing, Kota Malang, Jawa Timur 65126, Indonesia',
+  mapsUrl: 'https://maps.google.com/?q=Araya,+Malang,+East+Java,+Indonesia',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=Malang,+East+Java,+Indonesia&t=&z=13&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=Araya,+Malang,+East+Java,+Indonesia&t=&z=15&ie=UTF8&iwloc=&output=embed',
   copyright: '© 2026 Karya Agri Nusantara. All Rights Reserved.',
 } as const;
 
@@ -123,18 +128,18 @@ export const COPY = {
   },
   about: {
     label: 'About Us',
-    heading: 'Lorem ipsum dolor sit amet, aliquet felis viverra congue',
+    heading: "Connecting Indonesia's Wood Resources to the World",
     paragraphs: [
-      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris in aliquam sem fringilla ut morbi tincidunt augue. Nunc lobortis mattis aliquam faucibus purus in massa tempor nec feugiat nisl pretium fusce id velit ut tortor.',
-      'Lorem ipsum dolor sit amet',
+      "An Indonesia-based trading and supply company specializing in wood-based products. We are committed to connecting Indonesia's wood resources with domestic and international markets through reliable sourcing, professional partnerships, and customer-oriented supply solutions.",
+      "CV Karya Agri Nusantara",
     ],
     features: [
       {
         id: 'about-transit',
-        heading: 'Lorem Ipsum',
+        heading: 'Our Products',
         paragraphs: [
-          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris.',
-          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices.',
+          "We focus on trading and supplying wood products, including wood shavings, sawdust, wood pellets, and wood pallets. ",
+          "Working closely with suppliers and producers, we connect businesses with quality materials and a supply they can rely on."
         ],
         image: asset('/images/stage-1.webp'),
         imageAlt: 'CV. Karya Agri Nusantara export wood processing facility',
@@ -144,10 +149,10 @@ export const COPY = {
       },
       {
         id: 'about-sourcing',
-        heading: 'Lorem Ipsum',
+        heading: 'Our Commitment',
         paragraphs: [
-          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra mauris.',
-          'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices.',
+          'Every buyer works around different specs, order volumes, and delivery schedules. Rather than forcing a rigid catalog, we coordinate directly with your team to align grading, pricing, and dispatch timelines.',
+          'Behind each shipment is a close partnership with trusted Indonesian producers, built on clear communication, steady quality, and supply you can plan around long term.',
         ],
         image: asset('/images/monograph-mill-yard.webp'),
         imageAlt: 'Stacked export timber racks inside CV. Karya Agri Nusantara mill yard',
@@ -156,6 +161,56 @@ export const COPY = {
         imagePosition: 'left' as const,
       },
     ],
+    visionMission: {
+      vision: {
+        eyebrow: 'OUR VISION',
+        headline:
+          'To be a trusted Indonesian wood products partner for domestic and global markets.',
+        subline:
+          "Connecting local timber resources with reliable industrial trade while supporting the long-term growth of Indonesia's wood-based industry.",
+        tags: ['Indonesian Resources', 'Domestic & Export', 'Industry Growth'],
+      },
+      mission: {
+        heading: 'Our Mission',
+        items: [
+          {
+            step: '01',
+            icon: 'network' as const,
+            title: 'Connecting Markets',
+            description:
+              'Linking Indonesian wood suppliers and producers directly with domestic and international buyers.',
+          },
+          {
+            step: '02',
+            icon: 'box' as const,
+            title: 'Reliable Supply Solutions',
+            description:
+              'Delivering dependable sourcing tailored to each customer’s product specs and volume needs.',
+          },
+          {
+            step: '03',
+            icon: 'handshake' as const,
+            title: 'Long-Term Partnerships',
+            description:
+              'Building transparent, professional relationships grounded in mutual trust and consistency.',
+          },
+          {
+            step: '04',
+            icon: 'globe' as const,
+            title: 'Market Opportunities',
+            description:
+              'Expanding domestic and export reach for Indonesian wood-based industrial products.',
+          },
+          {
+            step: '05',
+            icon: 'leaf' as const,
+            title: 'Responsible Utilization',
+            description:
+              'Turning wood-processing by-products into valuable supply through efficient sourcing.',
+          },
+        ],
+      },
+    },
     gallery: {
       heading: 'Our Gallery',
       images: [
@@ -199,16 +254,26 @@ export const COPY = {
         lon: 112.6326,
         lat: -7.9666,
         targetsLabel: 'Origin & Export Routes',
-        targets: ['Malang, East Java (Base)', 'China', 'Japan'],
+        targets: ['Malang, East Java (Base)', 'Singapore', 'China', 'Japan'],
       },
       destinations: [
+        {
+          code: 'SGP',
+          country: 'Singapore',
+          lon: 103.8198,
+          lat: 1.3521,
+          archLift: 20,
+          departDelayMs: 500,
+          targetsLabel: 'Reached Region',
+          targets: ['Jurong Port', 'Tuas', 'Pasir Panjang'],
+        },
         {
           code: 'CHN',
           country: 'China',
           lon: 105.0,
           lat: 35.0,
           archLift: 44,
-          departDelayMs: 800,
+          departDelayMs: 1450,
           targetsLabel: 'Reached Region',
           targets: ['Shanghai', 'Qingdao', 'Guangzhou'],
         },
@@ -218,7 +283,7 @@ export const COPY = {
           lon: 138.2,
           lat: 36.2,
           archLift: 50,
-          departDelayMs: 2250,
+          departDelayMs: 2600,
           targetsLabel: 'Reached Region',
           targets: ['Tokyo', 'Yokohama', 'Osaka'],
         },
@@ -245,7 +310,8 @@ export const COPY = {
     cta: 'Request a Quote',
   },
   footer: {
-    description: `Bringing Indonesia's wood resources to the world through reliable sourcing and professional partnerships. ${SITE.location}.`,
+    description:
+      "Connecting Indonesia's wood resources with domestic and international markets through reliable sourcing, professional business partnerships, and customer-oriented supply solutions.",
     legalLinks: 'Terms & Condition · Privacy Policy',
   },
 } as const;
@@ -258,33 +324,17 @@ export const CATALOG_FILTERS: CatalogFilter[] = [
 ];
 
 export const FOOTER_NAV = {
-  desktopSitemap: [
-    { label: 'About', href: ROUTES.about },
-    { label: 'Mill Craft', href: `${ROUTES.home}#mill-story` },
-    { label: 'Process', href: `${ROUTES.home}#process` },
-    { label: 'Timber Lines', href: ROUTES.products },
-  ] satisfies NavItem[],
-  desktopProducts: [
-    { label: 'Wood Shavings', href: productDetailUrl('wood-shavings') },
-    { label: 'Wood Pallets', href: productDetailUrl('wood-pallets') },
-    { label: 'Wood Pellets', href: productDetailUrl('wood-pellets') },
-  ] satisfies NavItem[],
-  mobileSitemapHome: [
-    { label: 'Home', href: ROUTES.home },
-    { label: 'Products', href: ROUTES.products },
-    { label: 'About', href: ROUTES.about },
+  sitemap: [
+    { label: 'Home', href: ROUTES.home, pageId: 'home' },
+    { label: 'Products', href: ROUTES.products, pageId: 'products' },
+    { label: 'About Us', href: ROUTES.about, pageId: 'about' },
     { label: 'Contact', openQuote: true },
   ] satisfies NavItem[],
-  mobileSitemapProducts: [
-    { label: 'Home', href: ROUTES.home },
-    { label: 'Catalog', href: ROUTES.products },
-    { label: 'About', href: ROUTES.about },
-    { label: 'Contact', openQuote: true },
-  ] satisfies NavItem[],
-  mobileProducts: [
-    { label: 'Wood Pallets', href: productDetailUrl('wood-pallets') },
-    { label: 'Wood Pellets', href: productDetailUrl('wood-pellets') },
-    { label: 'Wood Shavings', href: productDetailUrl('wood-shavings') },
+  products: [
+    { label: 'Wood Shavings', href: productDetailUrl('wood-shavings'), slug: 'wood-shavings' },
+    { label: 'Sawdust', href: productDetailUrl('sawdust'), slug: 'sawdust' },
+    { label: 'Wood Pellets', href: productDetailUrl('wood-pellets'), slug: 'wood-pellets' },
+    { label: 'Wood Pallets', href: productDetailUrl('wood-pallets'), slug: 'wood-pallets' },
   ] satisfies NavItem[],
 };
 
@@ -399,6 +449,48 @@ export const TIMBER_LINES: TimberLine[] = [
     ],
     width: 1440,
     height: 1920,
+  },
+];
+
+// shortcut: Sawdust detail page uses existing mill yard sawdust/shavings photos and placeholder specs until dedicated Sawdust media and specs are supplied
+export const PRODUCT_DETAIL_LINES: TimberLine[] = [
+  ...TIMBER_LINES,
+  {
+    id: '04',
+    slug: 'sawdust',
+    title: 'Sawdust',
+    filterKey: 'biomass',
+    category: 'WOOD BY-PRODUCT',
+    catalogCategory: 'BY-PRODUCT · INDUSTRIAL & BIOMASS',
+    description:
+      'Fine wood by-product produced through cutting, sawing, and wood-processing activities for biomass fuel and manufacturing.',
+    overview:
+      'Fine wood by-product produced through cutting, sawing, and other wood-processing activities at our Indonesian supplier network. Suitable as raw material for biomass fuel and wood-based manufacturing.',
+    desktopSpecs: 'FINE SCREENING  |  DRY GRADE  |  BULK FCL',
+    mobileSpecs: 'BIOMASS FUEL  /  MANUFACTURING  /  BULK FCL',
+    specs: [
+      { label: 'PARTICLE', value: 'FINE BY-PRODUCT' },
+      { label: 'MOISTURE', value: '< 15% KD' },
+      { label: 'PACKING', value: 'JUMBO / BULK' },
+    ],
+    exportSpecs: [
+      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
+      { label: 'Ash Content', value: '< 1.5%' },
+      { label: 'Bark & Fines', value: '< 2.0%' },
+      { label: 'Certification', value: 'SVLK Verified Legal' },
+    ],
+    metrics: ['1-5 mm', '< 15%', '3,000+ MT'],
+    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    ctaLabel: 'Explore Sawdust',
+    image: asset('/images/stage-4.webp'),
+    gallery: [
+      asset('/images/stage-4.webp'),
+      asset('/images/mill-yard-contact.webp'),
+      asset('/images/blade-shavings.webp'),
+    ],
+    width: 1200,
+    height: 1600,
   },
 ];
 
