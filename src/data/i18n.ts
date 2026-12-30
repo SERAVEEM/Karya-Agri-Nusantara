@@ -180,9 +180,10 @@ export function applyDomTranslations(lang: Lang): void {
     if (!translated) return;
 
     if (isWords) {
+      const offset = Number(el.dataset.wordOffset || 0);
       el.innerHTML = translated
         .split(' ')
-        .map((w, i) => `<span class="reveal-word" style="--word-index: ${i}">${w}</span>`)
+        .map((w, i) => `<span class="reveal-word" style="--word-index: ${offset + i}">${w}</span>`)
         .join(' ');
     } else {
       el.textContent = translated;

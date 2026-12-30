@@ -1,5 +1,8 @@
 ---
+import RevealWords from '@/components/RevealWords.astro';
 import { COPY, ROUTES, SITE, asset } from '@/data/site';
+
+const line1WordCount = COPY.hero.headlineLine1.trim().split(/\s+/).length;
 
 const videoFiles = Object.keys(import.meta.glob('/public/video/hero.{mp4,webm}'));
 const hasMp4 = videoFiles.includes('/public/video/hero.mp4');
@@ -59,7 +62,11 @@ const hasHeroVideo = hasMp4 || hasWebm;
         const showVideo = () => {
           if (v.paused) return;
           v.style.opacity = '1';
-          if (fallback) fallback.style.display = 'none';
+          if (fallback) {
+            setTimeout(() => {
+              fallback.style.display = 'none';
+            }, 550);
+          }
         };
         const loadHeroVideo = () => {
           if (!v.isConnected) return;
@@ -101,19 +108,24 @@ const hasHeroVideo = hasMp4 || hasWebm;
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-0"
-    style="background: linear-gradient(180deg, rgba(0,0,0,0.56) 0%, rgba(0,0,0,0.16) 30%, rgba(0,0,0,0.36) 62%, rgba(0,0,0,0.84) 100%);"
+    style="background: linear-gradient(180deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0.24) 64%, rgba(0,0,0,0.70) 100%);"
   />
 
   <div class="relative z-10 w-full px-5 md:px-[var(--gutter)] pb-10 sm:pb-12 md:pb-[clamp(48px,7.4vh,80px)] pt-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7 lg:gap-12">
     <h1 class="font-light text-[34px] sm:text-[42px] md:text-[clamp(40px,3.33vw,64px)] leading-[1.08] tracking-[-0.025em] text-white max-w-[1040px]">
-      <span data-i18n="hero.line1">{COPY.hero.headlineLine1}</span>{' '}
+      <span data-reveal="words" data-i18n="hero.line1">
+        <RevealWords text={COPY.hero.headlineLine1} />
+      </span>{' '}
       <br class="hidden md:inline" />
-      <span data-i18n="hero.line2">{COPY.hero.headlineLine2}</span>
+      <span data-reveal="words" data-word-offset={line1WordCount} data-i18n="hero.line2">
+        <RevealWords text={COPY.hero.headlineLine2} startIndex={line1WordCount} />
+      </span>
     </h1>
 
     <div class="w-full max-w-[474px] flex flex-col gap-6 shrink-0">
       <p
         data-i18n="hero.subline"
+        data-reveal="up"
         class="text-[15px] md:text-[clamp(15px,0.94vw,18px)] leading-[1.55] text-white/88"
       >
         {COPY.hero.subline}

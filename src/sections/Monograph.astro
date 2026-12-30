@@ -42,11 +42,12 @@ import { COPY, SITE, asset } from '@/data/site';
       </h2>
 
       <div
-        data-reveal="up"
         class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[clamp(24px,2.5vw,48px)] text-[15px] md:text-[clamp(13.5px,0.89vw,17px)] leading-[1.55] md:leading-[1.65] text-[#4a4a4a]"
       >
         {COPY.monograph.paragraphs.map((text, idx) => (
-          <p data-i18n={`monograph.p${idx + 1}`}>{text}</p>
+          <p data-reveal="words" data-i18n={`monograph.p${idx + 1}`} style="--word-step: 24ms">
+            <RevealWords text={text} />
+          </p>
         ))}
       </div>
 
