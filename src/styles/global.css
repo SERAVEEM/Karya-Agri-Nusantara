@@ -187,14 +187,24 @@ html.js-reveal [data-reveal="bento"].is-visible [data-bento-card] {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Gallery deck: center card lands first, flanking cards fan outward behind it */
+/* Gallery deck: mobile staggered grid reveal, desktop center-first fan-out */
 html.js-reveal [data-reveal="gallery-deck"] [data-gallery-item] {
   opacity: 0;
-  transform: translate3d(calc(var(--fan-offset, 0) * -42%), calc(var(--fan-dist, 0) * 14px), 0) scale(0.9);
+  transform: translate3d(0, 22px, 0) scale(0.96);
   transition:
     opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--fan-dist, 0) * 160ms);
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-idx, 0) * 85ms);
+}
+
+@media (min-width: 768px) {
+  html.js-reveal [data-reveal="gallery-deck"] [data-gallery-item] {
+    transform: translate3d(calc(var(--fan-offset, 0) * -42%), calc(var(--fan-dist, 0) * 14px), 0) scale(0.9);
+    transition:
+      opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--fan-dist, 0) * 160ms);
+  }
 }
 
 html.js-reveal [data-reveal="gallery-deck"].is-visible [data-gallery-item] {

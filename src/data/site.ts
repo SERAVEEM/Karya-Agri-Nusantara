@@ -313,7 +313,6 @@ export const COPY = {
   footer: {
     description:
       "Connecting Indonesia's wood resources with domestic and international markets through reliable sourcing, professional business partnerships, and customer-oriented supply solutions.",
-    legalLinks: 'Terms & Condition · Privacy Policy',
   },
 } as const;
 

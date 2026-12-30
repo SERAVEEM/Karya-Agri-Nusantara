@@ -1,5 +1,5 @@
 // Generated from Natural Earth 1:110m Admin 0 Countries (Natural Earth I projection)
-export const WORLD_MAP_VIEWBOX = '0 0 1000 460';
+export const WORLD_MAP_VIEWBOX = '28 14 944 418';
 
 export interface WorldCountryPath {
   code: string;
