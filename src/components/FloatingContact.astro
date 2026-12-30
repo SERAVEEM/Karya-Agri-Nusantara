@@ -1,120 +1,108 @@
 ---
-import { SITE, asset } from '@/data/site';
+import { SITE } from "@/data/site";
+
+interface Props {
+  hideInHero?: boolean;
+}
+
+const { hideInHero = false } = Astro.props;
 ---
 
 <div
   id="floating-contact"
-  class="fixed bottom-5 right-5 md:bottom-7 md:right-[var(--gutter)] z-40 flex flex-col items-end gap-2.5"
+  data-hide-in-hero={hideInHero ? "true" : "false"}
+  aria-hidden={hideInHero ? "true" : undefined}
+  inert={hideInHero ? true : undefined}
+  role="region"
+  aria-label="Direct contact"
+  class={`fixed bottom-5 right-5 md:bottom-7 md:right-[var(--gutter)] z-40 rounded-full bg-white/78 backdrop-blur-[24px] border border-white/65 ring-1 ring-black/[0.08] shadow-[0_14px_36px_rgba(0,0,0,0.14)] p-1.5 flex items-center gap-1.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+    hideInHero
+      ? "opacity-0 translate-y-3 pointer-events-none"
+      : "opacity-100 translate-y-0"
+  }`}
 >
-  <div
-    id="fc-panel"
-    role="menu"
-    aria-label="Direct contact options"
-    class="pointer-events-none opacity-0 translate-y-2 scale-95 origin-bottom-right flex flex-col items-end gap-2 transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] [&.is-open]:pointer-events-auto [&.is-open]:opacity-100 [&.is-open]:translate-y-0 [&.is-open]:scale-100"
-  >
-    <a
-      role="menuitem"
-      href={SITE.whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="bg-white border border-[#dad5c9] hover:border-[#145035] rounded-full pl-2 pr-4 py-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.14)] flex items-center gap-2.5 text-[13px] md:text-[13.5px] font-medium text-[#111] transition-colors whitespace-nowrap"
-    >
-      <span class="bg-[#145035] size-8 rounded-full flex items-center justify-center shrink-0">
-        <img
-          src={asset('/icons/icon-whatsapp.svg')}
-          alt=""
-          width="16"
-          height="16"
-          class="size-4"
-        />
-      </span>
-      <span>WhatsApp</span>
-    </a>
-
-    <a
-      role="menuitem"
-      href={SITE.mailtoUrl}
-      class="bg-white border border-[#dad5c9] hover:border-[#145035] rounded-full pl-2 pr-4 py-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.14)] flex items-center gap-2.5 text-[13px] md:text-[13.5px] font-medium text-[#111] transition-colors whitespace-nowrap"
-    >
-      <span class="bg-[#145035] size-8 rounded-full flex items-center justify-center shrink-0">
-        <img
-          src={asset('/icons/icon-gmail.svg')}
-          alt=""
-          width="16"
-          height="16"
-          class="size-4"
-        />
-      </span>
-      <span>Email</span>
-    </a>
-  </div>
-
-  <button
-    type="button"
-    id="fc-toggle"
-    aria-expanded="false"
-    aria-controls="fc-panel"
-    aria-label="Open direct contact options"
-    class="bg-[#145035] hover:bg-[#0f3d28] text-white rounded-full px-5 py-3 md:px-6 md:py-3.5 shadow-[0_14px_36px_rgba(20,80,53,0.38)] hover:shadow-[0_18px_42px_rgba(20,80,53,0.46)] hover:-translate-y-0.5 border-[1.5px] border-white/75 inline-flex items-center gap-2.5 text-[14px] md:text-[15px] font-medium cursor-pointer transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.97]"
+  <a
+    href={SITE.mailtoUrl}
+    aria-label={`Email ${SITE.shortName}`}
+    class="size-[42px] md:size-[46px] rounded-full bg-black/[0.04] hover:bg-[#145035] border border-black/[0.08] hover:border-[#145035] text-[#111] hover:text-white flex items-center justify-center transition-colors duration-200"
   >
     <svg
-      data-fc-icon="chat"
-      viewBox="0 0 24 24"
+      viewBox="0 0 22 22"
       fill="none"
-      stroke="currentColor"
-      stroke-width="1.9"
-      stroke-linecap="round"
-      stroke-linejoin="round"
       aria-hidden="true"
-      class="size-[17px] shrink-0"
+      class="size-[18px] md:size-[19px] shrink-0"
     >
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path
+        d="M5.04167 4.58333H16.9583C18.224 4.58333 19.25 5.60935 19.25 6.875V15.125C19.25 16.3907 18.224 17.4167 16.9583 17.4167H5.04167C3.77601 17.4167 2.75 16.3907 2.75 15.125V6.875C2.75 5.60935 3.77601 4.58333 5.04167 4.58333Z"
+        stroke="currentColor"
+        stroke-width="1.55"
+      />
+      <path
+        d="M3.66667 6.41667L11 11.9167L18.3333 6.41667"
+        stroke="currentColor"
+        stroke-width="1.55"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
+  </a>
+
+  <a
+    href={SITE.whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Chat on WhatsApp with ${SITE.shortName}`}
+    class="size-[42px] md:size-[46px] rounded-full bg-black/[0.04] hover:bg-[#145035] border border-black/[0.08] hover:border-[#145035] text-[#111] hover:text-white flex items-center justify-center transition-colors duration-200"
+  >
     <svg
-      data-fc-icon="close"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      viewBox="-2 -2 28 28"
+      fill="currentColor"
       aria-hidden="true"
-      class="size-[17px] shrink-0 hidden"
+      class="size-[19px] md:size-[20px] shrink-0"
     >
-      <path d="M18 6 6 18M6 6l12 12" />
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
-    <span data-i18n="nav.contact">Contact</span>
-  </button>
+  </a>
 </div>
 
 <script>
-  const root = document.getElementById('floating-contact');
-  const toggle = document.getElementById('fc-toggle');
-  const panel = document.getElementById('fc-panel');
-  const chatIcon = toggle?.querySelector<SVGElement>('[data-fc-icon="chat"]');
-  const closeIcon = toggle?.querySelector<SVGElement>('[data-fc-icon="close"]');
+  const root = document.getElementById("floating-contact");
 
-  if (root && toggle && panel) {
-    let isOpen = false;
+  if (root) {
+    const targets: Element[] = [];
+    if (root.dataset.hideInHero === "true") {
+      const hero = document.getElementById("home");
+      if (hero) targets.push(hero);
+    }
+    const contactSection = document.getElementById("contact");
+    if (contactSection) targets.push(contactSection);
 
-    const setOpen = (next: boolean) => {
-      isOpen = next;
-      panel.classList.toggle('is-open', next);
-      toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
-      chatIcon?.classList.toggle('hidden', next);
-      closeIcon?.classList.toggle('hidden', !next);
+    const setVisible = (visible: boolean) => {
+      root.classList.toggle("opacity-0", !visible);
+      root.classList.toggle("translate-y-3", !visible);
+      root.classList.toggle("pointer-events-none", !visible);
+      root.classList.toggle("opacity-100", visible);
+      root.classList.toggle("translate-y-0", visible);
+      root.setAttribute("aria-hidden", visible ? "false" : "true");
+      root.toggleAttribute("inert", !visible);
     };
 
-    toggle.addEventListener('click', () => setOpen(!isOpen));
-
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && isOpen) setOpen(false);
-    });
-
-    window.addEventListener('pointerdown', (event) => {
-      if (isOpen && event.target instanceof Node && !root.contains(event.target)) {
-        setOpen(false);
-      }
-    });
+    if (targets.length > 0 && "IntersectionObserver" in window) {
+      const hiddenBy = new Set<Element>();
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              hiddenBy.add(entry.target);
+            } else {
+              hiddenBy.delete(entry.target);
+            }
+          }
+          setVisible(hiddenBy.size === 0);
+        },
+        { threshold: 0.12 },
+      );
+      targets.forEach((el) => io.observe(el));
+    }
   }
 </script>

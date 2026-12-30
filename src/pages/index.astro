@@ -1,18 +1,18 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import FloatingMenu from '@/components/FloatingMenu';
-import Hero from '@/sections/Hero.astro';
-import Monograph from '@/sections/Monograph.astro';
-import ExpandingBlades from '@/components/ExpandingBlades';
-import ProcessSlider from '@/components/ProcessSlider';
-import DirectContact from '@/sections/DirectContact.astro';
-import Footer from '@/sections/Footer.astro';
-import FloatingContact from '@/components/FloatingContact.astro';
-import QuoteModal from '@/components/QuoteModal';
+import Layout from "@/layouts/Layout.astro";
+import FloatingMenu from "@/components/FloatingMenu";
+import Hero from "@/sections/Hero.astro";
+import Monograph from "@/sections/Monograph.astro";
+import ExpandingBlades from "@/components/ExpandingBlades";
+import ProcessSlider from "@/components/ProcessSlider";
+import DirectContact from "@/sections/DirectContact.astro";
+import Footer from "@/sections/Footer.astro";
+import FloatingContact from "@/components/FloatingContact.astro";
+import QuoteModal from "@/components/QuoteModal";
 ---
 
 <Layout preloadHeroImage>
-  <FloatingMenu client:load />
+  <FloatingMenu client:load darkHero />
 
   <main>
     <Hero />
@@ -27,6 +27,6 @@ import QuoteModal from '@/components/QuoteModal';
   </main>
 
   <Footer />
-  <FloatingContact />
+  <FloatingContact hideInHero />
   <QuoteModal client:load />
 </Layout>

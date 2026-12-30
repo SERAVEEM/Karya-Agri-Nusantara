@@ -1,7 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import FloatingMenu from '@/components/FloatingMenu';
-import DesktopHeader from '@/components/DesktopHeader.astro';
 import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import RevealWords from '@/components/RevealWords.astro';
 import GlobalReach from '@/sections/GlobalReach.astro';
@@ -18,9 +17,10 @@ import { COPY, SITE, asset } from '@/data/site';
   <FloatingMenu client:load activePage="about" />
 
   <main>
-    <section aria-labelledby="about-heading" class="relative bg-[#ebebeb] min-h-svh flex flex-col justify-center">
-      <DesktopHeader />
-
+    <section
+      aria-labelledby="about-heading"
+      class="relative bg-[#ebebeb] min-h-svh flex flex-col justify-center"
+    >
       <div class="w-full pt-[104px] md:pt-[clamp(96px,7vw,136px)] pb-14 md:pb-[clamp(48px,4.5vw,88px)] px-5 md:px-[var(--gutter)]">
         <h1
           id="about-heading"
@@ -35,8 +35,14 @@ import { COPY, SITE, asset } from '@/data/site';
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-[clamp(32px,4vw,72px)] items-start">
           <div data-reveal="up" class="flex items-center gap-3">
-            <span class="bg-[#111] size-2 md:size-[9px] shrink-0" aria-hidden="true" />
-            <span data-i18n="about.label" class="text-[16px] md:text-[clamp(16px,1.04vw,20px)] text-[#111]">
+            <span
+              class="bg-[#111] size-2 md:size-[9px] shrink-0"
+              aria-hidden="true"
+            />
+            <span
+              data-i18n="about.label"
+              class="text-[16px] md:text-[clamp(16px,1.04vw,20px)] text-[#111]"
+            >
               {COPY.about.label}
             </span>
           </div>
@@ -54,7 +60,7 @@ import { COPY, SITE, asset } from '@/data/site';
     </section>
 
     {COPY.about.features.map((feature, fIdx) => {
-      const isImageLeft = feature.imagePosition === 'left';
+      const isImageLeft = feature.imagePosition === "left";
       return (
         <section
           aria-labelledby={`${feature.id}-heading`}
@@ -65,8 +71,8 @@ import { COPY, SITE, asset } from '@/data/site';
               data-reveal="up"
               class={`flex flex-col gap-5 md:gap-[clamp(18px,1.6vw,28px)] w-full ${
                 isImageLeft
-                  ? 'max-w-[clamp(440px,39vw,640px)] lg:order-2'
-                  : 'lg:max-w-[clamp(380px,33vw,490px)] min-[1720px]:max-w-[640px]'
+                  ? "max-w-[clamp(440px,39vw,640px)] lg:order-2"
+                  : "lg:max-w-[clamp(380px,33vw,490px)] min-[1720px]:max-w-[640px]"
               }`}
             >
               <h2
@@ -88,8 +94,8 @@ import { COPY, SITE, asset } from '@/data/site';
               data-reveal="fade"
               class={`rounded-[16px] md:rounded-[22px] overflow-hidden bg-black w-full ${
                 isImageLeft
-                  ? 'lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:mx-0 lg:justify-self-start'
-                  : 'aspect-[16/10] max-h-[58svh]'
+                  ? "lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:mx-0 lg:justify-self-start"
+                  : "aspect-[16/10] max-h-[58svh]"
               }`}
             >
               <img
@@ -116,7 +122,7 @@ import { COPY, SITE, asset } from '@/data/site';
         class="relative w-full max-w-[clamp(760px,72vw,1120px)] mx-auto bg-[#145035] text-white rounded-[18px] md:rounded-[24px] overflow-hidden p-6 sm:p-8 md:p-[clamp(32px,3.6vw,60px)] flex flex-col justify-between gap-7 md:gap-[clamp(24px,2.8vw,44px)]"
       >
         <img
-          src={asset('/images/kan-emblem.webp')}
+          src={asset("/images/kan-emblem.webp")}
           alt=""
           width="320"
           height="226"
@@ -126,8 +132,16 @@ import { COPY, SITE, asset } from '@/data/site';
         />
 
         <div class="relative z-10 flex items-center gap-3">
-          <span data-v-bar class="block w-8 h-[2.5px] bg-[#6ee7b7]" aria-hidden="true" />
-          <span data-v-eyebrow data-i18n="about.vision.eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a7f3d0]">
+          <span
+            data-v-bar
+            class="block w-8 h-[2.5px] bg-[#6ee7b7]"
+            aria-hidden="true"
+          />
+          <span
+            data-v-eyebrow
+            data-i18n="about.vision.eyebrow"
+            class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a7f3d0]"
+          >
             {COPY.about.visionMission.vision.eyebrow}
           </span>
         </div>
@@ -142,8 +156,16 @@ import { COPY, SITE, asset } from '@/data/site';
         </h2>
 
         <div class="relative z-10 pt-5 md:pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <span data-v-rule class="absolute top-0 inset-x-0 h-px bg-white/20" aria-hidden="true" />
-          <p data-v-subline data-i18n="about.vision.subline" class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[52ch]">
+          <span
+            data-v-rule
+            class="absolute top-0 inset-x-0 h-px bg-white/20"
+            aria-hidden="true"
+          />
+          <p
+            data-v-subline
+            data-i18n="about.vision.subline"
+            class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[52ch]"
+          >
             {COPY.about.visionMission.vision.subline}
           </p>
 
@@ -168,7 +190,10 @@ import { COPY, SITE, asset } from '@/data/site';
       aria-labelledby="our-mission-heading"
       class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] py-14 md:pt-[clamp(80px,7vw,104px)] md:pb-[clamp(48px,4.5vw,76px)] md:min-h-svh flex flex-col justify-center"
     >
-      <div data-reveal="mission-head" class="flex flex-col items-center gap-2.5 md:gap-3 mb-8 md:mb-[clamp(28px,2.8vw,48px)]">
+      <div
+        data-reveal="mission-head"
+        class="flex flex-col items-center gap-2.5 md:gap-3 mb-8 md:mb-[clamp(28px,2.8vw,48px)]"
+      >
         <h2
           id="our-mission-heading"
           data-i18n="about.mission.heading"
@@ -176,7 +201,11 @@ import { COPY, SITE, asset } from '@/data/site';
         >
           {COPY.about.visionMission.mission.heading}
         </h2>
-        <span data-m-bar class="block w-12 md:w-14 h-[3.5px] bg-[#145035]" aria-hidden="true" />
+        <span
+          data-m-bar
+          class="block w-12 md:w-14 h-[3.5px] bg-[#145035]"
+          aria-hidden="true"
+        />
       </div>
 
       <ol
@@ -188,40 +217,85 @@ import { COPY, SITE, asset } from '@/data/site';
             data-bento-card
             style={`--card-index: ${idx}`}
             class={`bg-[#f6f4ef] border border-[#dad5c9] hover:border-[#145035]/45 rounded-[14px] md:rounded-[16px] p-5 md:p-[clamp(18px,1.55vw,26px)] flex flex-col justify-between gap-5 md:gap-[clamp(16px,1.4vw,24px)] ${
-              idx < 2 ? 'md:col-span-3' : 'md:col-span-2'
+              idx < 2 ? "md:col-span-3" : "md:col-span-2"
             }`}
           >
             <div class="flex items-center justify-between gap-4">
               <div class="size-9 rounded-[9px] bg-[#ebebeb] border border-[#dad5c9] flex items-center justify-center text-[#145035]">
-                {item.icon === 'network' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
+                {item.icon === "network" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-[18px]"
+                    aria-hidden="true"
+                  >
                     <circle cx="12" cy="5" r="2.5" />
                     <circle cx="5" cy="18" r="2.5" />
                     <circle cx="19" cy="18" r="2.5" />
                     <path d="M10.5 7.2 6.5 15.8M13.5 7.2l4 8.6M7.5 18h9" />
                   </svg>
                 )}
-                {item.icon === 'box' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
+                {item.icon === "box" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-[18px]"
+                    aria-hidden="true"
+                  >
                     <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
                     <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
                   </svg>
                 )}
-                {item.icon === 'handshake' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
+                {item.icon === "handshake" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-[18px]"
+                    aria-hidden="true"
+                  >
                     <path d="m11 17 2 2a1 1 0 1 0 3-3" />
                     <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
                     <path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8" />
                   </svg>
                 )}
-                {item.icon === 'globe' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
+                {item.icon === "globe" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-[18px]"
+                    aria-hidden="true"
+                  >
                     <circle cx="12" cy="12" r="9.5" />
                     <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
                   </svg>
                 )}
-                {item.icon === 'leaf' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
+                {item.icon === "leaf" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-[18px]"
+                    aria-hidden="true"
+                  >
                     <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                   </svg>
@@ -234,10 +308,16 @@ import { COPY, SITE, asset } from '@/data/site';
             </div>
 
             <div class="flex flex-col gap-1">
-              <h3 data-i18n={`about.mission.${idx}.title`} class="text-[16px] md:text-[clamp(15.5px,1.02vw,18px)] font-semibold leading-[1.25] text-[#111]">
+              <h3
+                data-i18n={`about.mission.${idx}.title`}
+                class="text-[16px] md:text-[clamp(15.5px,1.02vw,18px)] font-semibold leading-[1.25] text-[#111]"
+              >
                 {item.title}
               </h3>
-              <p data-i18n={`about.mission.${idx}.desc`} class="text-[13.5px] md:text-[clamp(13px,0.84vw,14.5px)] leading-[1.5] text-[#4a4a4a]">
+              <p
+                data-i18n={`about.mission.${idx}.desc`}
+                class="text-[13.5px] md:text-[clamp(13px,0.84vw,14.5px)] leading-[1.5] text-[#4a4a4a]"
+              >
                 {item.description}
               </p>
             </div>
@@ -250,7 +330,10 @@ import { COPY, SITE, asset } from '@/data/site';
       aria-labelledby="about-gallery-heading"
       class="bg-[#ebebeb] px-5 md:px-[var(--gutter)] pt-12 md:pt-[clamp(64px,6vw,108px)] pb-16 md:pb-[clamp(64px,6vw,108px)] md:min-h-svh flex flex-col justify-center"
     >
-      <div data-reveal="up" class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]">
+      <div
+        data-reveal="up"
+        class="flex flex-col items-center gap-3 md:gap-4 mb-12 md:mb-[clamp(60px,5.6vw,100px)]"
+      >
         <h2
           id="about-gallery-heading"
           data-i18n="about.gallery.heading"
@@ -258,7 +341,10 @@ import { COPY, SITE, asset } from '@/data/site';
         >
           {COPY.about.gallery.heading}
         </h2>
-        <span class="block w-12 md:w-14 h-[3.5px] bg-[#145035]" aria-hidden="true" />
+        <span
+          class="block w-12 md:w-14 h-[3.5px] bg-[#145035]"
+          aria-hidden="true"
+        />
       </div>
 
       <div
@@ -270,11 +356,12 @@ import { COPY, SITE, asset } from '@/data/site';
           const dist = Math.abs(offset);
           const stepClass =
             dist === 0
-              ? 'mt-10 md:mt-[clamp(48px,5.2vw,92px)] z-30'
+              ? "mt-10 md:mt-[clamp(48px,5.2vw,92px)] z-30"
               : dist === 1
-                ? 'mt-5 md:mt-[clamp(24px,2.6vw,46px)] z-20'
-                : 'mt-0 z-10';
-          const overlapClass = idx > 0 ? '-ml-3 md:-ml-[clamp(14px,1.5vw,26px)]' : '';
+                ? "mt-5 md:mt-[clamp(24px,2.6vw,46px)] z-20"
+                : "mt-0 z-10";
+          const overlapClass =
+            idx > 0 ? "-ml-3 md:-ml-[clamp(14px,1.5vw,26px)]" : "";
 
           return (
             <button

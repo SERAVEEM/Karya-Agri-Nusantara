@@ -17,7 +17,8 @@ export const ID_COPY: Record<string, string> = {
   // Hero
   'hero.line1': 'Kami menata ekspor kayu presisi,',
   'hero.line2': 'diolah siap kirim ke pasar global',
-  'hero.subline': 'Menghubungkan Sumber Daya Kayu Indonesia ke Dunia.',
+  'hero.subline':
+    'Menghubungkan sumber daya kayu Indonesia ke dunia — memasok palet kayu kelas ekspor, pelet biomassa, dan serutan kayu mahoni untuk pembeli industri global.',
   'hero.cta': 'Semua Produk Kami',
 
   // Monograph

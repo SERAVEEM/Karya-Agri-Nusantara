@@ -112,8 +112,9 @@ export const COPY = {
   hero: {
     headlineLine1: 'We organise export, precision timber,',
     headlineLine2: 'milled for global transit',
-    subline: "Connecting Indonesia's Wood Resources to the World.",
-    cta: 'All Our Product',
+    subline:
+      "Connecting Indonesia's wood resources to the world — supplying export-grade wood pallets, biomass pellets, and mahogany shavings for global industrial buyers.",
+    cta: 'All Our Products',
   },
   monograph: {
     eyebrow: 'CV. KARYA AGRI NUSANTARA',
