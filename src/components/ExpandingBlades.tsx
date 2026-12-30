@@ -81,7 +81,7 @@ export default function ExpandingBlades() {
 
         {/* Desktop controls */}
         <div className="hidden lg:flex items-center gap-[clamp(18px,1.67vw,32px)] shrink-0">
-          <span className="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] tabular-nums text-[#737373]">
+          <span className="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] tabular-nums text-[#595959]">
             {activeLine.id} | 03
           </span>
           <a

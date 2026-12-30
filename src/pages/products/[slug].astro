@@ -232,7 +232,7 @@ const mailSubject = encodeURIComponent(`Product Inquiry — ${line.title}`);
 
   <GalleryLightbox />
   <Footer activePage="products" activeProductSlug={line.slug} />
-  <QuoteModal client:load />
+  <QuoteModal client:idle />
 </Layout>
 
 <script>

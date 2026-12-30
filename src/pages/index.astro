@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import FloatingMenu from "@/components/FloatingMenu";
+import FloatingMenu from "@/components/FloatingMenu.astro";
 import Hero from "@/sections/Hero.astro";
 import Monograph from "@/sections/Monograph.astro";
 import ExpandingBlades from "@/components/ExpandingBlades";
@@ -12,7 +12,7 @@ import QuoteModal from "@/components/QuoteModal";
 ---
 
 <Layout preloadHeroImage>
-  <FloatingMenu client:load darkHero />
+  <FloatingMenu darkHero />
 
   <main>
     <Hero />
@@ -28,5 +28,5 @@ import QuoteModal from "@/components/QuoteModal";
 
   <Footer />
   <FloatingContact hideInHero />
-  <QuoteModal client:load />
+  <QuoteModal client:idle />
 </Layout>

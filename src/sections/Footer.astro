@@ -90,7 +90,7 @@ const contactIcons = [
                 class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[49%] w-[225%] max-w-none h-auto pointer-events-none"
               />
             </div>
-            <div class="text-[#268b7c] font-bold leading-none pb-[clamp(2px,0.15vw,3px)]">
+            <div class="text-[#1c7164] font-bold leading-none pb-[clamp(2px,0.15vw,3px)]">
               <p class="text-[clamp(12px,0.95vw,17px)] tracking-[0.02em]">KARYA AGRI</p>
               <p class="text-[clamp(16px,1.3vw,23px)] tracking-[0.01em] mt-0.5">NUSANTARA</p>
             </div>
@@ -106,7 +106,7 @@ const contactIcons = [
             <h3 data-i18n="footer.sitemap" class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Sitemap
             </h3>
-            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
+            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#595959]">
               {FOOTER_NAV.sitemap.map((item) => {
                 const isActive = item.pageId === activePage;
                 const i18nKey = item.pageId ? `nav.${item.pageId}` : 'nav.contact';
@@ -147,7 +147,7 @@ const contactIcons = [
             <h3 data-i18n="footer.product" class="font-bold text-[clamp(13px,0.95vw,16px)] text-[#145035] mb-[clamp(6px,0.5vw,9px)]">
               Product
             </h3>
-            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#737373]">
+            <ul class="flex flex-col gap-[clamp(4px,0.4vw,7px)] text-[clamp(12px,0.85vw,15px)] text-[#595959]">
               {FOOTER_NAV.products.map((item) => {
                 const isActive = Boolean(activeProductSlug && item.slug === activeProductSlug);
                 return (
@@ -193,7 +193,7 @@ const contactIcons = [
           class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[49%] w-[225%] max-w-none h-auto pointer-events-none"
         />
       </div>
-      <div class="font-bold text-[#268b7c] leading-none pb-0.5">
+      <div class="font-bold text-[#1c7164] leading-none pb-0.5">
         <p class="text-[12px] tracking-[0.03em]">KARYA AGRI</p>
         <p class="text-[15px] tracking-[0.01em] mt-0.5">NUSANTARA</p>
       </div>
@@ -212,7 +212,7 @@ const contactIcons = [
               type="button"
               data-open-quote=""
               data-i18n={i18nKey}
-              class="text-[13px] text-[#737373] hover:text-[#145035] text-left cursor-pointer transition-colors"
+              class="text-[13px] text-[#595959] hover:text-[#145035] text-left cursor-pointer transition-colors"
             >
               {item.label}
             </button>
@@ -223,7 +223,7 @@ const contactIcons = [
               class={
                 isActive
                   ? 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#111]'
-                  : 'text-[13px] text-[#737373] hover:text-[#145035] transition-colors'
+                  : 'text-[13px] text-[#595959] hover:text-[#145035] transition-colors'
               }
             >
               {isActive && <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />}
@@ -244,7 +244,7 @@ const contactIcons = [
               class={
                 isActive
                   ? 'inline-flex items-center gap-1.5 text-[13px] font-medium text-[#111]'
-                  : 'text-[13px] text-[#737373] hover:text-[#145035] transition-colors'
+                  : 'text-[13px] text-[#595959] hover:text-[#145035] transition-colors'
               }
             >
               {isActive && <span class="bg-[#145035] size-[5px] shrink-0" aria-hidden="true" />}

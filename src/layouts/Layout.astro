@@ -29,6 +29,7 @@ const fontFaceCss = `@font-face{font-family:"Aspekta";src:url("${fontHref}") for
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={asset('/images/hero-desktop.webp')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('/favicon-32x32.png')} />
     <link rel="icon" type="image/png" sizes="192x192" href={asset('/favicon-192x192.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={asset('/apple-touch-icon.png')} />

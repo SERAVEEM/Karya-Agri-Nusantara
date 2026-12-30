@@ -37,15 +37,14 @@ const hasHeroVideo = hasMp4 || hasWebm;
         muted
         loop
         playsinline
-        preload="auto"
+        preload="none"
         disablepictureinpicture
         aria-hidden="true"
+        data-src-webm={hasWebm ? asset('/video/hero.webm') : ''}
+        data-src-mp4={hasMp4 ? asset('/video/hero.mp4') : ''}
         {...({ 'webkit-playsinline': '' } as Record<string, string>)}
-        class="block absolute inset-0 size-full object-cover opacity-0"
-      >
-        {hasWebm && <source src={asset('/video/hero.webm')} type="video/webm" />}
-        {hasMp4 && <source src={asset('/video/hero.mp4')} type="video/mp4" />}
-      </video>
+        class="block absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500"
+      />
     )}
   </div>
 
@@ -57,22 +56,43 @@ const hasHeroVideo = hasMp4 || hasWebm;
         if (!v) return;
         // ponytail: remove <video> from DOM on error or autoplay block so iOS WebKit cannot draw its native play overlay; ignore reduced-motion so Windows MinAnimate=0 still plays the showcase video
         const removeVideo = () => v.remove();
-        v.muted = true;
-        v.defaultMuted = true;
         const showVideo = () => {
           if (v.paused) return;
           v.style.opacity = '1';
           if (fallback) fallback.style.display = 'none';
         };
-        v.addEventListener('playing', showVideo, { once: true });
-        v.addEventListener('error', removeVideo, { once: true });
-        if (!v.paused && v.readyState >= 2) {
-          showVideo();
-          return;
-        }
-        const p = v.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(removeVideo);
+        const loadHeroVideo = () => {
+          if (!v.isConnected) return;
+          const webm = v.dataset.srcWebm;
+          const mp4 = v.dataset.srcMp4;
+          if (!webm && !mp4) return;
+          if (webm) {
+            const s = document.createElement('source');
+            s.src = webm;
+            s.type = 'video/webm';
+            v.appendChild(s);
+          }
+          if (mp4) {
+            const s = document.createElement('source');
+            s.src = mp4;
+            s.type = 'video/mp4';
+            v.appendChild(s);
+          }
+          v.muted = true;
+          v.defaultMuted = true;
+          v.addEventListener('playing', showVideo, { once: true });
+          v.addEventListener('error', removeVideo, { once: true });
+          v.load();
+          const p = v.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(removeVideo);
+          }
+        };
+        const run = () => setTimeout(loadHeroVideo, 150);
+        if (document.readyState === 'complete') {
+          run();
+        } else {
+          window.addEventListener('load', run, { once: true });
         }
       })();
     </script>

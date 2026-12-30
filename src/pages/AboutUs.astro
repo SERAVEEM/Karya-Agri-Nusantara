@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import FloatingMenu from '@/components/FloatingMenu';
+import FloatingMenu from '@/components/FloatingMenu.astro';
 import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import RevealWords from '@/components/RevealWords.astro';
 import GlobalReach from '@/sections/GlobalReach.astro';
@@ -14,7 +14,7 @@ import { COPY, SITE, asset } from '@/data/site';
   title={`About Us — ${SITE.legalName}`}
   description="Learn about CV. Karya Agri Nusantara, an Indonesian timber export company in Malang supplying Wood Pallets, Wood Pellets, and Wood Shavings."
 >
-  <FloatingMenu client:load activePage="about" />
+  <FloatingMenu activePage="about" />
 
   <main>
     <section
@@ -398,5 +398,5 @@ import { COPY, SITE, asset } from '@/data/site';
 
   <Footer activePage="about" />
   <FloatingContact />
-  <QuoteModal client:load />
+  <QuoteModal client:idle />
 </Layout>

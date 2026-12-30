@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import FloatingMenu from '@/components/FloatingMenu';
+import FloatingMenu from '@/components/FloatingMenu.astro';
 import CatalogHeader from '@/sections/CatalogHeader.astro';
 import ProductCatalog from '@/components/ProductCatalog';
 import CustomSpec from '@/sections/CustomSpec.astro';
@@ -15,7 +15,7 @@ import { SITE } from '@/data/site';
   title={`Export Timber Catalog — ${SITE.legalName}`}
   description="Browse CV. Karya Agri Nusantara export timber lines: Wood Pallets, Wood Pellets, and 100% Mahogany Wood Shavings with technical specifications and direct mill quotes."
 >
-  <FloatingMenu client:load activePage="products" />
+  <FloatingMenu activePage="products" />
 
   <main>
     <CatalogHeader />
@@ -26,5 +26,5 @@ import { SITE } from '@/data/site';
 
   <Footer activePage="products" />
   <FloatingContact />
-  <QuoteModal client:load />
+  <QuoteModal client:idle />
 </Layout>
