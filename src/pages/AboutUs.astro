@@ -100,7 +100,7 @@ import { COPY, SITE, asset } from '@/data/site';
               data-reveal="fade"
               class={`rounded-[16px] md:rounded-[22px] overflow-hidden bg-black w-full ${
                 isImageLeft
-                  ? "lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:mx-0 lg:justify-self-start"
+                  ? "lg:order-1 aspect-[6/7] max-w-[min(100%,56svh)] lg:w-[clamp(360px,56svh,540px)] mx-auto lg:mx-0 lg:justify-self-start commitment-media-offset"
                   : "aspect-[16/10] max-h-[58svh]"
               }`}
             >
@@ -156,7 +156,7 @@ import { COPY, SITE, asset } from '@/data/site';
           id="our-vision-heading"
           data-v-headline
           data-i18n="about.vision.headline"
-          class="relative z-10 text-[26px] sm:text-[30px] md:text-[clamp(28px,2.6vw,44px)] font-light leading-[1.2] tracking-[-0.025em] text-white max-w-[26ch]"
+          class="relative z-10 text-[26px] sm:text-[30px] md:text-[clamp(28px,2.6vw,44px)] font-light leading-[1.2] tracking-[-0.025em] text-white max-w-[42ch]"
         >
           {COPY.about.visionMission.vision.headline}
         </h2>
@@ -170,7 +170,7 @@ import { COPY, SITE, asset } from '@/data/site';
           <p
             data-v-subline
             data-i18n="about.vision.subline"
-            class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[52ch]"
+            class="text-[14px] md:text-[clamp(14px,0.95vw,16.5px)] leading-[1.55] text-white/85 max-w-[68ch]"
           >
             {COPY.about.visionMission.vision.subline}
           </p>
@@ -409,3 +409,17 @@ import { COPY, SITE, asset } from '@/data/site';
   <FloatingContact />
   <QuoteModal client:idle />
 </Layout>
+
+<style>
+  @media (min-width: 1024px) and (max-width: 1719px) {
+    .commitment-media-offset {
+      margin-left: clamp(56px, 5vw, 76px);
+    }
+  }
+
+  @media (min-width: 1720px) {
+    .commitment-media-offset {
+      margin-left: -40px;
+    }
+  }
+</style>
