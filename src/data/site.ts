@@ -113,17 +113,17 @@ export const COPY = {
     headlineLine1: 'We organise export, precision timber,',
     headlineLine2: 'milled for global transit',
     subline:
-      "Connecting Indonesia's wood resources to the world — supplying export-grade wood pallets, biomass pellets, and mahogany shavings for global industrial buyers.",
+      "Connecting Indonesia's wood resources to the world — supplying export-grade wood shavings, sawdust, biomass wood pellets, and wood pallets for global industrial buyers.",
     cta: 'All Our Products',
   },
   monograph: {
     eyebrow: 'CV. KARYA AGRI NUSANTARA',
     storyLink: 'Read our mill story',
-    meta: '03 EXPORT TIMBER LINES | INDONESIA',
+    meta: '04 EXPORT TIMBER LINES | INDONESIA',
     heading:
       'One controlled Indonesian mill yard, engineered for consistent global timber supply.',
     paragraphs: [
-      "CV. Karya Agri Nusantara is an Indonesian wood company specializing in Wood Shavings, Wood Pellets, and Wood Pallets. We aim to connect Indonesia's wood resources with domestic and international markets through reliable sourcing and professional partnerships.",
+      "CV. Karya Agri Nusantara is an Indonesian wood company specializing in Wood Shavings, Sawdust, Wood Pellets, and Wood Pallets. We aim to connect Indonesia's wood resources with domestic and international markets through reliable sourcing and professional partnerships.",
       "We focus on providing wood-based products for industrial and commercial applications. With a commitment to long-term business relationships, we deliver reliable sourcing, consistent communication, and solutions tailored to each customer's requirements.",
     ],
   },
@@ -295,7 +295,7 @@ export const COPY = {
     eyebrow: 'EXPORT TIMBER CATALOG · INDONESIA',
     title: 'Timber lines milled for global transit.',
     lead: 'Indonesian wood-based products for industrial and commercial applications, connecting forestry resources to global buyers.',
-    meta: '03 EXPORT LINES · EXPANDABLE CATALOG',
+    meta: '04 EXPORT LINES · EXPANDABLE CATALOG',
   },
   customSpec: {
     eyebrow: 'BESPOKE MILLING & NEW LINES',
@@ -317,9 +317,9 @@ export const COPY = {
 } as const;
 
 export const CATALOG_FILTERS: CatalogFilter[] = [
-  { key: 'all', desktopLabel: 'All (03)', mobileLabel: 'All (03)' },
+  { key: 'all', desktopLabel: 'All (04)', mobileLabel: 'All (04)' },
   { key: 'industrial', desktopLabel: 'Industrial (01)', mobileLabel: 'Industrial' },
-  { key: 'biomass', desktopLabel: 'Biomass (01)', mobileLabel: 'Biomass' },
+  { key: 'biomass', desktopLabel: 'Biomass (02)', mobileLabel: 'Biomass' },
   { key: 'bedding', desktopLabel: 'Bedding (01)', mobileLabel: 'Bedding' },
 ];
 
@@ -341,21 +341,21 @@ export const FOOTER_NAV = {
 export const TIMBER_LINES: TimberLine[] = [
   {
     id: '01',
-    slug: 'wood-pallets',
-    title: 'Wood Pallets',
-    filterKey: 'industrial',
-    category: 'EXPORT & INDUSTRIAL',
-    catalogCategory: 'INDUSTRIAL · EXPORT GRADE',
+    slug: 'wood-shavings',
+    title: 'Wood Shavings',
+    filterKey: 'bedding',
+    category: '100% MAHOGANY WOOD',
+    catalogCategory: 'BEDDING · 100% MAHOGANY',
     description:
-      'Wooden platforms designed for handling, storing, and transporting goods. Suitable for warehousing, logistics, and industrial supply chains.',
+      'Wood shavings are wood flakes generated from wood-processing activities. Available in different grades, they can be utilized for industrial applications, biomass purposes, and animal bedding.',
     overview:
-      'Engineered in our Malang facility for domestic and international cargo handling. Available in standard export footprints or custom deck and stringer dimensions, kiln-dried and heat-treated to meet international phytosanitary transit rules.',
-    desktopSpecs: 'EXPORT GRADE  |  KILN-DRIED  |  CUSTOM LOAD',
-    mobileSpecs: 'WAREHOUSING  /  LOGISTICS  /  CUSTOM SPECS',
+      'Wood shavings are wood flakes generated from wood-processing activities across our Indonesian supplier network. Available in different grades—including Fine and Medium—they can be utilized for industrial applications, biomass purposes, and animal bedding.',
+    desktopSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
+    mobileSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
     specs: [
-      { label: 'TREATMENT', value: 'ISPM-15 HT' },
-      { label: 'MOISTURE', value: '< 20% KD' },
-      { label: 'DISPATCH', value: '40FT HC FCL' },
+      { label: 'SCREENING', value: 'LOW DUST' },
+      { label: 'MOISTURE', value: '< 15% KD' },
+      { label: 'PACKING', value: 'PRESSED BALES' },
     ],
     exportSpecs: [
       { label: 'Raw Material', value: '100% Indonesian Hardwood' },
@@ -366,27 +366,64 @@ export const TIMBER_LINES: TimberLine[] = [
     metrics: ['15-35 mm', '< 15%', '3,000+ MT'],
     applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
     applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
-    ctaLabel: 'Explore Wood Pallets',
-    image: asset('/images/blade-pallets.webp'),
+    ctaLabel: 'Explore Wood Shavings',
+    image: asset('/images/blade-shavings.webp'),
     gallery: [
-      asset('/images/blade-pallets.webp'),
-      asset('/images/monograph-mill-yard.webp'),
-      asset('/images/hero-desktop.webp'),
+      asset('/images/blade-shavings.webp'),
+      asset('/images/stage-2.webp'),
+      asset('/images/stage-4.webp'),
     ],
     width: 1440,
     height: 1920,
   },
   {
     id: '02',
+    slug: 'sawdust',
+    title: 'Sawdust',
+    filterKey: 'biomass',
+    category: 'WOOD BY-PRODUCT',
+    catalogCategory: 'BIOMASS · WOOD BY-PRODUCT',
+    description:
+      'Sawdust is a fine wood by-product produced through cutting, sawing, and other wood-processing activities. It serves as a raw material for various applications, including biomass fuel and wood-based manufacturing.',
+    overview:
+      'Sawdust is a fine wood by-product produced through cutting, sawing, and other wood-processing activities across our Indonesian supplier network. It serves as a raw material for various applications, including biomass fuel and wood-based manufacturing.',
+    desktopSpecs: 'FINE SCREENING  |  DRY GRADE  |  BULK FCL',
+    mobileSpecs: 'BIOMASS FUEL  /  MANUFACTURING  /  BULK FCL',
+    specs: [
+      { label: 'PARTICLE', value: 'FINE BY-PRODUCT' },
+      { label: 'MOISTURE', value: '< 15% KD' },
+      { label: 'PACKING', value: 'JUMBO / BULK' },
+    ],
+    exportSpecs: [
+      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
+      { label: 'Ash Content', value: '< 1.5%' },
+      { label: 'Bark & Fines', value: '< 2.0%' },
+      { label: 'Certification', value: 'SVLK Verified Legal' },
+    ],
+    metrics: ['1-5 mm', '< 15%', '3,000+ MT'],
+    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
+    ctaLabel: 'Explore Sawdust',
+    image: asset('/images/blade-sawdust.webp'),
+    gallery: [
+      asset('/images/blade-sawdust.webp'),
+      asset('/images/stage-4.webp'),
+      asset('/images/mill-yard-contact.webp'),
+    ],
+    width: 1440,
+    height: 810,
+  },
+  {
+    id: '03',
     slug: 'wood-pellets',
     title: 'Wood Pellets',
     filterKey: 'biomass',
     category: 'BIOMASS FUEL',
     catalogCategory: 'BIOMASS · RENEWABLE FUEL',
     description:
-      'Compressed biomass fuel made from processed wood materials. Commonly used for heating systems, industrial boilers, and biomass energy applications.',
+      'Wood pellets are compressed biomass products made from processed wood materials. They are commonly used as an alternative fuel source for heating systems and industrial energy applications.',
     overview:
-      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra.',
+      'Wood pellets are compressed biomass products made from processed wood materials. They are commonly used as an alternative fuel source for heating systems, industrial boilers, and industrial energy applications.',
     desktopSpecs: 'HIGH CALORIFIC  |  LOW ASH  |  BULK FCL',
     mobileSpecs: 'BIOMASS FUEL  /  INDUSTRIAL BOILERS  /  BULK FCL',
     specs: [
@@ -414,22 +451,22 @@ export const TIMBER_LINES: TimberLine[] = [
     height: 810,
   },
   {
-    id: '03',
-    slug: 'wood-shavings',
-    title: 'Wood Shavings',
-    filterKey: 'bedding',
-    category: '100% MAHOGANY WOOD',
-    catalogCategory: 'BEDDING · 100% MAHOGANY',
+    id: '04',
+    slug: 'wood-pallets',
+    title: 'Wood Pallets',
+    filterKey: 'industrial',
+    category: 'EXPORT & INDUSTRIAL',
+    catalogCategory: 'INDUSTRIAL · EXPORT GRADE',
     description:
-      'Produced from 100% Mahogany wood-processing activities, available in Fine and Medium grades for animal bedding and industrial uses depending on customer specifications.',
+      'Wood pallets are wooden platforms designed to support the storage, handling, and transportation of goods. They play an important role in logistics, warehousing, and industrial distribution.',
     overview:
-      'Vivamus arcu felis bibendum ut tristique et egestas quis ipsum suspendisse ultrices gravida dictum fusce. Amet venenatis urna cursus eget nunc scelerisque viverra.',
-    desktopSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
-    mobileSpecs: '100% MAHOGANY  /  FINE & MEDIUM GRADE  /  CUSTOM SPECS',
+      'Wood pallets are wooden platforms designed to support the storage, handling, and transportation of goods across domestic and international cargo operations. Available in standard export footprints or custom dimensions, they play an important role in logistics, warehousing, and industrial distribution.',
+    desktopSpecs: 'EXPORT GRADE  |  KILN-DRIED  |  CUSTOM LOAD',
+    mobileSpecs: 'WAREHOUSING  /  LOGISTICS  /  CUSTOM SPECS',
     specs: [
-      { label: 'SCREENING', value: 'LOW DUST' },
-      { label: 'MOISTURE', value: '< 15% KD' },
-      { label: 'PACKING', value: 'PRESSED BALES' },
+      { label: 'TREATMENT', value: 'ISPM-15 HT' },
+      { label: 'MOISTURE', value: '< 20% KD' },
+      { label: 'DISPATCH', value: '40FT HC FCL' },
     ],
     exportSpecs: [
       { label: 'Raw Material', value: '100% Indonesian Hardwood' },
@@ -440,59 +477,19 @@ export const TIMBER_LINES: TimberLine[] = [
     metrics: ['15-35 mm', '< 15%', '3,000+ MT'],
     applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
     applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
-    ctaLabel: 'Explore Wood Shavings',
-    image: asset('/images/blade-shavings.webp'),
+    ctaLabel: 'Explore Wood Pallets',
+    image: asset('/images/blade-pallets.webp'),
     gallery: [
-      asset('/images/blade-shavings.webp'),
-      asset('/images/stage-2.webp'),
-      asset('/images/stage-4.webp'),
+      asset('/images/blade-pallets.webp'),
+      asset('/images/monograph-mill-yard.webp'),
+      asset('/images/hero-desktop.webp'),
     ],
     width: 1440,
     height: 1920,
   },
 ];
 
-// shortcut: Sawdust detail page uses existing mill yard sawdust/shavings photos and placeholder specs until dedicated Sawdust media and specs are supplied
-export const PRODUCT_DETAIL_LINES: TimberLine[] = [
-  ...TIMBER_LINES,
-  {
-    id: '04',
-    slug: 'sawdust',
-    title: 'Sawdust',
-    filterKey: 'biomass',
-    category: 'WOOD BY-PRODUCT',
-    catalogCategory: 'BY-PRODUCT · INDUSTRIAL & BIOMASS',
-    description:
-      'Fine wood by-product produced through cutting, sawing, and wood-processing activities for biomass fuel and manufacturing.',
-    overview:
-      'Fine wood by-product produced through cutting, sawing, and other wood-processing activities at our Indonesian supplier network. Suitable as raw material for biomass fuel and wood-based manufacturing.',
-    desktopSpecs: 'FINE SCREENING  |  DRY GRADE  |  BULK FCL',
-    mobileSpecs: 'BIOMASS FUEL  /  MANUFACTURING  /  BULK FCL',
-    specs: [
-      { label: 'PARTICLE', value: 'FINE BY-PRODUCT' },
-      { label: 'MOISTURE', value: '< 15% KD' },
-      { label: 'PACKING', value: 'JUMBO / BULK' },
-    ],
-    exportSpecs: [
-      { label: 'Raw Material', value: '100% Indonesian Hardwood' },
-      { label: 'Ash Content', value: '< 1.5%' },
-      { label: 'Bark & Fines', value: '< 2.0%' },
-      { label: 'Certification', value: 'SVLK Verified Legal' },
-    ],
-    metrics: ['1-5 mm', '< 15%', '3,000+ MT'],
-    applicationsLeft: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
-    applicationsRight: ['Vivamus arcu felis', 'Vivamus arcu felis', 'Vivamus arcu felis'],
-    ctaLabel: 'Explore Sawdust',
-    image: asset('/images/stage-4.webp'),
-    gallery: [
-      asset('/images/stage-4.webp'),
-      asset('/images/mill-yard-contact.webp'),
-      asset('/images/blade-shavings.webp'),
-    ],
-    width: 1200,
-    height: 1600,
-  },
-];
+export const PRODUCT_DETAIL_LINES: TimberLine[] = TIMBER_LINES;
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {
@@ -508,7 +505,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: '2',
     title: 'Product Variety',
     description:
-      'Offering wood shavings, wood pellets, and wood pallets tailored for warehousing, biomass energy, animal bedding, and industrial needs.',
+      'Offering wood shavings, sawdust, wood pellets, and wood pallets tailored for industrial manufacturing, biomass energy, animal bedding, and warehousing needs.',
     image: asset('/images/stage-2.webp'),
     width: 1200,
     height: 1600,

@@ -18,16 +18,16 @@ export const ID_COPY: Record<string, string> = {
   'hero.line1': 'Kami menata ekspor kayu presisi,',
   'hero.line2': 'diolah siap kirim ke pasar global',
   'hero.subline':
-    'Menghubungkan sumber daya kayu Indonesia ke dunia — memasok palet kayu kelas ekspor, pelet biomassa, dan serutan kayu mahoni untuk pembeli industri global.',
+    'Menghubungkan sumber daya kayu Indonesia ke dunia — memasok serutan kayu, serbuk gergaji (sawdust), pelet biomassa, dan palet kayu kelas ekspor untuk pembeli industri global.',
   'hero.cta': 'Semua Produk Kami',
 
   // Monograph
   'monograph.storyLink': 'Baca kisah pabrik kami',
-  'monograph.meta': '03 LINI KAYU EKSPOR | INDONESIA',
+  'monograph.meta': '04 LINI KAYU EKSPOR | INDONESIA',
   'monograph.heading':
     'Satu fasilitas pengolahan kayu terkontrol di Indonesia, dirancang untuk pasokan global yang konsisten.',
   'monograph.p1':
-    'CV. Karya Agri Nusantara adalah perusahaan produk kayu Indonesia yang berfokus pada Wood Shavings, Wood Pellets, dan Wood Pallets. Kami menghubungkan sumber daya kayu Indonesia ke pasar domestik maupun internasional lewat pengadaan tepercaya dan kemitraan profesional.',
+    'CV. Karya Agri Nusantara adalah perusahaan produk kayu Indonesia yang berfokus pada Wood Shavings, Sawdust, Wood Pellets, dan Wood Pallets. Kami menghubungkan sumber daya kayu Indonesia ke pasar domestik maupun internasional lewat pengadaan tepercaya dan kemitraan profesional.',
   'monograph.p2':
     'Kami berfokus menyediakan produk berbasis kayu untuk kebutuhan industri dan komersial. Dengan komitmen pada kerja sama jangka panjang, kami menjaga pasokan yang andal, komunikasi konsisten, dan solusi sesuai spesifikasi setiap pelanggan.',
 
@@ -113,13 +113,13 @@ export const ID_COPY: Record<string, string> = {
   'pd.spec.cert': 'Sertifikasi',
   'pd.spec.certVal': 'Terverifikasi Legal SVLK',
   'pd.overview.wood-pallets':
-    'Dirancang di fasilitas Malang kami untuk penanganan kargo domestik dan internasional. Tersedia dalam ukuran ekspor standar maupun dimensi kustom, dikeringkan tanur dan diproses panas sesuai aturan fitosanitari pengiriman global.',
+    'Palet kayu adalah platform kayu yang dirancang untuk mendukung penyimpanan, penanganan, dan pengangkutan barang dalam operasional kargo domestik maupun internasional. Tersedia dalam ukuran ekspor standar maupun dimensi kustom, serta berperan penting dalam logistik, pergudangan, dan distribusi industri.',
   'pd.overview.wood-pellets':
-    'Bahan bakar biomassa padat dari material kayu olahan terkompresi dengan kadar abu rendah untuk efisiensi pembakaran stabil pada boiler industri maupun sistem pemanas komersial.',
+    'Pelet kayu adalah produk biomassa terkompresi yang terbuat dari material kayu olahan. Produk ini umum digunakan sebagai sumber bahan bakar alternatif untuk sistem pemanas, boiler industri, dan aplikasi energi industri.',
   'pd.overview.wood-shavings':
-    'Serutan kayu 100% Mahoni yang diayak rapi dalam varian Fine dan Medium untuk kebutuhan alas ternak serta aplikasi industri sesuai spesifikasi pelanggan.',
+    'Serutan kayu adalah serpihan kayu yang dihasilkan dari aktivitas pemrosesan kayu melalui jaringan pemasok kami di Indonesia. Tersedia dalam berbagai grade—termasuk Fine dan Medium—serta dapat dimanfaatkan untuk kebutuhan industri, biomassa, dan alas hewan ternak.',
   'pd.overview.sawdust':
-    'Serbuk kayu halus hasil pemotongan dan pemrosesan kayu dari jaringan pemasok kami di Indonesia. Cocok sebagai bahan baku bahan bakar biomassa maupun manufaktur berbasis kayu.',
+    'Sawdust (serbuk gergaji) adalah hasil samping kayu halus yang diproduksi melalui proses pemotongan, penggergajian, dan aktivitas pengolahan kayu lainnya melalui jaringan pemasok kami di Indonesia. Berfungsi sebagai bahan baku berbagai aplikasi, termasuk bahan bakar biomassa dan manufaktur berbasis kayu.',
 };
 
 export const ID_GLOBAL_REACH_DETAILS: Record<

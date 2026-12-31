@@ -15,7 +15,7 @@ const { hideInHero = false } = Astro.props;
   inert={hideInHero ? true : undefined}
   role="region"
   aria-label="Direct contact"
-  class={`fixed bottom-5 right-5 md:bottom-7 md:right-[var(--gutter)] z-40 rounded-full bg-white/78 backdrop-blur-[24px] border border-white/65 ring-1 ring-black/[0.08] shadow-[0_14px_36px_rgba(0,0,0,0.14)] p-1.5 flex items-center gap-1.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+  class={`fixed bottom-5 right-5 md:bottom-7 md:right-[var(--gutter)] z-40 rounded-full bg-[#145035]/95 backdrop-blur-[20px] border border-white/18 ring-1 ring-black/15 shadow-[0_14px_36px_rgba(20,80,53,0.34)] p-1.5 flex items-center gap-1.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
     hideInHero
       ? "opacity-0 translate-y-3 pointer-events-none"
       : "opacity-100 translate-y-0"
@@ -24,7 +24,7 @@ const { hideInHero = false } = Astro.props;
   <a
     href={SITE.mailtoUrl}
     aria-label={`Email ${SITE.shortName}`}
-    class="size-[42px] md:size-[46px] rounded-full bg-black/[0.04] hover:bg-[#145035] border border-black/[0.08] hover:border-[#145035] text-[#111] hover:text-white flex items-center justify-center transition-colors duration-200"
+    class="size-[42px] md:size-[46px] rounded-full bg-white/12 hover:bg-white/24 border border-white/18 hover:border-white/35 text-white flex items-center justify-center transition-colors duration-200"
   >
     <svg
       viewBox="0 0 22 22"
@@ -52,7 +52,7 @@ const { hideInHero = false } = Astro.props;
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`Chat on WhatsApp with ${SITE.shortName}`}
-    class="size-[42px] md:size-[46px] rounded-full bg-black/[0.04] hover:bg-[#145035] border border-black/[0.08] hover:border-[#145035] text-[#111] hover:text-white flex items-center justify-center transition-colors duration-200"
+    class="size-[42px] md:size-[46px] rounded-full bg-white/12 hover:bg-white/24 border border-white/18 hover:border-white/35 text-white flex items-center justify-center transition-colors duration-200"
   >
     <svg
       viewBox="-2 -2 28 28"
@@ -69,15 +69,14 @@ const { hideInHero = false } = Astro.props;
   const root = document.getElementById("floating-contact");
 
   if (root) {
-    const targets: Element[] = [];
-    if (root.dataset.hideInHero === "true") {
-      const hero = document.getElementById("home");
-      if (hero) targets.push(hero);
-    }
-    const contactSection = document.getElementById("contact");
-    if (contactSection) targets.push(contactSection);
+    const hideInHero = root.dataset.hideInHero === "true";
+    const SHOW_AFTER_Y = 80;
+    const HIDE_BOTTOM_MARGIN = 80;
+    let lastVisible: boolean | null = null;
 
     const setVisible = (visible: boolean) => {
+      if (visible === lastVisible) return;
+      lastVisible = visible;
       root.classList.toggle("opacity-0", !visible);
       root.classList.toggle("translate-y-3", !visible);
       root.classList.toggle("pointer-events-none", !visible);
@@ -87,22 +86,15 @@ const { hideInHero = false } = Astro.props;
       root.toggleAttribute("inert", !visible);
     };
 
-    if (targets.length > 0 && "IntersectionObserver" in window) {
-      const hiddenBy = new Set<Element>();
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              hiddenBy.add(entry.target);
-            } else {
-              hiddenBy.delete(entry.target);
-            }
-          }
-          setVisible(hiddenBy.size === 0);
-        },
-        { threshold: 0.12 },
-      );
-      targets.forEach((el) => io.observe(el));
-    }
+    const update = () => {
+      const pastHero = !hideInHero || window.scrollY > SHOW_AFTER_Y;
+      const distFromBottom =
+        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      setVisible(pastHero && distFromBottom >= HIDE_BOTTOM_MARGIN);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
   }
 </script>

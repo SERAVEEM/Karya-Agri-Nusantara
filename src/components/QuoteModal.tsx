@@ -8,7 +8,7 @@ export default function QuoteModal() {
   const isId = lang === 'id';
   const [company, setCompany] = useState('');
   const [destination, setDestination] = useState('');
-  const [product, setProduct] = useState<TimberProductName>('Wood Pallets');
+  const [product, setProduct] = useState<TimberProductName>(TIMBER_LINES[0].title);
   const [volume, setVolume] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
 

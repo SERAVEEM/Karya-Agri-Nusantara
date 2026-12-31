@@ -12,27 +12,32 @@ import {
 import { useLang } from '@/data/i18n';
 
 const ID_FILTERS: Record<ProductCategoryKey, { desktop: string; mobile: string }> = {
-  all: { desktop: 'Semua (03)', mobile: 'Semua (03)' },
+  all: { desktop: 'Semua (04)', mobile: 'Semua (04)' },
   industrial: { desktop: 'Industri (01)', mobile: 'Industri' },
-  biomass: { desktop: 'Biomassa (01)', mobile: 'Biomassa' },
+  biomass: { desktop: 'Biomassa (02)', mobile: 'Biomassa' },
   bedding: { desktop: 'Bedding (01)', mobile: 'Bedding' },
 };
 
 const ID_CATALOG_LINES: Record<string, { catalogCategory: string; description: string }> = {
-  'wood-pallets': {
-    catalogCategory: 'INDUSTRI · KELAS EKSPOR',
+  'wood-shavings': {
+    catalogCategory: 'BEDDING · 100% MAHONI',
     description:
-      'Palet kayu yang dirancang untuk penanganan, penyimpanan, dan pengiriman barang. Cocok untuk pergudangan, logistik, dan rantai pasok industri.',
+      'Serutan kayu adalah serpihan kayu yang dihasilkan dari aktivitas pemrosesan kayu. Tersedia dalam berbagai grade untuk kebutuhan industri, biomassa, dan alas hewan ternak.',
+  },
+  sawdust: {
+    catalogCategory: 'BIOMASSA · HASIL SAMPING KAYU',
+    description:
+      'Serbuk gergaji halus hasil pemotongan, penggergajian, dan aktivitas pengolahan kayu lainnya. Digunakan sebagai bahan baku bahan bakar biomassa dan manufaktur berbasis kayu.',
   },
   'wood-pellets': {
     catalogCategory: 'BIOMASSA · BAHAN BAKAR TERBARUKAN',
     description:
-      'Bahan bakar biomassa terkompresi dari material kayu olahan. Umumnya dipakai untuk sistem pemanas, boiler industri, dan energi biomassa.',
+      'Produk biomassa terkompresi dari material kayu olahan. Umumnya digunakan sebagai sumber bahan bakar alternatif untuk sistem pemanas dan aplikasi energi industri.',
   },
-  'wood-shavings': {
-    catalogCategory: 'BEDDING · 100% MAHONI',
+  'wood-pallets': {
+    catalogCategory: 'INDUSTRI · KELAS EKSPOR',
     description:
-      'Diproduksi dari 100% pemrosesan kayu Mahoni, tersedia dalam grade Fine dan Medium untuk alas hewan ternak dan kebutuhan industri sesuai spesifikasi pelanggan.',
+      'Platform kayu yang dirancang untuk mendukung penyimpanan, penanganan, dan pengangkutan barang. Berperan penting dalam logistik, pergudangan, dan distribusi industri.',
   },
 };
 
@@ -49,11 +54,11 @@ export default function ProductCatalog() {
   const countLabel =
     activeFilter === 'all'
       ? isId
-        ? '03 LINI EKSPOR · KATALOG BERKEMBANG'
+        ? '04 LINI EKSPOR · KATALOG BERKEMBANG'
         : COPY.catalog.meta
       : isId
         ? `0${visibleLines.length} LINI SESUAI · KATALOG BERKEMBANG`
-        : `0${visibleLines.length} MATCHING LINE · EXPANDABLE CATALOG`;
+        : `0${visibleLines.length} MATCHING ${visibleLines.length === 1 ? 'LINE' : 'LINES'} · EXPANDABLE CATALOG`;
 
   return (
     <section aria-label="Product catalog" className="bg-[#ebebeb]">

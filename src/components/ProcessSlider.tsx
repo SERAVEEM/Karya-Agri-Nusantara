@@ -11,7 +11,7 @@ const ID_STAGES: Record<string, { title: string; description: string }> = {
   '2': {
     title: 'Ragam Produk',
     description:
-      'Menyediakan wood shavings, wood pellets, dan wood pallets sesuai kebutuhan pergudangan, energi biomassa, alas ternak, dan industri.',
+      'Menyediakan wood shavings, sawdust, wood pellets, dan wood pallets sesuai kebutuhan manufaktur industri, energi biomassa, alas ternak, dan pergudangan.',
   },
   '3': {
     title: 'Kerja Sama Bisnis Fleksibel',

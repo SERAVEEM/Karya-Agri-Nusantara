@@ -7,29 +7,37 @@ const ID_BLADES: Record<
   string,
   { category: string; description: string; desktopSpecs: string; mobileSpecs: string; ctaLabel: string }
 > = {
-  'wood-pallets': {
-    category: 'EKSPOR & INDUSTRI',
+  'wood-shavings': {
+    category: '100% KAYU MAHONI',
     description:
-      'Palet kayu yang dirancang untuk penanganan, penyimpanan, dan pengiriman barang. Cocok untuk pergudangan, logistik, dan rantai pasok industri.',
-    desktopSpecs: 'KELAS EKSPOR  |  KILN-DRIED  |  BEBAN KUSTOM',
-    mobileSpecs: 'PERGUDANGAN  /  LOGISTIK  /  SPEK KUSTOM',
-    ctaLabel: 'Lihat Wood Pallets',
+      'Serutan kayu adalah serpihan kayu yang dihasilkan dari aktivitas pemrosesan kayu. Tersedia dalam berbagai grade untuk kebutuhan industri, biomassa, dan alas hewan ternak.',
+    desktopSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
+    mobileSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
+    ctaLabel: 'Lihat Wood Shavings',
+  },
+  sawdust: {
+    category: 'HASIL SAMPING KAYU',
+    description:
+      'Serbuk gergaji halus hasil pemotongan, penggergajian, dan aktivitas pengolahan kayu lainnya. Digunakan sebagai bahan baku bahan bakar biomassa dan manufaktur berbasis kayu.',
+    desktopSpecs: 'AYAKAN HALUS  |  KADAR AIR KERING  |  KONTAINER CURAH',
+    mobileSpecs: 'BIOMASSA  /  MANUFAKTUR  /  KONTAINER CURAH',
+    ctaLabel: 'Lihat Sawdust',
   },
   'wood-pellets': {
     category: 'BAHAN BAKAR BIOMASSA',
     description:
-      'Bahan bakar biomassa terkompresi dari material kayu olahan. Umumnya dipakai untuk sistem pemanas, boiler industri, dan energi biomassa.',
+      'Produk biomassa terkompresi dari material kayu olahan. Umumnya digunakan sebagai sumber bahan bakar alternatif untuk sistem pemanas dan aplikasi energi industri.',
     desktopSpecs: 'KALORI TINGGI  |  ABU RENDAH  |  KONTAINER CURAH',
     mobileSpecs: 'BIOMASSA  /  BOILER INDUSTRI  /  KONTAINER CURAH',
     ctaLabel: 'Lihat Wood Pellets',
   },
-  'wood-shavings': {
-    category: '100% KAYU MAHONI',
+  'wood-pallets': {
+    category: 'EKSPOR & INDUSTRI',
     description:
-      'Diproduksi dari 100% pemrosesan kayu Mahoni, tersedia dalam grade Fine dan Medium untuk alas hewan ternak dan kebutuhan industri sesuai spesifikasi pelanggan.',
-    desktopSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
-    mobileSpecs: '100% MAHONI  /  GRADE FINE & MEDIUM  /  SPEK KUSTOM',
-    ctaLabel: 'Lihat Wood Shavings',
+      'Platform kayu yang dirancang untuk mendukung penyimpanan, penanganan, dan pengangkutan barang. Berperan penting dalam logistik, pergudangan, dan distribusi industri.',
+    desktopSpecs: 'KELAS EKSPOR  |  KILN-DRIED  |  BEBAN KUSTOM',
+    mobileSpecs: 'PERGUDANGAN  /  LOGISTIK  /  SPEK KUSTOM',
+    ctaLabel: 'Lihat Wood Pallets',
   },
 };
 
@@ -58,13 +66,13 @@ export default function ExpandingBlades() {
         >
           {isId ? (
             <>
-              Tiga lini kayu,
+              Empat lini kayu,
               <br />
               satu pabrik terpadu.
             </>
           ) : (
             <>
-              Three timber lines,
+              Four timber lines,
               <br />
               one living mill.
             </>
@@ -82,7 +90,7 @@ export default function ExpandingBlades() {
         {/* Desktop controls */}
         <div className="hidden lg:flex items-center gap-[clamp(18px,1.67vw,32px)] shrink-0">
           <span className="font-mono text-[clamp(10px,0.625vw,12px)] tracking-[0.08em] tabular-nums text-[#595959]">
-            {activeLine.id} | 03
+            {activeLine.id} | 0{TIMBER_LINES.length}
           </span>
           <a
             href={ROUTES.products}
@@ -197,7 +205,7 @@ export default function ExpandingBlades() {
                 aria-label={`Expand ${line.title}`}
                 aria-hidden={isActive}
                 tabIndex={isActive ? -1 : 0}
-                className={`absolute inset-y-0 left-0 w-[var(--idle-blade-w)] z-10 flex h-full flex-col justify-between px-[clamp(22px,2.08vw,40px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`absolute inset-y-0 left-0 w-[var(--idle-blade-w)] z-10 flex h-full flex-col justify-between px-[clamp(18px,1.75vw,36px)] pt-[clamp(28px,2.5vw,48px)] pb-[clamp(32px,2.9vw,56px)] text-left cursor-pointer [-webkit-tap-highlight-color:transparent] transition-opacity ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
                     ? 'opacity-0 duration-150 delay-0 pointer-events-none'
                     : 'opacity-100 duration-300 delay-150 pointer-events-auto'
@@ -220,7 +228,7 @@ export default function ExpandingBlades() {
                   <span className="font-mono text-[clamp(9.5px,0.57vw,11px)] tracking-[0.1em] text-[#ccc]">
                     {category}
                   </span>
-                  <span className="font-light leading-[1.12] tracking-[-0.02em] text-[#f6f4ef] text-[clamp(22px,1.88vw,36px)]">
+                  <span className="font-light leading-[1.12] tracking-[-0.02em] text-[#f6f4ef] text-[clamp(20px,1.65vw,34px)]">
                     {line.title}
                   </span>
                   <span className="border-t border-[#f6f4ef]/20 pt-[clamp(10px,0.83vw,16px)] font-mono text-[clamp(9.5px,0.57vw,11px)] tracking-[0.1em] text-[#ccc]">
